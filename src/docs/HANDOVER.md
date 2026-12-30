@@ -136,6 +136,7 @@ Where each training is written down:
 | Symbol finder for hand-drawn and for computer-drawn pages (`det-L3.onnx`, `det-A.onnx`) | `tools/recognition/README.md`, "Running an improvement round": scripts `detnet.py`, `gendet.py`, the round scripts in `tools/recognition/loop/`, every earlier round with its command in `loop/rounds.json` |
 | The same, retrained from boxes a person or an agent checked in the window | `docs/manual-verify.md` (the whole procedure) and `tools/recognition/README.md`, "Training from the checked review boxes": `retroschematic review-finish <src>` exports the boxes and starts `scripts/reviewround.py`; the pages kept out for measuring are in `tools/recognition/data/review-heldout.json` |
 | Letters and digits (`letters-A.onnx`) | `scripts/train3.py`, labels in `tools/recognition/data/labels-nearby/` and `data/labels/` |
+| Letters and digits of the ND-500 drawings (`letters-B.onnx`) | `scripts/lettertune.py` (goes on from `letters-A`), labels in `tools/recognition/data/labels-nd500/` |
 | Chips on board photos (`photo-chips-A.onnx`) | `tools/recognition/README.md`, "The photo chip finder": `scripts/photonet.py harvest`, `train`, `eval`, `export` |
 | Chip type of a box (`types-B.onnx`, in use; `types-A.onnx` is the one before) | `scripts/typenet.py` (see below). The script that made `types-A.onnx` on 2026-12-10 was never put in the repository; `typenet.py` is written new from what `TypeNet.cs` and `models/README.md` say |
 | Pin numbers at wire ends (`pins-A.onnx`, in use) | see below |

@@ -1,0 +1,5455 @@
+{
+"note": "Position codes written across the inside of chip boxes on ND-500 pages (all cards but 324306): the picture (from src/), the box of the writing in its pixels (x, y, width, height) and the code as read by AI sessions on 2026-12-30 from numbered cut-outs; one sheet of 70 checked against a second reading. Every 6th in this order was kept out of training.",
+"codes": [
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+2617,
+393,
+40,
+21
+],
+"code": "24A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+2489,
+510,
+42,
+20
+],
+"code": "12A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+1585,
+1808,
+40,
+16
+],
+"code": "13A"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+1977,
+1383,
+32,
+16
+],
+"code": "11A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+611,
+1090,
+37,
+14
+],
+"code": "33E"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+2901,
+1230,
+42,
+21
+],
+"code": "22A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+311,
+2064,
+43,
+20
+],
+"code": "27A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2770,
+1567,
+40,
+21
+],
+"code": "29E"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+1615,
+426,
+41,
+21
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1100,
+1450,
+41,
+20
+],
+"code": "27C"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2116,
+1137,
+40,
+22
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+628,
+1715,
+41,
+22
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+961,
+682,
+41,
+22
+],
+"code": "32B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-03.png",
+"box": [
+2414,
+2066,
+42,
+22
+],
+"code": "28F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1514,
+889,
+39,
+21
+],
+"code": "17B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+493,
+443,
+38,
+20
+],
+"code": "19B"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1754,
+1282,
+40,
+21
+],
+"code": "27B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1040,
+773,
+38,
+20
+],
+"code": "16B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+519,
+1349,
+40,
+21
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+1861,
+1822,
+38,
+20
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1560,
+1282,
+42,
+21
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"box": [
+2939,
+1040,
+34,
+20
+],
+"code": "2A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1610,
+1362,
+43,
+22
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2466,
+1524,
+42,
+20
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-03.png",
+"box": [
+2545,
+508,
+43,
+22
+],
+"code": "25E"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+3015,
+1757,
+40,
+19
+],
+"code": "13A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+1613,
+688,
+43,
+21
+],
+"code": "30A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+648,
+1663,
+42,
+23
+],
+"code": "28H"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-03.png",
+"box": [
+1894,
+1988,
+40,
+16
+],
+"code": "15G"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+2290,
+1636,
+38,
+23
+],
+"code": "5A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1754,
+669,
+40,
+22
+],
+"code": "25B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+2366,
+815,
+41,
+20
+],
+"code": "22A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2839,
+1567,
+42,
+20
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-03.png",
+"box": [
+1898,
+1157,
+42,
+20
+],
+"code": "31F"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+2258,
+661,
+43,
+21
+],
+"code": "28F"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+971,
+528,
+42,
+20
+],
+"code": "23G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+1687,
+884,
+42,
+21
+],
+"code": "20F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1598,
+1049,
+40,
+20
+],
+"code": "14D"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+2444,
+2153,
+40,
+20
+],
+"code": "12E"
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-02.png",
+"box": [
+2613,
+779,
+37,
+23
+],
+"code": "9D"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+2706,
+1058,
+42,
+21
+],
+"code": "33C"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-05.png",
+"box": [
+1799,
+1528,
+40,
+24
+],
+"code": "8E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+855,
+527,
+43,
+21
+],
+"code": "21G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+1769,
+2094,
+40,
+21
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+2391,
+1055,
+41,
+22
+],
+"code": "33B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2120,
+1752,
+37,
+23
+],
+"code": "16B"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+2766,
+614,
+38,
+19
+],
+"code": "10F"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2770,
+355,
+41,
+14
+],
+"code": "13F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-03.png",
+"box": [
+2426,
+2058,
+41,
+22
+],
+"code": "28F"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+302,
+1395,
+35,
+13
+],
+"code": "34F"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+3203,
+708,
+40,
+21
+],
+"code": "30D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+1618,
+1092,
+37,
+19
+],
+"code": "14D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+3152,
+710,
+42,
+21
+],
+"code": "30D"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+1451,
+409,
+40,
+21
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+515,
+861,
+34,
+18
+],
+"code": "14A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+2418,
+2028,
+39,
+21
+],
+"code": "12G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+1714,
+425,
+43,
+19
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+521,
+593,
+30,
+19
+],
+"code": "11A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+2159,
+1131,
+43,
+21
+],
+"code": "23B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+454,
+1110,
+36,
+15
+],
+"code": "8B"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+3197,
+276,
+41,
+21
+],
+"code": "13E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+629,
+1021,
+41,
+21
+],
+"code": "22D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1505,
+779,
+39,
+21
+],
+"code": "17D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2224,
+1046,
+41,
+22
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1712,
+532,
+35,
+14
+],
+"code": "3G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-04.png",
+"box": [
+780,
+551,
+43,
+21
+],
+"code": "21C"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+1596,
+1283,
+40,
+18
+],
+"code": "30H"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"box": [
+2484,
+990,
+29,
+21
+],
+"code": "2D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+312,
+1370,
+43,
+20
+],
+"code": "25C"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-03.png",
+"box": [
+2005,
+495,
+40,
+21
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1617,
+2163,
+30,
+22
+],
+"code": "3D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+949,
+1969,
+40,
+19
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1776,
+442,
+39,
+19
+],
+"code": "17H"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+1050,
+423,
+42,
+22
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1885,
+715,
+40,
+14
+],
+"code": "33B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+728,
+657,
+41,
+22
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+3188,
+601,
+40,
+21
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+604,
+456,
+43,
+22
+],
+"code": "34B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+975,
+1166,
+41,
+20
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2493,
+1301,
+42,
+22
+],
+"code": "28B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+1612,
+1597,
+39,
+15
+],
+"code": "31H"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1202,
+528,
+43,
+20
+],
+"code": "27G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+746,
+2000,
+41,
+20
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2058,
+1684,
+41,
+21
+],
+"code": "24G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+604,
+1236,
+41,
+22
+],
+"code": "32B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-02.png",
+"box": [
+1057,
+453,
+34,
+21
+],
+"code": "8B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1938,
+1106,
+28,
+21
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+798,
+529,
+42,
+20
+],
+"code": "20G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1754,
+405,
+40,
+23
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-02.png",
+"box": [
+1520,
+1665,
+42,
+16
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2119,
+427,
+38,
+22
+],
+"code": "15B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+950,
+1237,
+42,
+20
+],
+"code": "31B"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+1455,
+803,
+26,
+16
+],
+"code": "1A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1560,
+1629,
+42,
+21
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1041,
+1481,
+40,
+16
+],
+"code": "14H"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+1719,
+2142,
+44,
+23
+],
+"code": "27B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+359,
+395,
+39,
+14
+],
+"code": "15F"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+709,
+423,
+43,
+21
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+377,
+2026,
+41,
+21
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"box": [
+1647,
+661,
+27,
+19
+],
+"code": "7D"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2834,
+686,
+41,
+18
+],
+"code": "14F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+606,
+1243,
+41,
+21
+],
+"code": "32B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+2012,
+527,
+34,
+21
+],
+"code": "8G"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2287,
+1031,
+40,
+23
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+2341,
+1529,
+42,
+21
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+287,
+2080,
+41,
+16
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"box": [
+1651,
+660,
+27,
+20
+],
+"code": "7D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+2469,
+2071,
+33,
+18
+],
+"code": "4A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1018,
+525,
+44,
+20
+],
+"code": "24G"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+782,
+1396,
+42,
+21
+],
+"code": "26E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-02.png",
+"box": [
+1720,
+1355,
+34,
+21
+],
+"code": "2D"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2289,
+1376,
+38,
+21
+],
+"code": "12H"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1137,
+947,
+24,
+20
+],
+"code": "1D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+323,
+442,
+38,
+21
+],
+"code": "19D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+951,
+973,
+41,
+20
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+3123,
+715,
+42,
+22
+],
+"code": "22A"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"box": [
+2489,
+1014,
+30,
+21
+],
+"code": "2D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+523,
+576,
+32,
+19
+],
+"code": "11A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-03.png",
+"box": [
+1306,
+413,
+33,
+23
+],
+"code": "3D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-02.png",
+"box": [
+1696,
+1359,
+34,
+22
+],
+"code": "2D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-04.png",
+"box": [
+1859,
+1518,
+38,
+20
+],
+"code": "16A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+311,
+1021,
+43,
+22
+],
+"code": "23C"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-04.png",
+"box": [
+2142,
+1017,
+41,
+22
+],
+"code": "21C"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+1362,
+536,
+43,
+18
+],
+"code": "29G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1305,
+525,
+42,
+20
+],
+"code": "29G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2469,
+1002,
+39,
+23
+],
+"code": "28C"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"box": [
+447,
+1541,
+23,
+16
+],
+"code": "1A"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+1793,
+448,
+28,
+19
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"box": [
+2158,
+353,
+39,
+20
+],
+"code": "21F"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+1569,
+946,
+42,
+21
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1021,
+1147,
+40,
+22
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+560,
+2026,
+42,
+23
+],
+"code": "26E"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+1160,
+952,
+31,
+14
+],
+"code": "5D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+2259,
+1239,
+42,
+20
+],
+"code": "28H"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1933,
+601,
+31,
+20
+],
+"code": "6B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+2417,
+1973,
+39,
+14
+],
+"code": "24E"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+1269,
+1809,
+40,
+21
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+517,
+344,
+27,
+17
+],
+"code": "8A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2770,
+1308,
+40,
+20
+],
+"code": "29D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2059,
+1974,
+40,
+23
+],
+"code": "27G"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"box": [
+577,
+350,
+28,
+21
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+2488,
+627,
+43,
+21
+],
+"code": "12A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+353,
+458,
+37,
+20
+],
+"code": "16C"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+1393,
+428,
+37,
+14
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"box": [
+795,
+1792,
+41,
+22
+],
+"code": "16E"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+588,
+582,
+23,
+19
+],
+"code": "1D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+1084,
+2140,
+42,
+21
+],
+"code": "26A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2036,
+422,
+43,
+21
+],
+"code": "28F"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-05.png",
+"box": [
+1672,
+385,
+41,
+19
+],
+"code": "23B"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"box": [
+1759,
+643,
+43,
+23
+],
+"code": "20D"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2807,
+672,
+34,
+17
+],
+"code": "10F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+399,
+1766,
+43,
+22
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+3123,
+455,
+42,
+22
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1598,
+624,
+38,
+16
+],
+"code": "18A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+1569,
+1238,
+42,
+21
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+913,
+528,
+43,
+20
+],
+"code": "22G"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+733,
+540,
+38,
+15
+],
+"code": "18G"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+648,
+673,
+40,
+15
+],
+"code": "21E"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+747,
+1714,
+42,
+22
+],
+"code": "28B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+404,
+741,
+41,
+19
+],
+"code": "17A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-02.png",
+"box": [
+1065,
+1444,
+32,
+20
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1369,
+1665,
+38,
+14
+],
+"code": "25F"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+321,
+1478,
+41,
+22
+],
+"code": "27D"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+1895,
+1859,
+38,
+18
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1071,
+1152,
+39,
+22
+],
+"code": "16D"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"box": [
+637,
+429,
+34,
+21
+],
+"code": "5A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+2041,
+1747,
+43,
+22
+],
+"code": "22A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+745,
+1706,
+42,
+22
+],
+"code": "28B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-04.png",
+"box": [
+1848,
+1504,
+39,
+21
+],
+"code": "16A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-08.png",
+"box": [
+387,
+1466,
+43,
+21
+],
+"code": "22D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+514,
+1107,
+41,
+22
+],
+"code": "25B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1513,
+542,
+40,
+22
+],
+"code": "15B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-05.png",
+"box": [
+2598,
+948,
+42,
+23
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-03.png",
+"box": [
+783,
+512,
+43,
+21
+],
+"code": "21C"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+2070,
+1745,
+41,
+13
+],
+"code": "24G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+950,
+718,
+43,
+22
+],
+"code": "33A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1374,
+528,
+43,
+21
+],
+"code": "30G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-04.png",
+"box": [
+1849,
+1243,
+34,
+20
+],
+"code": "17A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+624,
+2061,
+36,
+20
+],
+"code": "6H"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+748,
+2007,
+41,
+20
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+1234,
+382,
+33,
+12
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-02.png",
+"box": [
+1290,
+614,
+40,
+18
+],
+"code": "18F"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2720,
+1521,
+39,
+21
+],
+"code": "11B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1362,
+525,
+43,
+20
+],
+"code": "30G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1033,
+1213,
+39,
+21
+],
+"code": "31B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+636,
+1529,
+40,
+19
+],
+"code": "20A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+2780,
+1309,
+40,
+20
+],
+"code": "29D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+563,
+526,
+39,
+21
+],
+"code": "16G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+2125,
+422,
+44,
+21
+],
+"code": "20H"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1601,
+1390,
+41,
+21
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+1656,
+1982,
+35,
+23
+],
+"code": "6F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1831,
+1165,
+42,
+22
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1525,
+1267,
+40,
+20
+],
+"code": "13B"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"box": [
+635,
+836,
+34,
+16
+],
+"code": "5B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+2779,
+1568,
+41,
+21
+],
+"code": "29E"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+950,
+449,
+42,
+21
+],
+"code": "33B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2841,
+1303,
+40,
+21
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+3152,
+965,
+42,
+21
+],
+"code": "30E"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-01.png",
+"box": [
+1517,
+822,
+36,
+21
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-05.png",
+"box": [
+2609,
+1320,
+31,
+21
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1602,
+1131,
+40,
+20
+],
+"code": "24B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+506,
+528,
+38,
+20
+],
+"code": "15G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+620,
+1020,
+40,
+20
+],
+"code": "22D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1332,
+593,
+39,
+14
+],
+"code": "18F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+1598,
+1540,
+38,
+19
+],
+"code": "31H"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"box": [
+280,
+1173,
+33,
+19
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+343,
+1938,
+39,
+19
+],
+"code": "17C"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+763,
+1612,
+43,
+22
+],
+"code": "27E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1320,
+1165,
+40,
+20
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+515,
+602,
+30,
+19
+],
+"code": "11A"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+791,
+537,
+39,
+13
+],
+"code": "19G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1038,
+1181,
+39,
+20
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+1567,
+1638,
+32,
+22
+],
+"code": "3G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+2185,
+643,
+43,
+21
+],
+"code": "30C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+677,
+526,
+39,
+21
+],
+"code": "18G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+1771,
+1335,
+39,
+21
+],
+"code": "13D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-05.png",
+"box": [
+380,
+1253,
+42,
+21
+],
+"code": "32D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1831,
+745,
+41,
+21
+],
+"code": "21D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+402,
+1773,
+43,
+21
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1605,
+613,
+36,
+20
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"box": [
+2153,
+352,
+40,
+21
+],
+"code": "21F"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1561,
+595,
+38,
+17
+],
+"code": "18A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+1901,
+1028,
+42,
+14
+],
+"code": "34A"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+2768,
+1306,
+38,
+21
+],
+"code": "12H"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1040,
+1534,
+37,
+17
+],
+"code": "11B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"box": [
+1564,
+1637,
+32,
+22
+],
+"code": "3G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-03.png",
+"box": [
+1577,
+2130,
+44,
+21
+],
+"code": "26A"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2288,
+685,
+39,
+21
+],
+"code": "10F"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+512,
+1379,
+41,
+21
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+3029,
+1109,
+34,
+17
+],
+"code": "4H"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+1607,
+398,
+38,
+20
+],
+"code": "17D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1928,
+1382,
+39,
+19
+],
+"code": "14C"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+2258,
+376,
+43,
+21
+],
+"code": "28D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-03.png",
+"box": [
+1592,
+2122,
+41,
+21
+],
+"code": "26A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1929,
+1641,
+39,
+22
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+1570,
+659,
+41,
+22
+],
+"code": "20D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+1617,
+434,
+41,
+22
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1923,
+608,
+29,
+20
+],
+"code": "6B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-05.png",
+"box": [
+380,
+1778,
+42,
+22
+],
+"code": "31D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+2118,
+425,
+44,
+19
+],
+"code": "20H"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2225,
+1391,
+39,
+21
+],
+"code": "12H"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1935,
+584,
+30,
+20
+],
+"code": "6B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-03.png",
+"box": [
+2946,
+592,
+34,
+21
+],
+"code": "6C"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"box": [
+2379,
+1285,
+30,
+21
+],
+"code": "3A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+389,
+527,
+40,
+20
+],
+"code": "13G"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+3278,
+1054,
+42,
+20
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+2762,
+1232,
+42,
+21
+],
+"code": "19F"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+2271,
+1885,
+41,
+21
+],
+"code": "24A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"box": [
+1506,
+786,
+37,
+15
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+614,
+1933,
+42,
+21
+],
+"code": "22D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+2270,
+2147,
+42,
+21
+],
+"code": "24H"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+637,
+776,
+39,
+21
+],
+"code": "21A"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+1149,
+447,
+32,
+20
+],
+"code": "8B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1585,
+1478,
+42,
+20
+],
+"code": "27H"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1884,
+978,
+41,
+21
+],
+"code": "34A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+2402,
+720,
+41,
+21
+],
+"code": "34B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+495,
+791,
+38,
+20
+],
+"code": "21B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+2402,
+974,
+41,
+20
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1326,
+1479,
+42,
+19
+],
+"code": "13H"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"box": [
+1342,
+1240,
+34,
+16
+],
+"code": "4H"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+2160,
+443,
+42,
+21
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-01.png",
+"box": [
+3051,
+707,
+37,
+18
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+727,
+1175,
+42,
+22
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+3027,
+1473,
+38,
+16
+],
+"code": "25E"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+2086,
+1231,
+35,
+21
+],
+"code": "8A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1557,
+2026,
+41,
+19
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-05.png",
+"box": [
+372,
+1778,
+41,
+22
+],
+"code": "31D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+570,
+976,
+40,
+21
+],
+"code": "19A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+400,
+530,
+39,
+20
+],
+"code": "13G"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+2295,
+687,
+42,
+20
+],
+"code": "28F"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+354,
+1692,
+37,
+22
+],
+"code": "8H"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"box": [
+2593,
+954,
+39,
+17
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1559,
+938,
+43,
+21
+],
+"code": "20A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+2714,
+995,
+41,
+21
+],
+"code": "28E"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1587,
+442,
+39,
+15
+],
+"code": "28E"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+402,
+2036,
+43,
+21
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+734,
+526,
+41,
+21
+],
+"code": "19G"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+651,
+1175,
+36,
+20
+],
+"code": "15C"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-05.png",
+"box": [
+735,
+2027,
+39,
+22
+],
+"code": "13H"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"box": [
+283,
+369,
+36,
+19
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+355,
+1130,
+37,
+21
+],
+"code": "16D"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1099,
+1109,
+40,
+21
+],
+"code": "25C"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-05.png",
+"box": [
+372,
+1252,
+43,
+21
+],
+"code": "32D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+665,
+447,
+42,
+20
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+566,
+422,
+43,
+20
+],
+"code": "28C"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+1172,
+339,
+36,
+20
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+2850,
+1342,
+37,
+17
+],
+"code": "12H"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+268,
+2027,
+42,
+23
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+2296,
+404,
+41,
+20
+],
+"code": "28D"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1754,
+1019,
+40,
+21
+],
+"code": "24A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1185,
+2026,
+40,
+22
+],
+"code": "30A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+1658,
+1610,
+30,
+21
+],
+"code": "1A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-03.png",
+"box": [
+1899,
+578,
+41,
+20
+],
+"code": "32G"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+323,
+1136,
+40,
+20
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1039,
+442,
+40,
+21
+],
+"code": "15E"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+3033,
+1581,
+44,
+20
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1099,
+771,
+41,
+20
+],
+"code": "26C"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+731,
+379,
+38,
+22
+],
+"code": "33A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+1416,
+2142,
+42,
+22
+],
+"code": "27A"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-02.png",
+"box": [
+1520,
+961,
+41,
+20
+],
+"code": "20A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1024,
+1494,
+37,
+21
+],
+"code": "11B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+2341,
+783,
+42,
+21
+],
+"code": "22A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2110,
+525,
+39,
+21
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-04.png",
+"box": [
+785,
+553,
+43,
+22
+],
+"code": "21C"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+1483,
+540,
+39,
+13
+],
+"code": "31G"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+385,
+680,
+41,
+18
+],
+"code": "17A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1031,
+687,
+41,
+21
+],
+"code": "29B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2815,
+1004,
+40,
+15
+],
+"code": "29C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1087,
+528,
+42,
+20
+],
+"code": "25G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1831,
+1512,
+41,
+22
+],
+"code": "20E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-02.png",
+"box": [
+1723,
+860,
+34,
+21
+],
+"code": "3D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+959,
+943,
+42,
+21
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2658,
+1782,
+36,
+21
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2770,
+700,
+41,
+16
+],
+"code": "14F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-04.png",
+"box": [
+1795,
+1865,
+36,
+21
+],
+"code": "14C"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-03.png",
+"box": [
+2092,
+902,
+43,
+22
+],
+"code": "18A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+2712,
+645,
+43,
+22
+],
+"code": "33E"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1368,
+969,
+39,
+20
+],
+"code": "20F"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+1178,
+1479,
+38,
+14
+],
+"code": "29F"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+3202,
+965,
+41,
+20
+],
+"code": "30E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-02.png",
+"box": [
+1725,
+448,
+28,
+21
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+3023,
+743,
+40,
+21
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+399,
+2029,
+43,
+21
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"box": [
+2170,
+375,
+35,
+13
+],
+"code": "21F"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1778,
+1117,
+37,
+12
+],
+"code": "19F"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1613,
+1104,
+40,
+21
+],
+"code": "24B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1028,
+535,
+44,
+13
+],
+"code": "24G"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-01.png",
+"box": [
+2975,
+656,
+38,
+19
+],
+"code": "10A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2467,
+1263,
+41,
+22
+],
+"code": "28B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2059,
+526,
+33,
+14
+],
+"code": "9G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+2072,
+1451,
+39,
+19
+],
+"code": "20G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+573,
+529,
+38,
+20
+],
+"code": "16G"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+646,
+416,
+41,
+21
+],
+"code": "18D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+521,
+850,
+34,
+18
+],
+"code": "14A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1330,
+1288,
+42,
+14
+],
+"code": "23F"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+2419,
+1017,
+41,
+19
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+312,
+1716,
+42,
+21
+],
+"code": "24C"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-05.png",
+"box": [
+2632,
+1351,
+30,
+14
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1598,
+1945,
+42,
+15
+],
+"code": "33H"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-02.png",
+"box": [
+1088,
+1437,
+32,
+21
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2749,
+1183,
+42,
+15
+],
+"code": "19F"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+2194,
+353,
+34,
+16
+],
+"code": "5A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+3165,
+396,
+32,
+21
+],
+"code": "10C"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2496,
+1043,
+39,
+22
+],
+"code": "28C"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-02.png",
+"box": [
+1330,
+938,
+42,
+20
+],
+"code": "20F"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+266,
+1352,
+43,
+16
+],
+"code": "22F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1512,
+1235,
+42,
+21
+],
+"code": "13B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+604,
+974,
+41,
+20
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+2812,
+1524,
+43,
+21
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+604,
+717,
+43,
+21
+],
+"code": "34A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1029,
+950,
+40,
+19
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1597,
+1319,
+41,
+15
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1021,
+398,
+39,
+20
+],
+"code": "14B"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+712,
+687,
+40,
+21
+],
+"code": "28B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+667,
+822,
+41,
+20
+],
+"code": "21A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+523,
+834,
+35,
+18
+],
+"code": "14A"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-01.png",
+"box": [
+1937,
+1136,
+34,
+21
+],
+"code": "2B"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+712,
+1214,
+42,
+20
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-03.png",
+"box": [
+2943,
+1060,
+34,
+20
+],
+"code": "2A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1039,
+790,
+41,
+20
+],
+"code": "16F"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+1612,
+1995,
+43,
+19
+],
+"code": "33H"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2719,
+1333,
+45,
+22
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+666,
+1579,
+41,
+18
+],
+"code": "20A"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+361,
+2081,
+42,
+19
+],
+"code": "27A"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+294,
+2062,
+41,
+23
+],
+"code": "27E"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"box": [
+2364,
+1622,
+43,
+21
+],
+"code": "30E"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1071,
+401,
+39,
+22
+],
+"code": "14C"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-03.png",
+"box": [
+1900,
+2042,
+40,
+16
+],
+"code": "15G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+2367,
+1567,
+42,
+20
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+272,
+998,
+38,
+21
+],
+"code": "21F"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2835,
+343,
+40,
+22
+],
+"code": "13E"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+960,
+1202,
+41,
+22
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+2071,
+526,
+32,
+22
+],
+"code": "9G"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1100,
+1787,
+42,
+21
+],
+"code": "24F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+2343,
+407,
+40,
+22
+],
+"code": "26A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2718,
+457,
+43,
+22
+],
+"code": "24C"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+1028,
+424,
+44,
+20
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-02.png",
+"box": [
+2322,
+1303,
+38,
+23
+],
+"code": "12D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2171,
+525,
+35,
+21
+],
+"code": "11G"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"box": [
+1341,
+430,
+37,
+22
+],
+"code": "4E"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+1603,
+1274,
+42,
+15
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+2996,
+522,
+41,
+22
+],
+"code": "24B"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+1278,
+357,
+35,
+18
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+304,
+2061,
+42,
+20
+],
+"code": "27A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+3140,
+462,
+43,
+21
+],
+"code": "30C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+3140,
+966,
+43,
+20
+],
+"code": "30E"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+2340,
+1155,
+42,
+22
+],
+"code": "24A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+605,
+980,
+42,
+20
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+846,
+525,
+42,
+20
+],
+"code": "21G"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-05.png",
+"box": [
+2719,
+1412,
+35,
+22
+],
+"code": "6H"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2718,
+1092,
+42,
+21
+],
+"code": "25C"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1528,
+570,
+39,
+19
+],
+"code": "15B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+518,
+354,
+42,
+22
+],
+"code": "33G"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+2702,
+1755,
+37,
+20
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1611,
+1121,
+40,
+21
+],
+"code": "24B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2840,
+1044,
+41,
+21
+],
+"code": "29C"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1327,
+442,
+40,
+21
+],
+"code": "10E"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+355,
+2100,
+35,
+22
+],
+"code": "2H"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+743,
+529,
+40,
+21
+],
+"code": "19G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+2491,
+392,
+40,
+22
+],
+"code": "12A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1600,
+1679,
+40,
+21
+],
+"code": "30F"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1931,
+1621,
+38,
+21
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+3064,
+1122,
+43,
+22
+],
+"code": "29F"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+632,
+2071,
+36,
+13
+],
+"code": "6H"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1872,
+441,
+41,
+22
+],
+"code": "14E"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2719,
+714,
+42,
+22
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1930,
+863,
+34,
+20
+],
+"code": "11C"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-05.png",
+"box": [
+2621,
+971,
+43,
+22
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+564,
+982,
+39,
+20
+],
+"code": "19A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+3152,
+461,
+42,
+21
+],
+"code": "30C"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2806,
+1018,
+39,
+20
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+2400,
+460,
+43,
+20
+],
+"code": "32B"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+2769,
+273,
+30,
+21
+],
+"code": "9E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+2122,
+525,
+39,
+22
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+2493,
+1568,
+42,
+19
+],
+"code": "28A"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+2186,
+2153,
+41,
+21
+],
+"code": "13E"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+3186,
+1230,
+42,
+22
+],
+"code": "21B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+602,
+450,
+43,
+21
+],
+"code": "34B"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-01.png",
+"box": [
+2296,
+1269,
+41,
+19
+],
+"code": "28H"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+951,
+980,
+42,
+20
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-03.png",
+"box": [
+2025,
+487,
+41,
+21
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2123,
+1500,
+34,
+21
+],
+"code": "14B"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+2996,
+1179,
+43,
+14
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2773,
+1391,
+38,
+20
+],
+"code": "8H"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1073,
+783,
+36,
+17
+],
+"code": "16C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+304,
+1713,
+42,
+21
+],
+"code": "24C"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+321,
+790,
+41,
+22
+],
+"code": "21D"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+1018,
+543,
+42,
+12
+],
+"code": "23G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1510,
+1527,
+34,
+14
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+1434,
+527,
+40,
+21
+],
+"code": "31G"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+2935,
+1716,
+42,
+21
+],
+"code": "13A"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"box": [
+2369,
+702,
+39,
+23
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+1332,
+1793,
+38,
+23
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+1154,
+1448,
+30,
+15
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+1648,
+1794,
+39,
+20
+],
+"code": "13A"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-02.png",
+"box": [
+2274,
+1688,
+39,
+23
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+782,
+1655,
+42,
+21
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+2848,
+991,
+40,
+18
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2407,
+1684,
+39,
+20
+],
+"code": "14G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+1059,
+419,
+43,
+23
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+581,
+342,
+28,
+22
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-04.png",
+"box": [
+1859,
+1257,
+34,
+20
+],
+"code": "17A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+779,
+443,
+40,
+21
+],
+"code": "16E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+965,
+1163,
+40,
+21
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+2835,
+1312,
+38,
+20
+],
+"code": "29D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2226,
+701,
+40,
+20
+],
+"code": "10F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+603,
+710,
+42,
+21
+],
+"code": "34A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+2381,
+426,
+43,
+20
+],
+"code": "21H"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+632,
+1971,
+40,
+19
+],
+"code": "22D"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-03.png",
+"box": [
+2725,
+395,
+44,
+21
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1513,
+1582,
+40,
+20
+],
+"code": "10B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+1615,
+697,
+43,
+22
+],
+"code": "30A"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1919,
+1648,
+38,
+22
+],
+"code": "12B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-02.png",
+"box": [
+558,
+426,
+41,
+20
+],
+"code": "28C"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+1979,
+1147,
+38,
+16
+],
+"code": "11A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+2489,
+741,
+42,
+20
+],
+"code": "12A"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+3023,
+790,
+40,
+21
+],
+"code": "20E"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+291,
+362,
+41,
+15
+],
+"code": "32G"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+950,
+456,
+43,
+20
+],
+"code": "33B"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+3200,
+613,
+37,
+19
+],
+"code": "14F"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+354,
+696,
+36,
+21
+],
+"code": "14D"
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-02.png",
+"box": [
+2318,
+1037,
+41,
+23
+],
+"code": "11D"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+3140,
+712,
+43,
+21
+],
+"code": "30D"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+2394,
+644,
+41,
+21
+],
+"code": "30E"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"box": [
+1763,
+384,
+39,
+23
+],
+"code": "25G"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-04.png",
+"box": [
+1567,
+266,
+43,
+22
+],
+"code": "23C"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-03.png",
+"box": [
+2726,
+801,
+40,
+21
+],
+"code": "25E"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+1612,
+1334,
+39,
+18
+],
+"code": "30H"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"box": [
+2850,
+641,
+35,
+18
+],
+"code": "10F"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1885,
+1233,
+40,
+20
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+1099,
+434,
+41,
+13
+],
+"code": "29C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1077,
+526,
+42,
+20
+],
+"code": "25G"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+517,
+1368,
+39,
+22
+],
+"code": "30B"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+2161,
+788,
+40,
+21
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+511,
+1119,
+40,
+21
+],
+"code": "25B"
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+580,
+2062,
+42,
+21
+],
+"code": "27D"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+1721,
+423,
+43,
+21
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"box": [
+2655,
+1347,
+30,
+19
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1933,
+846,
+33,
+20
+],
+"code": "11C"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-02.png",
+"box": [
+1085,
+859,
+33,
+20
+],
+"code": "4D"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+1883,
+452,
+42,
+19
+],
+"code": "31B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-04.png",
+"box": [
+3008,
+704,
+42,
+22
+],
+"code": "18B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+1134,
+526,
+42,
+21
+],
+"code": "26G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-05.png",
+"box": [
+2598,
+1343,
+30,
+20
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+2173,
+536,
+38,
+15
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-05.png",
+"box": [
+2588,
+970,
+43,
+22
+],
+"code": "20B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+1902,
+1280,
+40,
+18
+],
+"code": "31A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+635,
+401,
+41,
+20
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+709,
+950,
+44,
+20
+],
+"code": "30A"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+516,
+530,
+38,
+21
+],
+"code": "15G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+1611,
+1862,
+40,
+14
+],
+"code": "32H"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+686,
+528,
+39,
+21
+],
+"code": "18G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+486,
+1158,
+36,
+21
+],
+"code": "8B"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-04.png",
+"box": [
+2404,
+979,
+38,
+20
+],
+"code": "21A"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"box": [
+2600,
+1326,
+31,
+20
+],
+"code": "6A"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-02.png",
+"box": [
+2386,
+423,
+43,
+22
+],
+"code": "21H"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1597,
+969,
+41,
+20
+],
+"code": "20A"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+2838,
+1375,
+37,
+22
+],
+"code": "8H"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-04.png",
+"box": [
+1615,
+1730,
+40,
+20
+],
+"code": "30F"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-01.png",
+"box": [
+950,
+1244,
+43,
+20
+],
+"code": "31B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+1022,
+744,
+38,
+21
+],
+"code": "16B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2403,
+1109,
+43,
+22
+],
+"code": "29G"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1040,
+426,
+38,
+19
+],
+"code": "14B"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-E1-EN-p-01.png",
+"box": [
+457,
+529,
+39,
+19
+],
+"code": "14G"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"box": [
+1368,
+621,
+39,
+17
+],
+"code": "18F"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+3003,
+1109,
+44,
+22
+],
+"code": "32A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+266,
+297,
+43,
+22
+],
+"code": "32G"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+619,
+1712,
+42,
+22
+],
+"code": "26D"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+2765,
+959,
+40,
+21
+],
+"code": "10G"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"box": [
+1936,
+1123,
+28,
+20
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-01.png",
+"box": [
+950,
+712,
+42,
+21
+],
+"code": "33A"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"box": [
+793,
+1748,
+41,
+21
+],
+"code": "16E"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"box": [
+1926,
+1132,
+27,
+14
+],
+"code": "9B"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-02.png",
+"box": [
+1479,
+2087,
+41,
+22
+],
+"code": "12D"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1527,
+919,
+39,
+20
+],
+"code": "17B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-03.png",
+"box": [
+1887,
+536,
+44,
+20
+],
+"code": "32G"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-02.png",
+"box": [
+1521,
+1312,
+41,
+16
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+1143,
+1435,
+41,
+21
+],
+"code": "29F"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+2118,
+784,
+39,
+21
+],
+"code": "17B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-01.png",
+"box": [
+2058,
+1397,
+41,
+20
+],
+"code": "20G"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"box": [
+647,
+921,
+41,
+21
+],
+"code": "10E"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+779,
+2026,
+43,
+21
+],
+"code": "29A"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"box": [
+1930,
+1365,
+38,
+19
+],
+"code": "14C"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"box": [
+3204,
+1302,
+32,
+19
+],
+"code": "8H"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2806,
+1369,
+38,
+19
+],
+"code": "12H"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-02.png",
+"box": [
+1291,
+961,
+40,
+20
+],
+"code": "20F"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+2271,
+678,
+28,
+15
+],
+"code": "9A"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-02.png",
+"box": [
+453,
+732,
+39,
+16
+],
+"code": "14E"
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-02.png",
+"box": [
+1699,
+455,
+29,
+20
+],
+"code": "7B"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+635,
+1151,
+41,
+21
+],
+"code": "23A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1525,
+1618,
+39,
+20
+],
+"code": "10B"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"box": [
+1155,
+954,
+32,
+21
+],
+"code": "5D"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+763,
+1343,
+43,
+22
+],
+"code": "25E"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-05.png",
+"box": [
+1069,
+1527,
+40,
+23
+],
+"code": "12E"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+2228,
+353,
+34,
+14
+],
+"code": "9F"
+},
+{
+"picture": "sheets/nd-500/324307-5107-control-2-files/sources/ND-324307-C1-EN-p-01.png",
+"box": [
+2194,
+931,
+34,
+23
+],
+"code": "6B"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-06.png",
+"box": [
+1842,
+1202,
+40,
+15
+],
+"code": "23D"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+3002,
+454,
+45,
+22
+],
+"code": "25A"
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-03.png",
+"box": [
+730,
+913,
+39,
+22
+],
+"code": "30A"
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-05.png",
+"box": [
+1101,
+1205,
+38,
+14
+],
+"code": "16D"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+2485,
+2094,
+40,
+23
+],
+"code": "21B"
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-04.png",
+"box": [
+1805,
+1877,
+36,
+20
+],
+"code": "14C"
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+932,
+1931,
+41,
+21
+],
+"code": "24D"
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-01.png",
+"box": [
+2260,
+951,
+41,
+22
+],
+"code": "28G"
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2972,
+1784,
+39,
+20
+],
+"code": "13A"
+}
+]
+}

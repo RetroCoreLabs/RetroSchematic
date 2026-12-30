@@ -75,7 +75,10 @@ namespace RetroSchematic.Tests
         // written in each part is read (ChipStacks.cs, now one of the sources; PageWork.SplitStacks),
         // only for a board type marked stackedChips, which is the ND-500 type alone. A NORD-10 or
         // ND-100 page takes none of the new steps, and still no ND-500 page has a stored reading
-        private const string AnalyserSourceHash = "8d420f984b8823e3393cf41c61bd47f5fe183b3a744799c870a8388e1f521b3d";
+        // 2026-12-31 (version stays 10): a board type can name its letter network (letters-B for the
+        // ND-500 type; PageAnalyser.LettersFor), and a stored reading's key then holds that file too.
+        // Six NORD-10 and ND-100 pages were read before and after and gave the same finds
+        private const string AnalyserSourceHash = "bf8d138851ca356889598313c9fd8fc60de23f9462cd0236cb913062774ee593";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs" };
 

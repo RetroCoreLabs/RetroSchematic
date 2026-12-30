@@ -35,6 +35,31 @@ the window. The MCP tool `review_finish` (or `retroschematic review-finish <src>
 boxes and starts it; the held-out pages are fixed in `data/review-heldout.json`. The whole
 procedure is in `src/docs/manual-verify.md`.
 
+## Teaching the letter network a new hand
+
+The pages and letter piles that `train3.py` made `letters-A` from were work files and are not
+kept, so a new letter network goes on from the old one's weights (`scripts/lettertune.py`):
+
+1. `python -I scripts/harvestpages.py <work>/h10 1.0 <page pictures>` cuts letter-size pieces
+   from the stored pages of the cards in the new hand (and `... <work>/h16 1.6 ...` for the small
+   writing, cut from the page made larger).
+2. `python -I scripts/cluster.py <work>/h10 ../../models/letters-A.onnx 400` sorts them into
+   look-alike piles and draws a picture sheet per 20 piles; each pile gets a name in a names file
+   (`<pile> <name>`, `x` = not a character, `-` = left out).
+3. The same cut from pages the network already reads (no names needed) holds it to its old
+   answers there.
+4. Codes whose characters are joined: a list of pictures, the box of the writing and the code
+   read by eye (`--codes`).
+5. `python -I scripts/lettertune.py <old.onnx> <new.onnx> <result.json> --old <dir> ... --new
+   <dir> <names> ... --codes <codes.json> <read.txt> 1-34 ABCDEFGH` trains and prints what it
+   measures on what was kept out.
+
+`data/labels-nd500/` holds what made `letters-B` (the ND-500 drawings): the pile names of both
+cuts, the codes read by eye, the run's result, and 258 chip type notes read by eye that nothing
+uses yet. The new network goes into `src/models/` with its numbers in `src/models/README.md`,
+and a board type names it (`letterNetwork`, `src/docs/FORMAT.md`). Measure the pages of the
+other machines before and after with `retroschematic analyse-page` against their checked boxes.
+
 ## The chip type network
 
 `scripts/typenet.py` trains and measures the network that gives a chip or gate box its type from

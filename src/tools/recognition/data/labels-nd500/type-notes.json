@@ -1,0 +1,2585 @@
+{
+"note": "Chip type notes under the foot of chip boxes on ND-500 pages: the picture (from src/), the strip under the box in its pixels (x, y, width, height; the note is somewhere in it) and the text as read by AI sessions on 2026-12-30 from numbered cut-outs. Not checked a second time, and not used for any training yet.",
+"notes": [
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-03.png",
+"strip": [
+1440,
+2253,
+240,
+46
+],
+"text": "S182/F182"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-03.png",
+"strip": [
+904,
+2251,
+240,
+46
+],
+"text": "S182/F182"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-03.png",
+"strip": [
+2961,
+1522,
+240,
+46
+],
+"text": "S182/F182"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-03.png",
+"strip": [
+2960,
+1173,
+240,
+46
+],
+"text": "S182/F182"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1311,
+1246,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1987,
+573,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1311,
+907,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+833,
+2259,
+240,
+46
+],
+"text": "S153/F153"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1312,
+1584,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1311,
+569,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1988,
+1247,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+2356,
+2232,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1988,
+909,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1313,
+1924,
+240,
+46
+],
+"text": "148/F148"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1085,
+568,
+240,
+46
+],
+"text": "S240/F240"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1087,
+1246,
+240,
+46
+],
+"text": "S240/F240"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1088,
+1584,
+240,
+46
+],
+"text": "S240/F240"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-04.png",
+"strip": [
+1088,
+1924,
+240,
+46
+],
+"text": "S240/F240"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-06.png",
+"strip": [
+1931,
+1139,
+240,
+46
+],
+"text": "74S381/74F381"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-06.png",
+"strip": [
+1537,
+1561,
+240,
+46
+],
+"text": "74S381/74F381"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-06.png",
+"strip": [
+2438,
+1990,
+240,
+46
+],
+"text": "74S240/74F240"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-06.png",
+"strip": [
+3114,
+613,
+240,
+46
+],
+"text": "74S158/74F158"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"strip": [
+2644,
+1530,
+240,
+46
+],
+"text": "74S182/74F182"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"strip": [
+387,
+2144,
+240,
+46
+],
+"text": "74S153/74F153"
+},
+{
+"picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
+"strip": [
+434,
+1672,
+240,
+46
+],
+"text": "74S240/74F240"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-03.png",
+"strip": [
+1135,
+2278,
+240,
+46
+],
+"text": "3xF153"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-03.png",
+"strip": [
+733,
+2276,
+240,
+46
+],
+"text": "2xF153"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-03.png",
+"strip": [
+1134,
+1120,
+240,
+46
+],
+"text": "2xF533"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"strip": [
+352,
+2289,
+240,
+46
+],
+"text": "2xF153"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"strip": [
+3137,
+1760,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-04.png",
+"strip": [
+1100,
+1132,
+240,
+46
+],
+"text": "3xF533"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"strip": [
+1937,
+2317,
+240,
+46
+],
+"text": "F139"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+2153,
+1190,
+240,
+46
+],
+"text": "(PAL10H8)"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+2154,
+1590,
+240,
+46
+],
+"text": "F153"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+316,
+2058,
+240,
+46
+],
+"text": "F182"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+715,
+600,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+2784,
+505,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+1635,
+501,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+2152,
+502,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+718,
+1812,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+718,
+1205,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+1635,
+817,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-06.png",
+"strip": [
+1810,
+2026,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+1323,
+1053,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+1323,
+651,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+618,
+649,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+619,
+1054,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+2850,
+994,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+2360,
+1425,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+1324,
+1457,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+620,
+1457,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
+"strip": [
+2360,
+980,
+240,
+46
+],
+"text": "F138"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"strip": [
+2603,
+1400,
+240,
+46
+],
+"text": "4xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"strip": [
+735,
+2234,
+240,
+46
+],
+"text": "2xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"strip": [
+2979,
+1399,
+240,
+46
+],
+"text": "4xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
+"strip": [
+275,
+2234,
+240,
+46
+],
+"text": "2xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"strip": [
+361,
+2258,
+240,
+46
+],
+"text": "2x74S153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-02.png",
+"strip": [
+1915,
+1766,
+240,
+46
+],
+"text": "6x74S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"strip": [
+2141,
+1165,
+240,
+46
+],
+"text": "(PAL10H8)"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"strip": [
+696,
+575,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"strip": [
+700,
+1181,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"strip": [
+701,
+1788,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-04.png",
+"strip": [
+2458,
+1137,
+240,
+46
+],
+"text": "S244"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"strip": [
+2608,
+1399,
+240,
+46
+],
+"text": "4xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"strip": [
+738,
+2239,
+240,
+46
+],
+"text": "2xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"strip": [
+278,
+2238,
+240,
+46
+],
+"text": "2xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"strip": [
+2985,
+1397,
+240,
+46
+],
+"text": "4xS153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"strip": [
+1222,
+2280,
+240,
+46
+],
+"text": "3x74S153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"strip": [
+359,
+2281,
+240,
+46
+],
+"text": "2x74S153"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-06.png",
+"strip": [
+1913,
+1789,
+240,
+46
+],
+"text": "6x74S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"strip": [
+2145,
+1168,
+240,
+46
+],
+"text": "(PAL10H8)"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"strip": [
+700,
+579,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"strip": [
+702,
+1789,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"strip": [
+702,
+1184,
+240,
+46
+],
+"text": "S157"
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"strip": [
+2462,
+1139,
+240,
+46
+],
+"text": "S244"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-03.png",
+"strip": [
+556,
+499,
+240,
+46
+],
+"text": "74S373"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"strip": [
+2354,
+860,
+240,
+46
+],
+"text": "S373"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"strip": [
+2352,
+1778,
+240,
+46
+],
+"text": "S244"
+},
+{
+"picture": "sheets/nd-500/324162-5009-arith-2-f-files/sources/ND-324162-F1-EN-p-04.png",
+"strip": [
+1747,
+1058,
+240,
+46
+],
+"text": "3xS244"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+799,
+1045,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+454,
+1045,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2820,
+558,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2273,
+557,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2821,
+904,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2273,
+902,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2273,
+1591,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2274,
+1247,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2821,
+1246,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+2822,
+1589,
+240,
+46
+],
+"text": "74F280"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+1436,
+524,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+454,
+1452,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+1634,
+1938,
+240,
+46
+],
+"text": "74F240"
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"strip": [
+1317,
+1911,
+240,
+46
+],
+"text": "74S175"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1039,
+543,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1038,
+1523,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1672,
+949,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+2248,
+530,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1039,
+947,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1672,
+1439,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+1673,
+545,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+2245,
+924,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-01.png",
+"strip": [
+294,
+1463,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+1481,
+1711,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+1278,
+877,
+240,
+46
+],
+"text": "F245"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+1279,
+531,
+240,
+46
+],
+"text": "F245"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+2918,
+709,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+2459,
+507,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+2919,
+1168,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+1280,
+1250,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-02.png",
+"strip": [
+333,
+1306,
+240,
+46
+],
+"text": "4xF373"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-03.png",
+"strip": [
+1949,
+1129,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-03.png",
+"strip": [
+2782,
+674,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-03.png",
+"strip": [
+1460,
+1358,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-03.png",
+"strip": [
+770,
+680,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+1056,
+883,
+240,
+46
+],
+"text": "HY5010-100"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+2577,
+713,
+240,
+46
+],
+"text": "HY5010-100"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+1057,
+1920,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+1830,
+1917,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+2578,
+1460,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+2578,
+1087,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324164-5110-memory-channel-control-files/sources/ND-324164-L1-EN-p-04.png",
+"strip": [
+513,
+1227,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-01.png",
+"strip": [
+1925,
+1277,
+240,
+46
+],
+"text": "74F374"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-01.png",
+"strip": [
+2958,
+815,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+251,
+1042,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+600,
+1040,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+249,
+552,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+598,
+550,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+1039,
+1398,
+240,
+46
+],
+"text": "74123"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+1042,
+1689,
+240,
+46
+],
+"text": "74123"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+2922,
+1857,
+240,
+46
+],
+"text": "74F240"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+1154,
+463,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+1156,
+835,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324165-5116-memory-channel-driver-files/sources/ND-324165-A1-EN-p-05.png",
+"strip": [
+2605,
+1863,
+240,
+46
+],
+"text": "74S175"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-01.png",
+"strip": [
+2012,
+1337,
+240,
+46
+],
+"text": "74F374"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-01.png",
+"strip": [
+3035,
+869,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+545,
+1072,
+240,
+46
+],
+"text": "74F350"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+546,
+723,
+240,
+46
+],
+"text": "74F350"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+892,
+722,
+240,
+46
+],
+"text": "74F350"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+892,
+1420,
+240,
+46
+],
+"text": "74F350"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+890,
+1767,
+240,
+46
+],
+"text": "74F350"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1352,
+750,
+240,
+46
+],
+"text": "74F373"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1352,
+1099,
+240,
+46
+],
+"text": "74F373"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1583,
+1447,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1583,
+1098,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1583,
+1795,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1352,
+1795,
+240,
+46
+],
+"text": "74F373"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-02.png",
+"strip": [
+1584,
+750,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+366,
+1057,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+708,
+1056,
+240,
+46
+],
+"text": "74F153"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+1140,
+1420,
+240,
+46
+],
+"text": "74123"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+1259,
+855,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+1140,
+1712,
+240,
+46
+],
+"text": "74123"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+3001,
+1900,
+240,
+46
+],
+"text": "74F240"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+363,
+1432,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+1259,
+479,
+240,
+46
+],
+"text": "74F244"
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-05.png",
+"strip": [
+2688,
+1901,
+240,
+46
+],
+"text": "74S175"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"strip": [
+1770,
+1485,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"strip": [
+1135,
+1571,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"strip": [
+1772,
+580,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+401,
+1335,
+240,
+46
+],
+"text": "4xF373"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+1352,
+897,
+240,
+46
+],
+"text": "F245"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+1352,
+548,
+240,
+46
+],
+"text": "F245"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+1553,
+1741,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+832,
+896,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+2534,
+518,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"strip": [
+2995,
+720,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-03.png",
+"strip": [
+1165,
+2180,
+240,
+46
+],
+"text": "HY5010-100"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-03.png",
+"strip": [
+1513,
+1948,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-03.png",
+"strip": [
+823,
+710,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"strip": [
+1110,
+903,
+240,
+46
+],
+"text": "HY5010-100"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"strip": [
+1883,
+1952,
+240,
+46
+],
+"text": "F241"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"strip": [
+2632,
+1104,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"strip": [
+1885,
+555,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-04.png",
+"strip": [
+564,
+554,
+240,
+46
+],
+"text": "F74"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1940,
+578,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1780,
+1760,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+2903,
+1451,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1532,
+461,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1781,
+970,
+240,
+46
+],
+"text": "S373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1007,
+463,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1780,
+2186,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1487,
+1761,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+1488,
+970,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+2467,
+578,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"strip": [
+2351,
+969,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-04.png",
+"strip": [
+703,
+1708,
+240,
+46
+],
+"text": "4xF153"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-04.png",
+"strip": [
+266,
+1709,
+240,
+46
+],
+"text": "4xF153"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-04.png",
+"strip": [
+1288,
+2028,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-04.png",
+"strip": [
+1697,
+2024,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-04.png",
+"strip": [
+2165,
+2315,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"strip": [
+1456,
+1718,
+240,
+46
+],
+"text": "2xF153"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"strip": [
+2333,
+1863,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"strip": [
+781,
+2188,
+240,
+46
+],
+"text": "2xF244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"strip": [
+3006,
+1014,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"strip": [
+3006,
+661,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+2381,
+855,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+419,
+1879,
+240,
+46
+],
+"text": "S138"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+2698,
+505,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+275,
+1558,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+275,
+1207,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+2033,
+2278,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+391,
+889,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+279,
+512,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+506,
+510,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+275,
+2224,
+240,
+46
+],
+"text": "F258"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"strip": [
+2410,
+361,
+240,
+46
+],
+"text": "F139"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1545,
+663,
+240,
+46
+],
+"text": "S85"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1546,
+1132,
+240,
+46
+],
+"text": "S85"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1166,
+1074,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+931,
+1075,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+2451,
+1507,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+898,
+1894,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+2219,
+549,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1603,
+1541,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1281,
+1541,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+897,
+2332,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+2013,
+1512,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1133,
+1894,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"strip": [
+1807,
+2302,
+240,
+46
+],
+"text": "F138"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-08.png",
+"strip": [
+1780,
+716,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-08.png",
+"strip": [
+1456,
+1479,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-08.png",
+"strip": [
+2654,
+1594,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-08.png",
+"strip": [
+375,
+1623,
+240,
+46
+],
+"text": "F157"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-02.png",
+"strip": [
+2181,
+2269,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-02.png",
+"strip": [
+1302,
+1972,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-02.png",
+"strip": [
+1713,
+1969,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+1452,
+1676,
+240,
+46
+],
+"text": "2xF153"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+778,
+2148,
+240,
+46
+],
+"text": "2xF244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+2328,
+1820,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+2328,
+1030,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+2328,
+1497,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+2999,
+972,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"strip": [
+2328,
+619,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2442,
+1876,
+240,
+46
+],
+"text": "F169"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2033,
+2242,
+240,
+46
+],
+"text": "F244"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2990,
+592,
+240,
+46
+],
+"text": "F240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2471,
+2239,
+240,
+46
+],
+"text": "S240"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+256,
+2184,
+240,
+46
+],
+"text": "F258"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+401,
+1824,
+240,
+46
+],
+"text": "S138"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+254,
+1147,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+3021,
+1724,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2699,
+792,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2379,
+790,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+487,
+451,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+371,
+827,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+254,
+452,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2698,
+445,
+240,
+46
+],
+"text": "F533"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2381,
+1142,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2701,
+1141,
+240,
+46
+],
+"text": "F534"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+254,
+1500,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"strip": [
+2407,
+301,
+240,
+46
+],
+"text": "F139"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+1857,
+1061,
+240,
+46
+],
+"text": "S85"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+1565,
+1061,
+240,
+46
+],
+"text": "S85"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+1858,
+595,
+240,
+46
+],
+"text": "S85"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+951,
+1003,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+2848,
+1855,
+240,
+46
+],
+"text": "F373"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+917,
+2271,
+240,
+46
+],
+"text": "F374"
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"strip": [
+2468,
+1441,
+240,
+46
+],
+"text": "F240"
+}
+]
+}

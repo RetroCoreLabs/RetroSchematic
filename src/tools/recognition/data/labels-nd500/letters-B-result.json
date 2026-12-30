@@ -1,0 +1,199 @@
+{
+ "old_network": "letters-A.onnx",
+ "old_pieces_train": 611923,
+ "old_pieces_kept_out": 126766,
+ "new_letters_train": 117805,
+ "new_letters_kept_out": 20455,
+ "passes": [
+  {
+   "pass": 0,
+   "new_loss": 0.41,
+   "old_loss": 0.2974,
+   "new_right": 0.9124,
+   "old_same": 0.9232,
+   "codes_right": 84,
+   "codes_kept_out": 90
+  },
+  {
+   "pass": 1,
+   "new_loss": 0.358,
+   "old_loss": 0.25,
+   "new_right": 0.9095,
+   "old_same": 0.9229,
+   "codes_right": 83,
+   "codes_kept_out": 90
+  },
+  {
+   "pass": 2,
+   "new_loss": 0.255,
+   "old_loss": 0.2746,
+   "new_right": 0.9079,
+   "old_same": 0.9246,
+   "codes_right": 79,
+   "codes_kept_out": 90
+  },
+  {
+   "pass": 3,
+   "new_loss": 0.214,
+   "old_loss": 0.3077,
+   "new_right": 0.9068,
+   "old_same": 0.9282,
+   "codes_right": 80,
+   "codes_kept_out": 90
+  },
+  {
+   "pass": 4,
+   "new_loss": 0.279,
+   "old_loss": 0.269,
+   "new_right": 0.9036,
+   "old_same": 0.9317,
+   "codes_right": 78,
+   "codes_kept_out": 90
+  },
+  {
+   "pass": 5,
+   "new_loss": 0.323,
+   "old_loss": 0.2805,
+   "new_right": 0.9042,
+   "old_same": 0.9327,
+   "codes_right": 79,
+   "codes_kept_out": 90
+  }
+ ],
+ "chosen_pass": 0,
+ "new_letters_right_old_network": 0.8507,
+ "new_letters_right_new_network": 0.9124,
+ "old_pieces_same_first_answer": 0.9232,
+ "codes_read_by_eye": 545,
+ "codes_right_kept_out_old_network": [
+  69,
+  90
+ ],
+ "codes_right_kept_out_new_network": [
+  84,
+  90
+ ],
+ "per_class_right_of": {
+  "E": [
+   514,
+   529
+  ],
+  "x": [
+   4476,
+   5898
+  ],
+  "R": [
+   151,
+   161
+  ],
+  "2": [
+   1874,
+   1902
+  ],
+  "3": [
+   1449,
+   1461
+  ],
+  "5": [
+   1047,
+   1073
+  ],
+  "7": [
+   1071,
+   1081
+  ],
+  "B": [
+   207,
+   224
+  ],
+  "9": [
+   458,
+   466
+  ],
+  "1": [
+   1606,
+   1619
+  ],
+  "6": [
+   554,
+   615
+  ],
+  "X": [
+   217,
+   218
+  ],
+  "F": [
+   684,
+   704
+  ],
+  "G": [
+   112,
+   118
+  ],
+  "H": [
+   166,
+   175
+  ],
+  "4": [
+   743,
+   752
+  ],
+  "8": [
+   335,
+   337
+  ],
+  "A": [
+   449,
+   457
+  ],
+  "P": [
+   201,
+   213
+  ],
+  "S": [
+   136,
+   160
+  ],
+  "C": [
+   864,
+   881
+  ],
+  "D": [
+   474,
+   496
+  ],
+  "N": [
+   51,
+   53
+  ],
+  "T": [
+   201,
+   207
+  ],
+  "U": [
+   41,
+   44
+  ],
+  "M": [
+   92,
+   100
+  ],
+  "W": [
+   49,
+   51
+  ],
+  "L": [
+   189,
+   197
+  ],
+  "I": [
+   175,
+   180
+  ],
+  "Y": [
+   78,
+   83
+  ]
+ },
+ "seconds": 1580
+}

@@ -615,6 +615,12 @@ with its own position code written in it and the type once at the foot of the co
 drawings: `33A`, `33B`, `33C`, `33D` as one column with `4 x F240` under it). The page reader then
 gives one chip box per part of such a column. Left out, a chip is one box of its own.
 
+A board type may name the letter network its drawings are read with: `"letterNetwork":
+"letters-B"` is the file `letters-B.onnx` in the models folder (letters, digits and the minus
+sign only). Left out, the program's first letter network reads the page. A reading kept with a
+card remembers the named network's file among its `models`, so a new network makes the kept
+reading old.
+
 ```json
 "pcb": { "template": "nd100-card", "generation": "nd100-0.4in",
   "rows": [ { "name": "A", "fromMm": 0, "toMm": 44.2 }, { "name": "B", "fromMm": 44.2, "toMm": 74.42 } ] }

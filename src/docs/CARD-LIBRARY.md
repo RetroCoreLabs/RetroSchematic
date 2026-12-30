@@ -240,9 +240,15 @@ halves) cuts too. The code written in each part is read with the letter network.
 `retroschematic analyse-page <sheet> <source>` prints what the reader finds on one page (symbols
 with box, code and type, and the words), and stores nothing; it is the tool to measure a change
 to the reader with. Measured on sheet 1 of the sequencer card 324306 against a count by eye of
-its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 17 of the
-32 codes read right (before: 1); the type notes at the foot of the columns are not read yet, so a
-chip on an ND-500 page has no type from the reader.
+its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 27 of the
+32 codes read right (1 before the columns were split, 17 with the first letter network); the type
+notes at the foot of the columns are not read yet, so a chip on an ND-500 page has no type from
+the reader.
+
+The ND-500 pages are read with a letter network of their own, `letters-B` (the board type names
+it, docs/FORMAT.md; how it was taught is in `models/README.md`). The NORD-10 and ND-100 pages keep
+the first letter network: the new one gave more right codes on them in total, but made 36 of
+2483 checked boxes wrong that were right, so it is not used there.
 
 ### From checked boxes to chips
 

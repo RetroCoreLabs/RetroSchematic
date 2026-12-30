@@ -15,6 +15,7 @@ Original view, the MCP tool `connect_pin_on_page`, `tools/card-readings.py`).
 | `det-L3.onnx` | symbols on a hand-drawn page | NORD-10 and ND-100 hand-drawn pages |
 | `det-A.onnx` | symbols on a CAD-drawn page | ND-120, SCSI and other computer-drawn pages |
 | `letters-A.onnx` | one handwritten or printed character | position codes, chip type text, turning the page upright |
+| `letters-B.onnx` | the same, taught the hand of the ND-500 drawings | the same, on pages of a board type that names it (`letterNetwork`, the ND-500 card type) |
 | `types-B.onnx` (class names in `types-B.txt`, types drawn alike in `types-B-alike.txt`) | the chip type a chip or gate box is drawn as | a type for boxes with no written type and none from the parts list |
 | `pins-A.onnx` | the pin number written at a wire end on a chip or gate box | the wire reader (`read_wires`, `retroschematic read-wires`) |
 | `det-L3-before-R001.onnx` | the hand-drawn page finder that was in use until 2026-12-26 | nothing; kept by `review_use_model` so the step can be taken back |
@@ -141,6 +142,38 @@ The position code reader does not take the network's first answer: it scores eve
 board allows (NORD-10: numbers 1-19, letters A-E; ND-100: numbers 1-29, letters A-H and J) from
 the network's probabilities and keeps the best one, so a `4` the network half thinks is a `1`
 can still be read as `1` when only that fits the board.
+
+## The letter network for the ND-500 drawings (`letters-B`)
+
+Same input, output and classes as `letters-A`; the page reader uses it for a board type that names
+it (`"letterNetwork": "letters-B"` in `catalog/boards/nd500-card.json`).
+
+How it was trained (2026-12-30, `tools/recognition/scripts/lettertune.py`): it goes on from the
+weights of `letters-A`, because the pages and piles `letters-A` learned from were work files that
+are not kept. It learned three things together:
+
+- 117,805 separate letters and digits cut from 149 ND-500 pages (every card but 324306), sorted
+  into look-alike piles, each pile named by an AI session from a picture sheet and spot-checked;
+- 455 position codes written across the inside of chip boxes, their characters often joined
+  ("26A"), each read by an AI session from a cut-out: the window at each character, as the
+  sliding code reader takes it;
+- 611,923 pieces cut from the NORD-10 and ND-100 pages of the library, with no names: on these
+  it was held to the answers of `letters-A`.
+
+The names and readings are in `tools/recognition/data/labels-nd500/`, with the run's own result
+file.
+
+Measured on what it never trained on:
+
+| | `letters-A` | `letters-B` |
+|---|---|---|
+| ND-500 letters kept out (20,455) | 85.1 % right | 91.2 % right |
+| ND-500 codes kept out (90), read with the sliding reader's rule | 69 right | 84 right |
+| Sequencer card 324306, sheet 1, in the program (32 chips, counted by eye) | 17 codes right | 27 codes right |
+| NORD-10 and ND-100 pages: 2,483 checked boxes on 54 pages of 32 cards | 1,183 codes right | 1,224 codes right, but 36 that were right are wrong |
+
+Because of the 36, `letters-B` is not used on NORD-10 and ND-100 pages. On pieces of those pages
+kept out of training its first answer is that of `letters-A` on 92.3 %.
 
 ## The page-style rule
 

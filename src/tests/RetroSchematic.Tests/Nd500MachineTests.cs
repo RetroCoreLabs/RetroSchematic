@@ -4,6 +4,8 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System;
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using RetroSchematic.Model;
@@ -123,6 +125,45 @@ namespace RetroSchematic.Tests
             Assert.That(BoardTemplate.Find(Catalog, "nord10-card")!.StackedChips, Is.False);
             Assert.That(PageAnalyser.RangeOf(BoardGrid.Nd100).StackedChips, Is.False);
             Assert.That(PageAnalyser.RangeOf(BoardGrid.Nord10).StackedChips, Is.False);
+
+            // the ND-500 drawings are read with the letter network taught their hand; the older machines
+            // keep the program's first one
+            Assert.That(Nd500().LetterNetwork, Is.EqualTo("letters-B"));
+            Assert.That(Nd500().CodeRangeFor(null, null)!.LetterNetwork, Is.EqualTo("letters-B"));
+            Assert.That(BoardTemplate.Find(Catalog, "nd100-card")!.CodeRangeFor(null, null)!.LetterNetwork, Is.Null);
+            Assert.That(BoardTemplate.Find(Catalog, "nord10-card")!.LetterNetwork, Is.Null);
+            Assert.That(PageAnalyser.RangeOf(BoardGrid.Nd100).LetterNetwork, Is.Null);
+            Assert.That(PageAnalyser.RangeOf(BoardGrid.Nord10).LetterNetwork, Is.Null);
+            Assert.That(File.Exists(Path.Combine(PageAnalyser.DefaultModelsDir, PageAnalyser.LetterNetworkFile("letters-B"))), Is.True);
+        }
+
+        /// <summary>
+        /// A letter network's name is a plain file name stem; a stored reading remembers the named
+        /// network's file beside the three every run has; a name with no file is said plainly.
+        /// </summary>
+        [Test]
+        public void ANamedLetterNetwork_IsAPlainName_IsInTheStoredReadingsKey_AndMustBeThere()
+        {
+            Assert.That(PageAnalyser.LetterNetworkFile("letters-B"), Is.EqualTo("letters-B.onnx"));
+            Assert.Throws<ArgumentException>(() => PageAnalyser.LetterNetworkFile("../letters-B"));
+            Assert.Throws<ArgumentException>(() => PageAnalyser.LetterNetworkFile("a.b"));
+            Assert.Throws<ArgumentException>(() => PageAnalyser.LetterNetworkFile(""));
+
+            byte[] picture = { 1, 2, 3 };
+            HashSet<string> ids = new() { "7400" };
+            string models = PageAnalyser.DefaultModelsDir;
+            AnalysisKey old = StoredAnalysis.KeyFor(picture, 300, new CodeRange(1, 34, "ABCDEFGH"), null, ids, models, 0.3, true);
+            AnalysisKey nd500 = StoredAnalysis.KeyFor(picture, 300, Nd500().CodeRangeFor(null, null)!, null, ids, models, 0.3, true);
+            AnalysisKey byGrid = StoredAnalysis.KeyFor(picture, 300, BoardGrid.Nd500, null, ids, models, 0.3, true);
+            Assert.That(old.Models.Length, Is.EqualTo(StoredAnalysis.ModelFiles.Length));
+            Assert.That(nd500.Models.Length, Is.EqualTo(old.Models.Length + 1));
+            Assert.That(nd500.Models[^1], Does.StartWith("letters-B.onnx:"));
+            Assert.That(byGrid.Models, Is.EqualTo(nd500.Models));
+            Assert.That(StoredAnalysis.KeyFor(picture, 300, BoardGrid.Nd100, null, ids, models, 0.3, true).Models.Length, Is.EqualTo(old.Models.Length));
+
+            using PageAnalyser analyser = new(models);
+            GreyImage page = new(64, 64, new byte[64 * 64]);
+            Assert.Throws<FileNotFoundException>(() => analyser.Analyse(page, new CodeRange(1, 34, "ABCDEFGH") { LetterNetwork = "letters-none" }, ids));
         }
 
         [Test]

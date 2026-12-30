@@ -50,6 +50,10 @@ public sealed class PageAnalyser : IDisposable
     private static readonly string[] Look = { "O0", "I1", "S5", "Z2", "B8", "G6", "Q0", "D0" };
 
     private readonly LetterNet letters;
+
+    // the letter networks a board type asks for by name (CodeRange.LetterNetwork), loaded when first asked for
+    private readonly Dictionary<string, LetterNet> namedLetters = new Dictionary<string, LetterNet>(StringComparer.Ordinal);
+    private readonly string modelsFolder;
     private readonly SymbolDetector handDetector;
     private readonly SymbolDetector cadDetector;
     private readonly TypeNet types;
@@ -64,6 +68,7 @@ public sealed class PageAnalyser : IDisposable
     /// </param>
     public PageAnalyser(string modelsDir)
     {
+        modelsFolder = modelsDir;
         letters = new LetterNet(Path.Combine(modelsDir, "letters-A.onnx"));
         handDetector = new SymbolDetector(Path.Combine(modelsDir, "det-L3.onnx"));
         cadDetector = new SymbolDetector(Path.Combine(modelsDir, "det-A.onnx"));
@@ -163,7 +168,7 @@ public sealed class PageAnalyser : IDisposable
         => board switch
         {
             BoardGrid.Nd100 => new CodeRange(1, 29, "ABCDEFGHJ"),
-            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH") { StackedChips = true },
+            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH") { StackedChips = true, LetterNetwork = "letters-B" },
             _ => new CodeRange(1, 19, "ABCDE"),
         };
 
@@ -222,13 +227,14 @@ public sealed class PageAnalyser : IDisposable
 
         result.Scale = f;
         long t0 = sw.ElapsedMilliseconds;
-        int turn = FindTurn ? Turn(g) : 0;
+        LetterNet net = LettersFor(range);
+        int turn = FindTurn ? Turn(g, net) : 0;
         result.TurnMs = sw.ElapsedMilliseconds - t0;
         result.TurnCw = turn;
         GreyImage page = g.Rotate(turn);
 
         t0 = sw.ElapsedMilliseconds;
-        PageWork w = new PageWork(page, letters, range);
+        PageWork w = new PageWork(page, net, range);
         result.PiecesMs = sw.ElapsedMilliseconds - t0;
         PageStyle st = style ?? StyleOf(w);
         result.Style = st;
@@ -326,7 +332,7 @@ public sealed class PageAnalyser : IDisposable
         ArgumentNullException.ThrowIfNull(range);
         double f = scale * larger;
         GreyImage g = ImageOps.Scale(ImageOps.StretchContrast(source), f);
-        PageWork w = new PageWork(g, letters, range);
+        PageWork w = new PageWork(g, LettersFor(range), range);
         List<PageFind> words = w.WordFinds();
         for (int i = 0; i < words.Count; i++)
         {
@@ -348,6 +354,17 @@ public sealed class PageAnalyser : IDisposable
     public void Dispose()
     {
         letters.Dispose();
+        lock (namedLetters)
+        {
+            // a Dictionary cannot be walked by index
+            foreach (KeyValuePair<string, LetterNet> n in namedLetters)
+            {
+                n.Value.Dispose();
+            }
+
+            namedLetters.Clear();
+        }
+
         handDetector.Dispose();
         cadDetector.Dispose();
         types.Dispose();
@@ -509,7 +526,70 @@ public sealed class PageAnalyser : IDisposable
     /// <returns>
     /// 0, 90, 180 or 270.
     /// </returns>
-    internal int Turn(GreyImage g)
+    internal int Turn(GreyImage g) => Turn(g, letters);
+
+    /// <summary>
+    /// The file name of a letter network a board type names (<see cref="CodeRange.LetterNetwork"/>).
+    /// </summary>
+    /// <param name="name">
+    /// The name, such as <c>letters-B</c>.
+    /// </param>
+    /// <returns>
+    /// The file name, such as <c>letters-B.onnx</c>.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// The name has other characters than letters, digits and the minus sign.
+    /// </exception>
+    public static string LetterNetworkFile(string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        bool ok = name.Length > 0;
+        for (int i = 0; i < name.Length && ok; i++)
+        {
+            ok = char.IsAsciiLetterOrDigit(name[i]) || name[i] == '-';
+        }
+
+        if (!ok)
+        {
+            throw new ArgumentException("A letter network's name is letters, digits and the minus sign only: '" + name + "'.", nameof(name));
+        }
+
+        return name + ".onnx";
+    }
+
+    /// <summary>
+    /// The letter network for a board type's drawings: the one the type names, loaded from the models
+    /// folder when first asked for, or the program's first one.
+    /// </summary>
+    /// <exception cref="FileNotFoundException">
+    /// The named network's file is not in the models folder.
+    /// </exception>
+    private LetterNet LettersFor(CodeRange range)
+    {
+        if (range.LetterNetwork == null)
+        {
+            return letters;
+        }
+
+        lock (namedLetters)
+        {
+            if (!namedLetters.TryGetValue(range.LetterNetwork, out LetterNet? net))
+            {
+                string path = Path.Combine(modelsFolder, LetterNetworkFile(range.LetterNetwork));
+                if (!File.Exists(path))
+                {
+                    throw new FileNotFoundException("The letter network '" + range.LetterNetwork + "' the board type names is not in the models folder.", path);
+                }
+
+                net = new LetterNet(path);
+                namedLetters[range.LetterNetwork] = net;
+            }
+
+            return net;
+        }
+    }
+
+    private int Turn(GreyImage g, LetterNet net)
     {
         List<Blob> pcs0 = PageWork.LetterPieces(g);
         (int hp, int vp) = PairDirection(Every(pcs0, 3000));
@@ -517,8 +597,8 @@ public sealed class PageAnalyser : IDisposable
         int a = across ? 0 : 90;
         int b = across ? 180 : 270;
         // turn 0 is the page as it is, so its pieces are the ones just cut
-        double ca = TurnConfidence(g.Rotate(a), a == 0 ? pcs0 : null);
-        double cb = TurnConfidence(g.Rotate(b), null);
+        double ca = TurnConfidence(g.Rotate(a), a == 0 ? pcs0 : null, net);
+        double cb = TurnConfidence(g.Rotate(b), null, net);
         return cb > ca ? b : a;
     }
 
@@ -573,7 +653,7 @@ public sealed class PageAnalyser : IDisposable
         return (hp, vp);
     }
 
-    private double TurnConfidence(GreyImage g, List<Blob>? cut)
+    private double TurnConfidence(GreyImage g, List<Blob>? cut, LetterNet net)
     {
         List<Blob> pcs = Every(cut ?? PageWork.LetterPieces(g), 800);
         if (pcs.Count == 0)
@@ -587,7 +667,7 @@ public sealed class PageAnalyser : IDisposable
             cs.Add((pcs[i].X + (pcs[i].W / 2), pcs[i].Y + (pcs[i].H / 2)));
         }
 
-        float[] p = letters.Probabilities(g, cs);
+        float[] p = net.Probabilities(g, cs);
         int nc = LetterNet.Classes.Length;
         double sum = 0;
         for (int i = 0; i < pcs.Count; i++)

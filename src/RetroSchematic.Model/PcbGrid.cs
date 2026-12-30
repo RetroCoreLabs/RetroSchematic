@@ -77,6 +77,13 @@ namespace RetroSchematic.Model
         public bool StackedChips { get; set; }
 
         /// <summary>
+        /// The letter network the page reader uses on this board type's drawings, as the name of its
+        /// file in the models folder without the ending (such as <c>letters-B</c>); null for the
+        /// program's first letter network (<see cref="CodeRange.LetterNetwork"/>).
+        /// </summary>
+        public string? LetterNetwork { get; set; }
+
+        /// <summary>
         /// What is known about the rows, in words.
         /// </summary>
         public string? RowsNote { get; set; }
@@ -203,7 +210,7 @@ namespace RetroSchematic.Model
                 letters = CodeLetters ?? "";
             if (first > last || letters.Length == 0)
                 return null;
-            return new CodeRange(first, last, letters) { StackedChips = StackedChips };
+            return new CodeRange(first, last, letters) { StackedChips = StackedChips, LetterNetwork = LetterNetwork };
         }
 
         /// <summary>
@@ -403,6 +410,14 @@ namespace RetroSchematic.Model
         /// into its chips.
         /// </summary>
         public bool StackedChips { get; init; }
+
+        /// <summary>
+        /// The letter network the page reader uses for these drawings: the name of its file in the
+        /// models folder without the ending (such as <c>letters-B</c>, taught the hand of the ND-500
+        /// drawings), or null for the program's first letter network. Letters, digits and the minus
+        /// sign only.
+        /// </summary>
+        public string? LetterNetwork { get; init; }
 
         /// <summary>
         /// The range as text, such as "1-35 ABCDEFGHJ".
