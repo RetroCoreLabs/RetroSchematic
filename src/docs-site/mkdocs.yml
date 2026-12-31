@@ -7,10 +7,13 @@ nav:
     - src/docs/reference/index.md
     - Chips:
       - src/docs/reference/chips/index.md
+      - "2102-1": src/docs/reference/chips/2102-1.md
       - "2107B": src/docs/reference/chips/2107B.md
       - "2147": src/docs/reference/chips/2147.md
       - "2532": src/docs/reference/chips/2532.md
       - "25LS2521": src/docs/reference/chips/25LS2521.md
+      - "26LS31": src/docs/reference/chips/26LS31.md
+      - "26LS32": src/docs/reference/chips/26LS32.md
       - "27512": src/docs/reference/chips/27512.md
       - "2764_2": src/docs/reference/chips/2764_2.md
       - "2942": src/docs/reference/chips/2942.md
@@ -112,6 +115,7 @@ nav:
       - "7486": src/docs/reference/chips/7486.md
       - "7489": src/docs/reference/chips/7489.md
       - "7490": src/docs/reference/chips/7490.md
+      - "7492": src/docs/reference/chips/7492.md
       - "7493": src/docs/reference/chips/7493.md
       - "7494": src/docs/reference/chips/7494.md
       - "7495": src/docs/reference/chips/7495.md

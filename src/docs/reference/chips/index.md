@@ -2,17 +2,20 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 268 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 272 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
 
 | Chip | Title | Package | Parts on sheets |
 |---|---|---|---|
+| [2102-1](2102-1.md) | 1024 x 1 bit static RAM, N-channel silicon gate MOS, 500 ns | DIP-16 |  |
 | [2107B](2107B.md) | 4096-bit (4K x 1) dynamic RAM, N-channel | DIP-22 |  |
 | [2147](2147.md) | 4096 x 1 bit static RAM, HMOS, 70 ns | DIP-18 | 16 |
 | [2532](2532.md) | Quad 80-bit static shift register (P-channel MOS) | DIP-16 |  |
 | [25LS2521](25LS2521.md) | Eight-bit equal-to comparator | DIP-20 | 22 |
+| [26LS31](26LS31.md) | Quad differential line driver, RS-422, three-state | DIP-16 |  |
+| [26LS32](26LS32.md) | Quad differential line receiver, RS-422/RS-423, three-state | DIP-16 |  |
 | [27512](27512.md) | 524288-bit (64K x 8) UV erasable PROM, 28-pin | DIP-28 |  |
 | [2764_2](2764_2.md) | 65536-bit (8K x 8) UV erasable PROM, 200 ns (2764-2) | DIP-28 |  |
 | [2942](2942.md) | Am2942 programmable timer/counter and DMA address generator, two 8-bit counters with registers, 22 pins | DIP-22 |  |
@@ -114,6 +117,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7486](7486.md) | Quadruple 2-input exclusive-OR element | DIP-14 | 19 |
 | [7489](7489.md) | 64-bit read/write memory | DIP-16 | 4 |
 | [7490](7490.md) | Decade counter | DIP-14 | 3 |
+| [7492](7492.md) | Divide-by-twelve counter | DIP-14 |  |
 | [7493](7493.md) | 4-bit binary counter | DIP-14 | 1 |
 | [7494](7494.md) | 4-bit shift register | DIP-16 |  |
 | [7495](7495.md) | 4-bit right-shift, left-shift register | DIP-14 | 9 |
