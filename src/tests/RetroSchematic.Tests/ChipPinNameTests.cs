@@ -142,7 +142,8 @@ namespace RetroSchematic.Tests
             // 2026-12-09: 74F245 added, its T/R pin has the bar over R (Fairchild FAST 1985 page 4-158)
             // 2026-12-09: AM7990 added, pin 18 ALE/AS with the bar over AS (AMD Am7990 data sheet page 1-4)
             // 2026-12-31: 74F169 added, pin 1 U/D with the bar over D (Fairchild FAST 1985 page 4-88)
-            Assert.That(seen, Is.EqualTo(6), "74165 and 74LS165 SHIFT/LOAD, TMS4030 R/W, 74F245 T/R, AM7990 ALE/AS, 74F169 U/D");
+            // 2026-12-31: 25LS2569 added, pin 1 U/D with the bar over D (AMD 1985 data book, the Am25LS2568/2569 sheet)
+            Assert.That(seen, Is.EqualTo(7), "74165 and 74LS165 SHIFT/LOAD, TMS4030 R/W, 74F245 T/R, AM7990 ALE/AS, 74F169 and 25LS2569 U/D");
         }
 
         /// <summary>

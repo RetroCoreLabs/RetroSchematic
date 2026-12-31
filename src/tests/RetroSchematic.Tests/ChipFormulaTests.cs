@@ -192,7 +192,10 @@ namespace RetroSchematic.Tests
             // name and the catalogue had no chip number for (Fairchild FAST 1985 and 1981: 74F151,
             // 74F189, 74F251, 74F381, 74F399, 74F521; TI 1976: 74S381; TI 1977: 74S472):
             // 483 -> 488 read
-            Assert.That(read, Is.EqualTo(488));
+            // 2026-12-31: eight files from their datasheets for parts the ND-500 drawings name that are
+            // not 74-series (2918, 25LS2569, 63S081, 67S380, 67558, HM6147H-35, IMS1421, TBP28S42):
+            // 488 -> 491 read
+            Assert.That(read, Is.EqualTo(491));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -224,7 +227,10 @@ namespace RetroSchematic.Tests
             // 2026-12-31: the eight files added for the ND-500 chip type notes (74F151, 74F189, 74F251,
             // 74F381, 74F399, 74F521, 74S381, 74S472) hold 14 formulas a reader does not take, counted
             // by this test and not looked at one by one: 557 -> 571 refused
-            Assert.That(refused, Is.EqualTo(571));
+            // 2026-12-31: the eight files added for the ND-500 parts that are not 74-series (2918,
+            // 25LS2569, 63S081, 67S380, 67558, HM6147H-35, IMS1421, TBP28S42) hold 21 formulas a reader
+            // does not take, counted by this test and not looked at one by one: 571 -> 592 refused
+            Assert.That(refused, Is.EqualTo(592));
         }
     }
 }

@@ -1,0 +1,371 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "TBP28S42",
+  "family": "bipolar-PROM",
+  "title": "4096-bit (512 x 8) Schottky TTL programmable read-only memory, three-state outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "TI The Bipolar Microcomputer Components Data Book, 3rd edition 1981: Series 24 and 28 Standard, Low-Power, Power-Down, Registered PROMs (June 1981)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1981_TI_The_Bipolar_Microcomputer_Components_Data_Book_for_Design_Engineers_3ed.pdf",
+      "pages": "pdf 37 (printed 2-13: product table, TBP28S42 512 words x 8 bits, three-state, no old type number), pdf 38 (printed 2-14: description, chip select and blank state), pdf 39 (printed 2-15: pin assignments), pdf 40 (printed 2-16: logic symbol), pdf 49 (printed 2-25: recommended operating conditions, electrical and switching tables, TBP28S42 columns)",
+      "familyUsed": "TBP28S42 (J, N)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "A0",
+      "role": "input",
+      "text": "address input A0; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 2,
+      "name": "A1",
+      "role": "input",
+      "text": "address input A1; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 3,
+      "name": "A2",
+      "role": "input",
+      "text": "address input A2; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 4,
+      "name": "A3",
+      "role": "input",
+      "text": "address input A3; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 5,
+      "name": "A4",
+      "role": "input",
+      "text": "address input A4; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 6,
+      "name": "Q0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 0; three-state"
+    },
+    {
+      "pin": 7,
+      "name": "Q1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 1; three-state"
+    },
+    {
+      "pin": 8,
+      "name": "Q2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 2; three-state"
+    },
+    {
+      "pin": 9,
+      "name": "Q3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 3; three-state"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "Q4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 4; three-state"
+    },
+    {
+      "pin": 12,
+      "name": "Q5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 5; three-state"
+    },
+    {
+      "pin": 13,
+      "name": "Q6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 6; three-state"
+    },
+    {
+      "pin": 14,
+      "name": "Q7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output bit 7; three-state"
+    },
+    {
+      "pin": 15,
+      "name": "G",
+      "role": "enable",
+      "inverted": true,
+      "active": "low",
+      "controls": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "whenInactive": "float",
+      "text": "chip select (drawn G with a bar): low enables the outputs; high turns them off (pin assignments p2-15, logic symbol p2-16, description p2-14)"
+    },
+    {
+      "pin": 16,
+      "name": "A5",
+      "role": "input",
+      "text": "address input A5; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 17,
+      "name": "A6",
+      "role": "input",
+      "text": "address input A6; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 18,
+      "name": "A7",
+      "role": "input",
+      "text": "address input A7; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 19,
+      "name": "A8",
+      "role": "input",
+      "text": "address input A8; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (J, N)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "6-9, 11-14",
+      "formula": null,
+      "text": "Q0-Q7 give the 8-bit word addressed by A8..A0 while G is low; high impedance while G is high."
+    }
+  ],
+  "state": {
+    "bits": 4096,
+    "organisation": "512 x 8",
+    "type": "fuse PROM (titanium-tungsten fuse links)",
+    "write": "Not in circuit: each PROM is supplied with a high logic level stored at each bit location (p2-13); programming opens Ti-W links and is irreversible (p2-14).",
+    "contents": "The contents are programmed for each card and were not read; this file describes the blank part."
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": -6.5,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial (J, N), page 2-25: VCC 4.75..5.25 V, IOH -6.5 mA, IOL 16 mA; VIH 2 V, VIL 0.8 V, VIK -1.2 V; VOH 2.4 V min (3.1 typ), VOL 0.5 V max; IOZH 50 uA, IOZL -50 uA; II 1 mA at 5.5 V, IIH 25 uA, IIL -250 uA; IOS -30..-100 mA; ICC 100 typ, 135 max mA."
+  },
+  "timing": [
+    {
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
+      "edge": "access",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 60,
+      "conditions": "CL 30 pF; the table gives one row for the TBP28S42, not split by MJ and J, N",
+      "symbol": "ta(A)"
+    },
+    {
+      "from": "/G",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
+      "edge": "access",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 45,
+      "conditions": "access from chip select (enable time); CL 30 pF",
+      "symbol": "ta(S)"
+    },
+    {
+      "from": "/G",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 40,
+      "conditions": "disable time, CL 5 pF",
+      "symbol": "tPXZ"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The bit pattern stored in a card's PROM: card specific and not read.",
+    "Minimum access times: the datasheet gives none.",
+    "The ND-500 drawings write only \"28S42\" with no maker's letters. The number 28S42 is in the TI Series 28 list (TBP28S42); whether another maker also sold a part numbered 28S42 was not looked up.",
+    "The load circuit of the switching figures is on page 1-12 of the data book, which was not read."
+  ],
+  "notes": "The memory of the behaviour has no defined contents. The same pin drawing on page 2-15 serves the TBP28S42, TBP28SA42 (open collector), TBP28L42 (low power) and TBP28P42 (power down, where pin 15 is the chip enable E).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs",
+    "memory": {
+      "name": "M",
+      "words": 512,
+      "width": 8,
+      "address": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: read-only in circuit; contents card specific and not read"
+    },
+    "outputs": [
+      {
+        "pin": "Q0",
+        "formula": "Q0 = M1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q1",
+        "formula": "Q1 = M2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q2",
+        "formula": "Q2 = M3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q3",
+        "formula": "Q3 = M4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q4",
+        "formula": "Q4 = M5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q5",
+        "formula": "Q5 = M6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q6",
+        "formula": "Q6 = M7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      },
+      {
+        "pin": "Q7",
+        "formula": "Q7 = M8",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 37, 39, 40, 49 (printed 2-13, 2-15, 2-16, 2-25) - TI Bipolar Microcomputer Components Data Book 1981, Series 24 and 28 PROMs: logic symbol and pin assignments; chip select low enables the outputs (description p2-14)"
+      }
+    ]
+  }
+}

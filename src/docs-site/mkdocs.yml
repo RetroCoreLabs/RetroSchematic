@@ -12,14 +12,19 @@ nav:
       - "2147": src/docs/reference/chips/2147.md
       - "2532": src/docs/reference/chips/2532.md
       - "25LS2521": src/docs/reference/chips/25LS2521.md
+      - "25LS2569": src/docs/reference/chips/25LS2569.md
       - "26LS31": src/docs/reference/chips/26LS31.md
       - "26LS32": src/docs/reference/chips/26LS32.md
       - "27512": src/docs/reference/chips/27512.md
       - "2764_2": src/docs/reference/chips/2764_2.md
+      - "2918": src/docs/reference/chips/2918.md
       - "2942": src/docs/reference/chips/2942.md
       - "3101": src/docs/reference/chips/3101.md
       - "3341": src/docs/reference/chips/3341.md
       - "6305": src/docs/reference/chips/6305.md
+      - "63S081": src/docs/reference/chips/63S081.md
+      - "67558": src/docs/reference/chips/67558.md
+      - "67S380": src/docs/reference/chips/67S380.md
       - "7400": src/docs/reference/chips/7400.md
       - "7401": src/docs/reference/chips/7401.md
       - "7402": src/docs/reference/chips/7402.md
@@ -277,8 +282,10 @@ nav:
       - "DC1035T": src/docs/reference/chips/DC1035T.md
       - "FD1797_02": src/docs/reference/chips/FD1797_02.md
       - "HM51258P_10": src/docs/reference/chips/HM51258P_10.md
+      - "HM6147H-35": src/docs/reference/chips/HM6147H-35.md
       - "HP5082_7433": src/docs/reference/chips/HP5082_7433.md
       - "ICL7660": src/docs/reference/chips/ICL7660.md
+      - "IMS1421": src/docs/reference/chips/IMS1421.md
       - "MC14536BCP": src/docs/reference/chips/MC14536BCP.md
       - "MC4007": src/docs/reference/chips/MC4007.md
       - "MC8T26A": src/docs/reference/chips/MC8T26A.md
@@ -294,6 +301,7 @@ nav:
       - "TBP18S030": src/docs/reference/chips/TBP18S030.md
       - "TBP24S10": src/docs/reference/chips/TBP24S10.md
       - "TBP24S41": src/docs/reference/chips/TBP24S41.md
+      - "TBP28S42": src/docs/reference/chips/TBP28S42.md
       - "TIL113": src/docs/reference/chips/TIL113.md
       - "TIXL113": src/docs/reference/chips/TIXL113.md
       - "TL061": src/docs/reference/chips/TL061.md

@@ -951,6 +951,9 @@ public sealed class PageAnalyser : IDisposable
         // the chip numbers of the catalogue's 74-series chips, made when the first type note is read
         private List<string>? noteNumbers;
 
+        // the whole names of the catalogue's parts that are not 74-series chips (TypeNotes.Others)
+        private List<string>? noteOthers;
+
         /// <summary>
         /// The network the chip type notes are read with, or null when the page's board type has none
         /// read.
@@ -1374,6 +1377,7 @@ public sealed class PageAnalyser : IDisposable
             trial.Width = lines[0].Width;
             trial.Height = lines[0].Height;
             noteNumbers ??= TypeNotes.Numbers(ids);
+            noteOthers ??= TypeNotes.Others(ids);
             double[] lp = NoteWindows(lines[0], out int sw, out int sh);
 
             // two lines: "type/" over "type", one or the other may be fitted. When the pair does not
@@ -1400,14 +1404,15 @@ public sealed class PageAnalyser : IDisposable
                 }
             }
 
-            TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts, lines.Count == 2);
+            TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts, lines.Count == 2, noteOthers);
             if (reading == null)
             {
                 trial.Code = "no reading";
                 return (string.Empty, null);
             }
 
-            string raw = "74" + reading.Value.Family + reading.Value.Number;
+            // a part that is not a 74-series chip is given by its whole name
+            string raw = reading.Value.Whole ? reading.Value.Number : "74" + reading.Value.Family + reading.Value.Number;
             trial.TypeText = raw;
             trial.Score = reading.Value.Score;
             trial.CodeScore = reading.Value.Margin;

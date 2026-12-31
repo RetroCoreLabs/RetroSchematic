@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 298 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 306 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -14,14 +14,19 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [2147](2147.md) | 4096 x 1 bit static RAM, HMOS, 70 ns | DIP-18 | 16 |
 | [2532](2532.md) | Quad 80-bit static shift register (P-channel MOS) | DIP-16 |  |
 | [25LS2521](25LS2521.md) | Eight-bit equal-to comparator | DIP-20 | 22 |
+| [25LS2569](25LS2569.md) | Four-bit up/down binary counter with three-state outputs | DIP-20 |  |
 | [26LS31](26LS31.md) | Quad differential line driver, RS-422, three-state | DIP-16 |  |
 | [26LS32](26LS32.md) | Quad differential line receiver, RS-422/RS-423, three-state | DIP-16 |  |
 | [27512](27512.md) | 524288-bit (64K x 8) UV erasable PROM, 28-pin | DIP-28 |  |
 | [2764_2](2764_2.md) | 65536-bit (8K x 8) UV erasable PROM, 200 ns (2764-2) | DIP-28 |  |
+| [2918](2918.md) | Am2918 quad D register with standard and three-state outputs, 16 pins | DIP-16 |  |
 | [2942](2942.md) | Am2942 programmable timer/counter and DMA address generator, two 8-bit counters with registers, 22 pins | DIP-22 |  |
 | [3101](3101.md) | 64-bit (16 x 4) bipolar RAM, open-collector outputs | DIP-16 |  |
 | [3341](3341.md) | 64-word x 4-bit first-in first-out (FIFO) serial memory, MOS | DIP-16 | 8 |
 | [6305](6305.md) | 2048-bit (512 x 4) Schottky TTL programmable read-only memory, open-collector outputs | DIP-16 | 48 |
+| [63S081](63S081.md) | 256-bit (32 x 8) Schottky TTL programmable read-only memory, three-state outputs | DIP-16 |  |
+| [67558](67558.md) | 8 x 8 bit combinatorial multiplier, unsigned, signed or mixed, three-state outputs | DIP-40 |  |
+| [67S380](67S380.md) | Octal Latch With Inverting 3-State Outputs | DIP-20 |  |
 | [7400](7400.md) | Quadruple 2-input NAND gate | DIP-14 | 161 |
 | [7401](7401.md) | Quadruple 2-input NAND gate with open collector output | DIP-14 |  |
 | [7402](7402.md) | Quadruple 2-input NOR gate | DIP-14 | 95 |
@@ -279,8 +284,10 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [DC1035T](DC1035T.md) | 100 ns delay line with 10 ns taps | 14 pins (pins 1-14 as numbered on the ND drawings; case not known) | 6 |
 | [FD1797_02](FD1797_02.md) | Floppy disk formatter/controller, single and double density, true data bus, side select output (FD1797-02) | DIP-40 |  |
 | [HM51258P_10](HM51258P_10.md) | 262144-bit (256K x 1) static column dynamic RAM, CMOS, 16-pin, 100 ns (HM51258P-10) | DIP-16 (DP-16B) |  |
+| [HM6147H-35](HM6147H-35.md) | 4096 x 1 bit high speed static RAM, CMOS, 18-pin, 35 ns (HM6147H-35) | DIP-18 (DG-18, ceramic) |  |
 | [HP5082_7433](HP5082_7433.md) | Three-digit seven-segment red LED display, one common cathode per digit | DIP-12 |  |
 | [ICL7660](ICL7660.md) | CMOS voltage converter (charge pump: positive supply to negative) | DIP-8 | 2 |
+| [IMS1421](IMS1421.md) | 4096 x 4 bit static RAM with high speed chip select, common data in/out, 40 ns (IMS1421-40) or 50 ns (IMS1421-50) | DIP-20 (300 mil) |  |
 | [MC14536BCP](MC14536BCP.md) | Programmable timer: 24-stage ripple counter with 1-of-16 stage select, oscillator and monostable (CMOS) | DIP-16 | 1 |
 | [MC4007](MC4007.md) | Dual binary to one-of-four line decoder (MTTL) | DIP-16 | 7 |
 | [MC8T26A](MC8T26A.md) | Quad three-state bus transceiver, inverting | DIP-16 |  |
@@ -296,6 +303,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [TBP18S030](TBP18S030.md) | 256-bit (32 x 8) Schottky TTL programmable read-only memory, three-state outputs | DIP-16 | 2 |
 | [TBP24S10](TBP24S10.md) | 1024-bit (256 x 4) Schottky TTL programmable read-only memory, three-state outputs | DIP-16 |  |
 | [TBP24S41](TBP24S41.md) | 4096-bit (1024 x 4) Schottky TTL programmable read-only memory, three-state outputs | DIP-18 |  |
+| [TBP28S42](TBP28S42.md) | 4096-bit (512 x 8) Schottky TTL programmable read-only memory, three-state outputs | DIP-20 |  |
 | [TIL113](TIL113.md) | Photo-Darlington optocoupler (GaAs infrared LED + NPN Darlington) | DIP-6 | 3 |
 | [TIXL113](TIXL113.md) | Optically coupled isolator (GaAs light-emitting diode + NPN Darlington phototransistor) | DIP-6 | 2 |
 | [TL061](TL061.md) | Low-power JFET-input operational amplifier, single | DIP-8 | 1 |

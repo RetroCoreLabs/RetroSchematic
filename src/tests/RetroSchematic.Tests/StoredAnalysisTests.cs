@@ -91,7 +91,10 @@ namespace RetroSchematic.Tests
         // corner (TypeNotes.FindAtCorner), and what became of each note looked for is kept
         // (PageAnalysis.TypeNotes); again only on the path of a board type with stackedChips, and no
         // ND-500 card has a kept reading
-        private const string AnalyserSourceHash = "423592a11f6dc0bb358b7b7e5215d4f4aecc8ab0362a333e201901c19369e26e";
+        // 2026-12-31 (version stays 10): a type note that names a part that is not a 74-series chip is
+        // read by the whole name of a catalogue chip (TypeNotes.Others, the others of TypeNotes.Read);
+        // again only on the path of a board type with stackedChips, and no ND-500 card has a kept reading
+        private const string AnalyserSourceHash = "60e6e8c97d263da027a51db0525c55bd3631a05dbd52268a9e93db92d36e075e";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs", "TypeNotes.cs" };
 

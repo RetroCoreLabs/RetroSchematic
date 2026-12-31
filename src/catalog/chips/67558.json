@@ -1,0 +1,1715 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "67558",
+  "family": "Bipolar LSI",
+  "title": "8 x 8 bit combinatorial multiplier, unsigned, signed or mixed, three-state outputs",
+  "package": "DIP-40",
+  "sources": [
+    {
+      "document": "Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1",
+      "url": "https://bitsavers.mirrorservice.org/components/mmi/_dataBooks/1981_MMI_Biploar_LSI_Databook_4ed.pdf",
+      "pages": "11-17 to 11-21 (PDF pages 304-308)",
+      "familyUsed": "67558"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "X0",
+      "role": "input",
+      "text": "multiplicand X, bit 0 (the least significant bit) (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 2,
+      "name": "X1",
+      "role": "input",
+      "text": "multiplicand X, bit 1 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 3,
+      "name": "X2",
+      "role": "input",
+      "text": "multiplicand X, bit 2 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 4,
+      "name": "X3",
+      "role": "input",
+      "text": "multiplicand X, bit 3 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 5,
+      "name": "X4",
+      "role": "input",
+      "text": "multiplicand X, bit 4 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 6,
+      "name": "X5",
+      "role": "input",
+      "text": "multiplicand X, bit 5 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 7,
+      "name": "X6",
+      "role": "input",
+      "text": "multiplicand X, bit 6 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 8,
+      "name": "X7",
+      "role": "input",
+      "text": "multiplicand X, bit 7: the most significant bit, and the sign bit with a weight of minus 128 while XM is high (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 9,
+      "name": "RS",
+      "role": "input",
+      "text": "rounding input for a signed product: high adds 1 at bit position 6 of the product; grounded when the full 16-bit product is wanted (rounding, page 11-20)"
+    },
+    {
+      "pin": 10,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 11,
+      "name": "RU",
+      "role": "input",
+      "text": "rounding input for an unsigned product: high adds 1 at bit position 7 of the product; grounded when the full 16-bit product is wanted (rounding, page 11-20)"
+    },
+    {
+      "pin": 12,
+      "name": "Y0",
+      "role": "input",
+      "text": "multiplier Y, bit 0 (the least significant bit) (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 13,
+      "name": "Y1",
+      "role": "input",
+      "text": "multiplier Y, bit 1 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 14,
+      "name": "Y2",
+      "role": "input",
+      "text": "multiplier Y, bit 2 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 15,
+      "name": "Y3",
+      "role": "input",
+      "text": "multiplier Y, bit 3 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 16,
+      "name": "Y4",
+      "role": "input",
+      "text": "multiplier Y, bit 4 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 17,
+      "name": "Y5",
+      "role": "input",
+      "text": "multiplier Y, bit 5 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 18,
+      "name": "Y6",
+      "role": "input",
+      "text": "multiplier Y, bit 6 (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 19,
+      "name": "Y7",
+      "role": "input",
+      "text": "multiplier Y, bit 7: the most significant bit, and the sign bit with a weight of minus 128 while YM is high (pin configuration and description, page 11-17)"
+    },
+    {
+      "pin": 20,
+      "name": "YM",
+      "role": "input",
+      "text": "mode control of Y: low takes Y as an unsigned 8-bit number, high as a signed 2s complement number (description, page 11-17)"
+    },
+    {
+      "pin": 21,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "39",
+        "38",
+        "37",
+        "36",
+        "35",
+        "34",
+        "33",
+        "32",
+        "31",
+        "29",
+        "28",
+        "27",
+        "26",
+        "25",
+        "24",
+        "23",
+        "22"
+      ],
+      "whenInactive": "float",
+      "text": "output enable, active low: low lets the product outputs drive, high puts them in the high-impedance state (functional description, page 11-18)"
+    },
+    {
+      "pin": 22,
+      "name": "S15",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "the complement of the most significant product bit S15, for expansion to larger signed multipliers (description, page 11-17; signed expansion, page 11-21)"
+    },
+    {
+      "pin": 23,
+      "name": "S15",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 15 (the most significant bit) (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 24,
+      "name": "S14",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 14 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 25,
+      "name": "S13",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 13 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 26,
+      "name": "S12",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 12 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 27,
+      "name": "S11",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 11 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 28,
+      "name": "S10",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 10 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 29,
+      "name": "S9",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 9 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 30,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 31,
+      "name": "S8",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 8 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 32,
+      "name": "S7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 7 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 33,
+      "name": "S6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 6 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 34,
+      "name": "S5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 5 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 35,
+      "name": "S4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 4 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 36,
+      "name": "S3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 3 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 37,
+      "name": "S2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 2 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 38,
+      "name": "S1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 1 (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 39,
+      "name": "S0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "21"
+      ],
+      "text": "product output, bit 0 (the least significant bit) (pin configuration, page 11-17)"
+    },
+    {
+      "pin": 40,
+      "name": "XM",
+      "role": "input",
+      "text": "mode control of X: low takes X as an unsigned 8-bit number, high as a signed 2s complement number (description, page 11-17)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "39,38,37,36,35,34,33,32,31,29,28,27,26,25,24,23",
+      "formula": "S15..S0 = X times Y, plus 64 when RS is high, plus 128 when RU is high; see behaviour",
+      "text": "The 16 product outputs give the product of the two 8-bit numbers X and Y. XM low takes X as an unsigned number, XM high as a signed 2s complement number whose bit X7 has a negative weight; YM does the same for Y. A signed product is in 2s complement. RS high adds 1 at bit position 6 and RU high adds 1 at bit position 7, to round a signed or an unsigned product to its best 8 bits; with both low the outputs are the full product. There is no clock and nothing is stored. The outputs drive while OE is low and are in the high-impedance state while it is high (pages 11-17, 11-18, 11-20)."
+    },
+    {
+      "output": "22",
+      "formula": "/S15 = NOT S15",
+      "text": "The complement of the most significant product bit, so that an adder can take the place of a subtractor when larger signed multipliers are built from several of these (pages 11-18, 11-21)."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -2,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial part 67558: VCC 4.75-5.25 V, TA 0-75 C (page 11-19). The page has no line for recommended output currents: 8 mA and -2 mA are the test currents of VOL (0.5 V max) and VOH (2.4 V min). VIL 0.8 V max, VIH 2 V min. Input current: low level -1 mA max at 0.5 V, high level 100 uA max at 2.4 V, 1 mA max at 5.5 V. Off-state output current -100 uA max at 0.5 V and 100 uA max at 2.4 V. Output short-circuit current -10 to -90 mA. Supply current ICC 180 mA typical, 280 mA maximum."
+  },
+  "timing": [
+    {
+      "from": "X0, X1, X2, X3, X4, X5, X6, X7, Y0, Y1, Y2, Y3, Y4, Y5, Y6, Y7, RS, RU",
+      "to": "S0, S1, S2, S3, S4",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 80,
+      "maxNs": 135,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from Y, X to S0-4; the datasheet gives one figure for both output edges",
+      "symbol": "tPD1"
+    },
+    {
+      "from": "X0, X1, X2, X3, X4, X5, X6, X7, Y0, Y1, Y2, Y3, Y4, Y5, Y6, Y7, RS, RU",
+      "to": "S0, S1, S2, S3, S4",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 80,
+      "maxNs": 135,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from Y, X to S0-4; the datasheet gives one figure for both output edges",
+      "symbol": "tPD1"
+    },
+    {
+      "from": "X0, X1, X2, X3, X4, X5, X6, X7, Y0, Y1, Y2, Y3, Y4, Y5, Y6, Y7, RS, RU",
+      "to": "S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 100,
+      "maxNs": 150,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from Y, X to S5-15; the datasheet gives one figure for both output edges",
+      "symbol": "tPD2"
+    },
+    {
+      "from": "X0, X1, X2, X3, X4, X5, X6, X7, Y0, Y1, Y2, Y3, Y4, Y5, Y6, Y7, RS, RU",
+      "to": "S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 100,
+      "maxNs": 150,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from Y, X to S5-15; the datasheet gives one figure for both output edges",
+      "symbol": "tPD2"
+    },
+    {
+      "from": "/OE",
+      "to": "S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15",
+      "edge": "PZX",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": 40,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from OE to S active state",
+      "symbol": "tPZX"
+    },
+    {
+      "from": "/OE",
+      "to": "S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": 40,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), standard test load: 560 ohm to 5 V, 1.1 kilohm and 30 pF to ground (page 11-18); delay from OE to S high-impedance state",
+      "symbol": "tPXZ"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "No minimum propagation delays are printed.",
+    "The switching table gives the product delays from Y and X; the timing waveform names the X, Y and R inputs. No delay is printed from the mode controls XM and YM to the outputs.",
+    "The delays are not split by output edge, and the enable and disable times are not split by output level.",
+    "The pages print no gate drawing and no table of products. The steps in behaviour are the product of the description written as a sum of rows; they give the value of every output, not the chip's own gates.",
+    "The rounding section says that 1 is added at bit position 6 for a signed product and at bit position 7 for an unsigned one, and then names the two inputs RS and RU; it does not print in so many words that RS is the bit 6 input and RU the bit 7 input. The file reads the S as signed and the U as unsigned.",
+    "What the outputs are with RS and RU both high is not stated; behaviour adds both bits.",
+    "The pages say that the product outputs are three-state under OE; the complement output of S15 is not named there by itself. The file takes it as three-state like the others.",
+    "The switching table prints the second product delay as from Y, X to S5-15, S15, with no bar over the second S15. Whether that second S15 is the complement output is not settled, so no delay and no enable or disable time is given for the complement output.",
+    "The ordering information names two packages, J40 and F42. The pin drawing is the 40-pin one; what the F42 package is and its pin numbers are not on these pages.",
+    "Recommended output currents (IOL, IOH) are not printed as operating conditions; only the test currents of VOL and VOH are."
+  ],
+  "notes": "Monolithic Memories part; 67558 is the commercial part (0 to 75 C), 57558 the military one. The 67558-1 is the same part on the same pages with shorter guaranteed product delays: to S0-S4 115 ns maximum (67558: 135 ns), to S5-S15 125 ns maximum (67558: 150 ns); its typical delays, its enable and disable times and every electrical figure are printed the same as the 67558's. XNEG, YNEG and the A and C steps in behaviour are names given here: A is a bit of the running sum after a row, C a carry inside a row. The chip is one array of gates, so its delay is the printed one, not the delay of rows of adders.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "11-17 to 11-21 (PDF pages 304-308) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1",
+    "internal": [
+      {
+        "formula": "XNEG = X7 AND XM",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "YNEG = Y7 AND YM",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_0 = X0 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_1 = X1 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_2 = X2 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_3 = X3 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_4 = X4 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_5 = X5 AND Y0",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_6 = (X6 AND Y0) XOR RS",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_6 = X6 AND Y0 AND RS",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_7 = (X7 AND Y0) XOR RU XOR C0_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_7 = (X7 AND Y0 AND RU) OR (((X7 AND Y0) XOR RU) AND C0_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_8 = (XNEG AND Y0) XOR C0_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_8 = XNEG AND Y0 AND C0_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_9 = (XNEG AND Y0) XOR C0_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_9 = XNEG AND Y0 AND C0_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_10 = (XNEG AND Y0) XOR C0_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_10 = XNEG AND Y0 AND C0_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_11 = (XNEG AND Y0) XOR C0_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_11 = XNEG AND Y0 AND C0_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_12 = (XNEG AND Y0) XOR C0_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_12 = XNEG AND Y0 AND C0_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_13 = (XNEG AND Y0) XOR C0_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_13 = XNEG AND Y0 AND C0_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_14 = (XNEG AND Y0) XOR C0_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C0_14 = XNEG AND Y0 AND C0_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A0_15 = (XNEG AND Y0) XOR C0_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_1 = A0_1 XOR (X0 AND Y1)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_1 = A0_1 AND X0 AND Y1",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_2 = A0_2 XOR (X1 AND Y1) XOR C1_1",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_2 = (A0_2 AND X1 AND Y1) OR ((A0_2 XOR (X1 AND Y1)) AND C1_1)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_3 = A0_3 XOR (X2 AND Y1) XOR C1_2",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_3 = (A0_3 AND X2 AND Y1) OR ((A0_3 XOR (X2 AND Y1)) AND C1_2)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_4 = A0_4 XOR (X3 AND Y1) XOR C1_3",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_4 = (A0_4 AND X3 AND Y1) OR ((A0_4 XOR (X3 AND Y1)) AND C1_3)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_5 = A0_5 XOR (X4 AND Y1) XOR C1_4",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_5 = (A0_5 AND X4 AND Y1) OR ((A0_5 XOR (X4 AND Y1)) AND C1_4)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_6 = A0_6 XOR (X5 AND Y1) XOR C1_5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_6 = (A0_6 AND X5 AND Y1) OR ((A0_6 XOR (X5 AND Y1)) AND C1_5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_7 = A0_7 XOR (X6 AND Y1) XOR C1_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_7 = (A0_7 AND X6 AND Y1) OR ((A0_7 XOR (X6 AND Y1)) AND C1_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_8 = A0_8 XOR (X7 AND Y1) XOR C1_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_8 = (A0_8 AND X7 AND Y1) OR ((A0_8 XOR (X7 AND Y1)) AND C1_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_9 = A0_9 XOR (XNEG AND Y1) XOR C1_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_9 = (A0_9 AND XNEG AND Y1) OR ((A0_9 XOR (XNEG AND Y1)) AND C1_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_10 = A0_10 XOR (XNEG AND Y1) XOR C1_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_10 = (A0_10 AND XNEG AND Y1) OR ((A0_10 XOR (XNEG AND Y1)) AND C1_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_11 = A0_11 XOR (XNEG AND Y1) XOR C1_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_11 = (A0_11 AND XNEG AND Y1) OR ((A0_11 XOR (XNEG AND Y1)) AND C1_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_12 = A0_12 XOR (XNEG AND Y1) XOR C1_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_12 = (A0_12 AND XNEG AND Y1) OR ((A0_12 XOR (XNEG AND Y1)) AND C1_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_13 = A0_13 XOR (XNEG AND Y1) XOR C1_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_13 = (A0_13 AND XNEG AND Y1) OR ((A0_13 XOR (XNEG AND Y1)) AND C1_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_14 = A0_14 XOR (XNEG AND Y1) XOR C1_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C1_14 = (A0_14 AND XNEG AND Y1) OR ((A0_14 XOR (XNEG AND Y1)) AND C1_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A1_15 = A0_15 XOR (XNEG AND Y1) XOR C1_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_2 = A1_2 XOR (X0 AND Y2)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_2 = A1_2 AND X0 AND Y2",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_3 = A1_3 XOR (X1 AND Y2) XOR C2_2",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_3 = (A1_3 AND X1 AND Y2) OR ((A1_3 XOR (X1 AND Y2)) AND C2_2)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_4 = A1_4 XOR (X2 AND Y2) XOR C2_3",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_4 = (A1_4 AND X2 AND Y2) OR ((A1_4 XOR (X2 AND Y2)) AND C2_3)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_5 = A1_5 XOR (X3 AND Y2) XOR C2_4",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_5 = (A1_5 AND X3 AND Y2) OR ((A1_5 XOR (X3 AND Y2)) AND C2_4)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_6 = A1_6 XOR (X4 AND Y2) XOR C2_5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_6 = (A1_6 AND X4 AND Y2) OR ((A1_6 XOR (X4 AND Y2)) AND C2_5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_7 = A1_7 XOR (X5 AND Y2) XOR C2_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_7 = (A1_7 AND X5 AND Y2) OR ((A1_7 XOR (X5 AND Y2)) AND C2_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_8 = A1_8 XOR (X6 AND Y2) XOR C2_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_8 = (A1_8 AND X6 AND Y2) OR ((A1_8 XOR (X6 AND Y2)) AND C2_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_9 = A1_9 XOR (X7 AND Y2) XOR C2_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_9 = (A1_9 AND X7 AND Y2) OR ((A1_9 XOR (X7 AND Y2)) AND C2_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_10 = A1_10 XOR (XNEG AND Y2) XOR C2_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_10 = (A1_10 AND XNEG AND Y2) OR ((A1_10 XOR (XNEG AND Y2)) AND C2_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_11 = A1_11 XOR (XNEG AND Y2) XOR C2_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_11 = (A1_11 AND XNEG AND Y2) OR ((A1_11 XOR (XNEG AND Y2)) AND C2_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_12 = A1_12 XOR (XNEG AND Y2) XOR C2_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_12 = (A1_12 AND XNEG AND Y2) OR ((A1_12 XOR (XNEG AND Y2)) AND C2_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_13 = A1_13 XOR (XNEG AND Y2) XOR C2_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_13 = (A1_13 AND XNEG AND Y2) OR ((A1_13 XOR (XNEG AND Y2)) AND C2_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_14 = A1_14 XOR (XNEG AND Y2) XOR C2_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C2_14 = (A1_14 AND XNEG AND Y2) OR ((A1_14 XOR (XNEG AND Y2)) AND C2_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A2_15 = A1_15 XOR (XNEG AND Y2) XOR C2_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_3 = A2_3 XOR (X0 AND Y3)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_3 = A2_3 AND X0 AND Y3",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_4 = A2_4 XOR (X1 AND Y3) XOR C3_3",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_4 = (A2_4 AND X1 AND Y3) OR ((A2_4 XOR (X1 AND Y3)) AND C3_3)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_5 = A2_5 XOR (X2 AND Y3) XOR C3_4",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_5 = (A2_5 AND X2 AND Y3) OR ((A2_5 XOR (X2 AND Y3)) AND C3_4)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_6 = A2_6 XOR (X3 AND Y3) XOR C3_5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_6 = (A2_6 AND X3 AND Y3) OR ((A2_6 XOR (X3 AND Y3)) AND C3_5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_7 = A2_7 XOR (X4 AND Y3) XOR C3_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_7 = (A2_7 AND X4 AND Y3) OR ((A2_7 XOR (X4 AND Y3)) AND C3_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_8 = A2_8 XOR (X5 AND Y3) XOR C3_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_8 = (A2_8 AND X5 AND Y3) OR ((A2_8 XOR (X5 AND Y3)) AND C3_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_9 = A2_9 XOR (X6 AND Y3) XOR C3_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_9 = (A2_9 AND X6 AND Y3) OR ((A2_9 XOR (X6 AND Y3)) AND C3_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_10 = A2_10 XOR (X7 AND Y3) XOR C3_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_10 = (A2_10 AND X7 AND Y3) OR ((A2_10 XOR (X7 AND Y3)) AND C3_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_11 = A2_11 XOR (XNEG AND Y3) XOR C3_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_11 = (A2_11 AND XNEG AND Y3) OR ((A2_11 XOR (XNEG AND Y3)) AND C3_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_12 = A2_12 XOR (XNEG AND Y3) XOR C3_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_12 = (A2_12 AND XNEG AND Y3) OR ((A2_12 XOR (XNEG AND Y3)) AND C3_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_13 = A2_13 XOR (XNEG AND Y3) XOR C3_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_13 = (A2_13 AND XNEG AND Y3) OR ((A2_13 XOR (XNEG AND Y3)) AND C3_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_14 = A2_14 XOR (XNEG AND Y3) XOR C3_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C3_14 = (A2_14 AND XNEG AND Y3) OR ((A2_14 XOR (XNEG AND Y3)) AND C3_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A3_15 = A2_15 XOR (XNEG AND Y3) XOR C3_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_4 = A3_4 XOR (X0 AND Y4)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_4 = A3_4 AND X0 AND Y4",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_5 = A3_5 XOR (X1 AND Y4) XOR C4_4",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_5 = (A3_5 AND X1 AND Y4) OR ((A3_5 XOR (X1 AND Y4)) AND C4_4)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_6 = A3_6 XOR (X2 AND Y4) XOR C4_5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_6 = (A3_6 AND X2 AND Y4) OR ((A3_6 XOR (X2 AND Y4)) AND C4_5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_7 = A3_7 XOR (X3 AND Y4) XOR C4_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_7 = (A3_7 AND X3 AND Y4) OR ((A3_7 XOR (X3 AND Y4)) AND C4_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_8 = A3_8 XOR (X4 AND Y4) XOR C4_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_8 = (A3_8 AND X4 AND Y4) OR ((A3_8 XOR (X4 AND Y4)) AND C4_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_9 = A3_9 XOR (X5 AND Y4) XOR C4_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_9 = (A3_9 AND X5 AND Y4) OR ((A3_9 XOR (X5 AND Y4)) AND C4_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_10 = A3_10 XOR (X6 AND Y4) XOR C4_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_10 = (A3_10 AND X6 AND Y4) OR ((A3_10 XOR (X6 AND Y4)) AND C4_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_11 = A3_11 XOR (X7 AND Y4) XOR C4_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_11 = (A3_11 AND X7 AND Y4) OR ((A3_11 XOR (X7 AND Y4)) AND C4_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_12 = A3_12 XOR (XNEG AND Y4) XOR C4_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_12 = (A3_12 AND XNEG AND Y4) OR ((A3_12 XOR (XNEG AND Y4)) AND C4_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_13 = A3_13 XOR (XNEG AND Y4) XOR C4_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_13 = (A3_13 AND XNEG AND Y4) OR ((A3_13 XOR (XNEG AND Y4)) AND C4_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_14 = A3_14 XOR (XNEG AND Y4) XOR C4_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C4_14 = (A3_14 AND XNEG AND Y4) OR ((A3_14 XOR (XNEG AND Y4)) AND C4_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A4_15 = A3_15 XOR (XNEG AND Y4) XOR C4_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_5 = A4_5 XOR (X0 AND Y5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_5 = A4_5 AND X0 AND Y5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_6 = A4_6 XOR (X1 AND Y5) XOR C5_5",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_6 = (A4_6 AND X1 AND Y5) OR ((A4_6 XOR (X1 AND Y5)) AND C5_5)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_7 = A4_7 XOR (X2 AND Y5) XOR C5_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_7 = (A4_7 AND X2 AND Y5) OR ((A4_7 XOR (X2 AND Y5)) AND C5_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_8 = A4_8 XOR (X3 AND Y5) XOR C5_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_8 = (A4_8 AND X3 AND Y5) OR ((A4_8 XOR (X3 AND Y5)) AND C5_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_9 = A4_9 XOR (X4 AND Y5) XOR C5_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_9 = (A4_9 AND X4 AND Y5) OR ((A4_9 XOR (X4 AND Y5)) AND C5_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_10 = A4_10 XOR (X5 AND Y5) XOR C5_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_10 = (A4_10 AND X5 AND Y5) OR ((A4_10 XOR (X5 AND Y5)) AND C5_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_11 = A4_11 XOR (X6 AND Y5) XOR C5_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_11 = (A4_11 AND X6 AND Y5) OR ((A4_11 XOR (X6 AND Y5)) AND C5_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_12 = A4_12 XOR (X7 AND Y5) XOR C5_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_12 = (A4_12 AND X7 AND Y5) OR ((A4_12 XOR (X7 AND Y5)) AND C5_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_13 = A4_13 XOR (XNEG AND Y5) XOR C5_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_13 = (A4_13 AND XNEG AND Y5) OR ((A4_13 XOR (XNEG AND Y5)) AND C5_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_14 = A4_14 XOR (XNEG AND Y5) XOR C5_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C5_14 = (A4_14 AND XNEG AND Y5) OR ((A4_14 XOR (XNEG AND Y5)) AND C5_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A5_15 = A4_15 XOR (XNEG AND Y5) XOR C5_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_6 = A5_6 XOR (X0 AND Y6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_6 = A5_6 AND X0 AND Y6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_7 = A5_7 XOR (X1 AND Y6) XOR C6_6",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_7 = (A5_7 AND X1 AND Y6) OR ((A5_7 XOR (X1 AND Y6)) AND C6_6)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_8 = A5_8 XOR (X2 AND Y6) XOR C6_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_8 = (A5_8 AND X2 AND Y6) OR ((A5_8 XOR (X2 AND Y6)) AND C6_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_9 = A5_9 XOR (X3 AND Y6) XOR C6_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_9 = (A5_9 AND X3 AND Y6) OR ((A5_9 XOR (X3 AND Y6)) AND C6_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_10 = A5_10 XOR (X4 AND Y6) XOR C6_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_10 = (A5_10 AND X4 AND Y6) OR ((A5_10 XOR (X4 AND Y6)) AND C6_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_11 = A5_11 XOR (X5 AND Y6) XOR C6_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_11 = (A5_11 AND X5 AND Y6) OR ((A5_11 XOR (X5 AND Y6)) AND C6_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_12 = A5_12 XOR (X6 AND Y6) XOR C6_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_12 = (A5_12 AND X6 AND Y6) OR ((A5_12 XOR (X6 AND Y6)) AND C6_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_13 = A5_13 XOR (X7 AND Y6) XOR C6_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_13 = (A5_13 AND X7 AND Y6) OR ((A5_13 XOR (X7 AND Y6)) AND C6_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_14 = A5_14 XOR (XNEG AND Y6) XOR C6_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C6_14 = (A5_14 AND XNEG AND Y6) OR ((A5_14 XOR (XNEG AND Y6)) AND C6_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A6_15 = A5_15 XOR (XNEG AND Y6) XOR C6_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_7 = A6_7 XOR (X0 AND Y7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_7 = A6_7 AND X0 AND Y7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_8 = A6_8 XOR (X1 AND Y7) XOR C7_7",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_8 = (A6_8 AND X1 AND Y7) OR ((A6_8 XOR (X1 AND Y7)) AND C7_7)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_9 = A6_9 XOR (X2 AND Y7) XOR C7_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_9 = (A6_9 AND X2 AND Y7) OR ((A6_9 XOR (X2 AND Y7)) AND C7_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_10 = A6_10 XOR (X3 AND Y7) XOR C7_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_10 = (A6_10 AND X3 AND Y7) OR ((A6_10 XOR (X3 AND Y7)) AND C7_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_11 = A6_11 XOR (X4 AND Y7) XOR C7_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_11 = (A6_11 AND X4 AND Y7) OR ((A6_11 XOR (X4 AND Y7)) AND C7_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_12 = A6_12 XOR (X5 AND Y7) XOR C7_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_12 = (A6_12 AND X5 AND Y7) OR ((A6_12 XOR (X5 AND Y7)) AND C7_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_13 = A6_13 XOR (X6 AND Y7) XOR C7_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_13 = (A6_13 AND X6 AND Y7) OR ((A6_13 XOR (X6 AND Y7)) AND C7_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_14 = A6_14 XOR (X7 AND Y7) XOR C7_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C7_14 = (A6_14 AND X7 AND Y7) OR ((A6_14 XOR (X7 AND Y7)) AND C7_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A7_15 = A6_15 XOR (XNEG AND Y7) XOR C7_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_8 = A7_8 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_8 = A7_8 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_9 = A7_9 XOR (X1 AND YNEG) XOR C8_8",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_9 = (A7_9 AND X1 AND YNEG) OR ((A7_9 XOR (X1 AND YNEG)) AND C8_8)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_10 = A7_10 XOR (X2 AND YNEG) XOR C8_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_10 = (A7_10 AND X2 AND YNEG) OR ((A7_10 XOR (X2 AND YNEG)) AND C8_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_11 = A7_11 XOR (X3 AND YNEG) XOR C8_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_11 = (A7_11 AND X3 AND YNEG) OR ((A7_11 XOR (X3 AND YNEG)) AND C8_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_12 = A7_12 XOR (X4 AND YNEG) XOR C8_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_12 = (A7_12 AND X4 AND YNEG) OR ((A7_12 XOR (X4 AND YNEG)) AND C8_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_13 = A7_13 XOR (X5 AND YNEG) XOR C8_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_13 = (A7_13 AND X5 AND YNEG) OR ((A7_13 XOR (X5 AND YNEG)) AND C8_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_14 = A7_14 XOR (X6 AND YNEG) XOR C8_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C8_14 = (A7_14 AND X6 AND YNEG) OR ((A7_14 XOR (X6 AND YNEG)) AND C8_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A8_15 = A7_15 XOR (X7 AND YNEG) XOR C8_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_9 = A8_9 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_9 = A8_9 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_10 = A8_10 XOR (X1 AND YNEG) XOR C9_9",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_10 = (A8_10 AND X1 AND YNEG) OR ((A8_10 XOR (X1 AND YNEG)) AND C9_9)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_11 = A8_11 XOR (X2 AND YNEG) XOR C9_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_11 = (A8_11 AND X2 AND YNEG) OR ((A8_11 XOR (X2 AND YNEG)) AND C9_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_12 = A8_12 XOR (X3 AND YNEG) XOR C9_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_12 = (A8_12 AND X3 AND YNEG) OR ((A8_12 XOR (X3 AND YNEG)) AND C9_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_13 = A8_13 XOR (X4 AND YNEG) XOR C9_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_13 = (A8_13 AND X4 AND YNEG) OR ((A8_13 XOR (X4 AND YNEG)) AND C9_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_14 = A8_14 XOR (X5 AND YNEG) XOR C9_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C9_14 = (A8_14 AND X5 AND YNEG) OR ((A8_14 XOR (X5 AND YNEG)) AND C9_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A9_15 = A8_15 XOR (X6 AND YNEG) XOR C9_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_10 = A9_10 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C10_10 = A9_10 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_11 = A9_11 XOR (X1 AND YNEG) XOR C10_10",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C10_11 = (A9_11 AND X1 AND YNEG) OR ((A9_11 XOR (X1 AND YNEG)) AND C10_10)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_12 = A9_12 XOR (X2 AND YNEG) XOR C10_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C10_12 = (A9_12 AND X2 AND YNEG) OR ((A9_12 XOR (X2 AND YNEG)) AND C10_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_13 = A9_13 XOR (X3 AND YNEG) XOR C10_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C10_13 = (A9_13 AND X3 AND YNEG) OR ((A9_13 XOR (X3 AND YNEG)) AND C10_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_14 = A9_14 XOR (X4 AND YNEG) XOR C10_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C10_14 = (A9_14 AND X4 AND YNEG) OR ((A9_14 XOR (X4 AND YNEG)) AND C10_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A10_15 = A9_15 XOR (X5 AND YNEG) XOR C10_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A11_11 = A10_11 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C11_11 = A10_11 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A11_12 = A10_12 XOR (X1 AND YNEG) XOR C11_11",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C11_12 = (A10_12 AND X1 AND YNEG) OR ((A10_12 XOR (X1 AND YNEG)) AND C11_11)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A11_13 = A10_13 XOR (X2 AND YNEG) XOR C11_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C11_13 = (A10_13 AND X2 AND YNEG) OR ((A10_13 XOR (X2 AND YNEG)) AND C11_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A11_14 = A10_14 XOR (X3 AND YNEG) XOR C11_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C11_14 = (A10_14 AND X3 AND YNEG) OR ((A10_14 XOR (X3 AND YNEG)) AND C11_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A11_15 = A10_15 XOR (X4 AND YNEG) XOR C11_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A12_12 = A11_12 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C12_12 = A11_12 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A12_13 = A11_13 XOR (X1 AND YNEG) XOR C12_12",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C12_13 = (A11_13 AND X1 AND YNEG) OR ((A11_13 XOR (X1 AND YNEG)) AND C12_12)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A12_14 = A11_14 XOR (X2 AND YNEG) XOR C12_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C12_14 = (A11_14 AND X2 AND YNEG) OR ((A11_14 XOR (X2 AND YNEG)) AND C12_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A12_15 = A11_15 XOR (X3 AND YNEG) XOR C12_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A13_13 = A12_13 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C13_13 = A12_13 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A13_14 = A12_14 XOR (X1 AND YNEG) XOR C13_13",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C13_14 = (A12_14 AND X1 AND YNEG) OR ((A12_14 XOR (X1 AND YNEG)) AND C13_13)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A13_15 = A12_15 XOR (X2 AND YNEG) XOR C13_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A14_14 = A13_14 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "C14_14 = A13_14 AND X0 AND YNEG",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A14_15 = A13_15 XOR (X1 AND YNEG) XOR C14_14",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "formula": "A15_15 = A14_15 XOR (X0 AND YNEG)",
+        "source": "11-17, 11-18, 11-20 (PDF pages 304, 305, 307), description, functional description and rounding (the product written as a sum of rows; the pages print no gate drawing) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "S0",
+        "formula": "S0 = A0_0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S1",
+        "formula": "S1 = A1_1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S2",
+        "formula": "S2 = A2_2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S3",
+        "formula": "S3 = A3_3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S4",
+        "formula": "S4 = A4_4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S5",
+        "formula": "S5 = A5_5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S6",
+        "formula": "S6 = A6_6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S7",
+        "formula": "S7 = A7_7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S8",
+        "formula": "S8 = A8_8",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S9",
+        "formula": "S9 = A9_9",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S10",
+        "formula": "S10 = A10_10",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S11",
+        "formula": "S11 = A11_11",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S12",
+        "formula": "S12 = A12_12",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S13",
+        "formula": "S13 = A13_13",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S14",
+        "formula": "S14 = A14_14",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "S15",
+        "formula": "S15 = A15_15",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-18 (PDF pages 304, 305), description and functional description - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      },
+      {
+        "pin": "/S15",
+        "formula": "/S15 = NOT A15_15",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "11-17, 11-21 (PDF pages 304, 308), description and signed expansion (the most significant product bit in true and complement form) - Monolithic Memories Bipolar LSI 1982 Databook, fourth edition, 8 x 8 Multiplier 57/67558, 57/67558-1"
+      }
+    ]
+  }
+}

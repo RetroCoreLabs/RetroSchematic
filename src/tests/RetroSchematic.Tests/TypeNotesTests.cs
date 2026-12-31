@@ -322,6 +322,75 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The parts of a catalogue that are not 74-series chips and can be written whole in a note:
+        /// digits and capital letters, a dash inside allowed, at least four characters.
+        /// </summary>
+        [Test]
+        public void TheWholeNames_AreTheCataloguesPartsThatAreNot74Series()
+        {
+            List<string> names = TypeNotes.Others(new[] { "74F244", "7400", "2918", "63S081", "HY5010-100", "HM51258P_10", "6305", "PAL16L8", "293", "2918" });
+
+            Assert.That(names, Is.EqualTo(new[] { "2918", "6305", "63S081", "HY5010-100", "PAL16L8" }));
+        }
+
+        /// <summary>
+        /// A note that names a part that is not a 74-series chip ("2918") is read as that part, whole,
+        /// and not as the 74 chip number that is nearest to it (298).
+        /// </summary>
+        [Test]
+        public void APartThatIsNot74Series_IsReadByItsWholeName()
+        {
+            string[] numbers = { "18", "29", "291", "298" };
+            TypeNoteReading? r = TypeNotes.Read(Windows("2918"), LetterNet.Classes.Length, Width("2918"), 26, numbers, 1, false, new[] { "2918", "2942" });
+
+            Assert.That(r, Is.Not.Null);
+            Assert.That(r!.Value.Whole, Is.True);
+            Assert.That(r.Value.Number, Is.EqualTo("2918"));
+            Assert.That(r.Value.Family, Is.Empty);
+            Assert.That(r.Value.Score, Is.GreaterThan(-0.6));
+            Assert.That(r.Value.Margin, Is.GreaterThan(0.15));
+        }
+
+        /// <summary>
+        /// Under a column the count stands in front of the whole name ("6x2918"); a name in brackets
+        /// ("(63S081)") and one with a dash ("HY5010-100") are read too.
+        /// </summary>
+        [Test]
+        public void AWholeName_IsReadWithACount_InBrackets_AndWithADash()
+        {
+            int classes = LetterNet.Classes.Length;
+            string[] numbers = { "18", "81", "100", "298" };
+            string[] others = { "2918", "63S081", "HY5010-100" };
+
+            TypeNoteReading? counted = TypeNotes.Read(Windows("6x2918"), classes, Width("6x2918"), 26, numbers, 6, false, others);
+            Assert.That(counted!.Value.Whole, Is.True);
+            Assert.That(counted.Value.Number, Is.EqualTo("2918"));
+
+            TypeNoteReading? bracketed = TypeNotes.Read(Windows("(63S081)"), classes, Width("(63S081)"), 26, numbers, 1, false, others);
+            Assert.That(bracketed!.Value.Whole, Is.True);
+            Assert.That(bracketed.Value.Number, Is.EqualTo("63S081"));
+
+            TypeNoteReading? dashed = TypeNotes.Read(Windows("HY5010-100"), classes, Width("HY5010-100"), 26, numbers, 1, false, others);
+            Assert.That(dashed!.Value.Whole, Is.True);
+            Assert.That(dashed.Value.Number, Is.EqualTo("HY5010-100"));
+        }
+
+        /// <summary>
+        /// The whole names are rivals only: a 74 type is still read as its chip number and family.
+        /// </summary>
+        [Test]
+        public void A74Type_IsStillReadAsANumber_WhenWholeNamesAreTried()
+        {
+            TypeNoteReading? r = TypeNotes.Read(Windows("F298"), LetterNet.Classes.Length, Width("F298"), 26, new[] { "29", "298", "98" }, 1, false, new[] { "2918", "2942" });
+
+            Assert.That(r, Is.Not.Null);
+            Assert.That(r!.Value.Whole, Is.False);
+            Assert.That(r.Value.Number, Is.EqualTo("298"));
+            Assert.That(r.Value.Family, Is.EqualTo("F"));
+            Assert.That(r.Value.Margin, Is.GreaterThan(0.15));
+        }
+
+        /// <summary>
         /// With no chip numbers to try there is no reading.
         /// </summary>
         [Test]
@@ -347,8 +416,9 @@ namespace RetroSchematic.Tests
             {
                 char ch = text[Math.Min(text.Length - 1, w / PerChar)];
 
-                // a slash has no class: the network sees nothing it knows there (-1 = every class low)
-                int cls = ch == 'x' ? Array.IndexOf(LetterNet.Classes, "x") : ch == '/' ? -1 : LetterNet.IndexOf(ch);
+                // a slash, a bracket and a dash have no class: the network sees nothing it knows there
+                // (-1 = every class low)
+                int cls = ch == 'x' ? Array.IndexOf(LetterNet.Classes, "x") : ch == '/' || ch == '(' || ch == ')' || ch == '-' ? -1 : LetterNet.IndexOf(ch);
                 for (int c = 0; c < classes; c++)
                     logP[(w * classes) + c] = cls < 0 ? Math.Log(1.0 / classes) : c == cls ? Math.Log(0.97) : rest;
             }

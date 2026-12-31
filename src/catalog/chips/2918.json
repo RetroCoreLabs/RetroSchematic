@@ -1,0 +1,485 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "2918",
+  "family": "2900",
+  "title": "Am2918 quad D register with standard and three-state outputs, 16 pins",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "AMD Bipolar Microprocessor Logic and Interface Data Book 1983: Am2918 Quad D Register with Standard and Three-State Outputs",
+      "url": "https://www.bitsavers.org/components/amd/_dataBooks/1983_AMD_Bipolar_Microprocessor_Logic_and_Interface.pdf",
+      "pages": "pdf 361-364 (printed 5-200..5-203): first page, logic diagram, connection diagrams and ordering information pdf 361, maximum ratings, electrical characteristics and switching characteristics pdf 362, truth table, definition of functional terms, loading rules and input/output circuits pdf 363, applications pdf 364",
+      "familyUsed": "Am2918PC, Am2918DC (commercial, 0..70 C)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "D0",
+      "role": "input",
+      "text": "data input 0 of the register: taken into flip-flop 0 on the low-to-high edge of CP (truth table, page 5-202)"
+    },
+    {
+      "pin": 2,
+      "name": "Q0",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "standard totem-pole output of flip-flop 0, always driven; data is passed non-inverted (page 5-202)"
+    },
+    {
+      "pin": 3,
+      "name": "Y0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OE",
+      "text": "three-state output of flip-flop 0: the same level as Q0 while OE is low, high impedance while OE is high (truth table, page 5-202)"
+    },
+    {
+      "pin": 4,
+      "name": "D1",
+      "role": "input",
+      "text": "data input 1 of the register: taken into flip-flop 1 on the low-to-high edge of CP (truth table, page 5-202)"
+    },
+    {
+      "pin": 5,
+      "name": "Q1",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "standard totem-pole output of flip-flop 1, always driven; data is passed non-inverted (page 5-202)"
+    },
+    {
+      "pin": 6,
+      "name": "Y1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OE",
+      "text": "three-state output of flip-flop 1: the same level as Q1 while OE is low, high impedance while OE is high (truth table, page 5-202)"
+    },
+    {
+      "pin": 7,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "3",
+        "6",
+        "10",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "output control, one buffered input for the four Y outputs: low puts the register data on Y0-Y3, high leaves Y0-Y3 in high impedance; it does not affect the flip-flops or the Q outputs (truth table and definition of functional terms, page 5-202)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "CP",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock, one buffered input for the four flip-flops: enters the data on D0-D3 on the low-to-high transition (page 5-202)"
+    },
+    {
+      "pin": 10,
+      "name": "Y2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OE",
+      "text": "three-state output of flip-flop 2: the same level as Q2 while OE is low, high impedance while OE is high (truth table, page 5-202)"
+    },
+    {
+      "pin": 11,
+      "name": "Q2",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "standard totem-pole output of flip-flop 2, always driven; data is passed non-inverted (page 5-202)"
+    },
+    {
+      "pin": 12,
+      "name": "D2",
+      "role": "input",
+      "text": "data input 2 of the register: taken into flip-flop 2 on the low-to-high edge of CP (truth table, page 5-202)"
+    },
+    {
+      "pin": 13,
+      "name": "Y3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OE",
+      "text": "three-state output of flip-flop 3: the same level as Q3 while OE is low, high impedance while OE is high (truth table, page 5-202)"
+    },
+    {
+      "pin": 14,
+      "name": "Q3",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "standard totem-pole output of flip-flop 3, always driven; data is passed non-inverted (page 5-202)"
+    },
+    {
+      "pin": 15,
+      "name": "D3",
+      "role": "input",
+      "text": "data input 3 of the register: taken into flip-flop 3 on the low-to-high edge of CP (truth table, page 5-202)"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (Am2918PC, DC)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "Q0 = FF0",
+      "text": "Q0 shows flip-flop 0, non-inverted, whatever OE is."
+    },
+    {
+      "output": "5",
+      "formula": "Q1 = FF1",
+      "text": "Q1 shows flip-flop 1, non-inverted, whatever OE is."
+    },
+    {
+      "output": "11",
+      "formula": "Q2 = FF2",
+      "text": "Q2 shows flip-flop 2, non-inverted, whatever OE is."
+    },
+    {
+      "output": "14",
+      "formula": "Q3 = FF3",
+      "text": "Q3 shows flip-flop 3, non-inverted, whatever OE is."
+    },
+    {
+      "output": "3",
+      "formula": "Y0 = /OE' ? FF0 : Z",
+      "text": "Y0 shows flip-flop 0 (the same level as Q0) while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "6",
+      "formula": "Y1 = /OE' ? FF1 : Z",
+      "text": "Y1 shows flip-flop 1 (the same level as Q1) while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "10",
+      "formula": "Y2 = /OE' ? FF2 : Z",
+      "text": "Y2 shows flip-flop 2 (the same level as Q2) while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "13",
+      "formula": "Y3 = /OE' ? FF3 : Z",
+      "text": "Y3 shows flip-flop 3 (the same level as Q3) while OE is low; high impedance while OE is high."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "low-to-high edge of CP",
+    "rules": [
+      "Low-to-high edge of CP: each flip-flop takes the level of its D input (D low gives Q low, D high gives Q high), with /OE high or low",
+      "CP low or CP high (no edge): no change, whatever D is",
+      "The output control /OE does not affect the flip-flops: with /OE high the Q outputs still follow the truth table and only the Y outputs are in high impedance",
+      "The part has no clear, preset or clock enable input"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial Am2918PC, DC (Am2918XC column, page 5-201): VCC 4.75..5.25 V, 0..70 C. The datasheet has no table of recommended output currents; the figures here are the test currents of the output voltages. VOL 0.5 V max at IOL 20 mA, measured on the Q outputs with the Y outputs open and on the Y outputs with the Q outputs open (note 6). VOH of the Q outputs 2.7 V min, 3.4 V typ at IOH -1 mA (the figure in outputHighMaxCurrentMa); VOH of the Y outputs 2.4 V min, 3.4 V typ at IOH -6.5 mA. VIH 2.0 V min, VIL 0.8 V max, input clamp -1.2 V max at -18 mA. Input low current -2.0 mA max at 0.5 V, input high current 50 uA max at 2.7 V and 1.0 mA max at 5.5 V; every input (D0-D3, CP, OE) is one unit load. Y output off-state leakage 50 uA at 2.4 V, -50 uA at 0.4 V. Output short circuit current -40..-100 mA. ICC 80 typ, 130 max mA at VCC max, all inputs at 4.5 V and all outputs open. Loading rules (page 5-202), in Schottky unit loads of 50 uA high and -2.0 mA low: fan-out of a Q output 20 high and 10 low, of a Y output 40/130 high and 10 low; the fan-out of each Q and Y output pair together should not exceed 15 unit loads (30 mA) low. Military figures (Am2918DM, FM: VCC 4.5..5.5 V, -55..+125 C, Q VOH 2.5 V min, Y VOH 2.4 V min at IOH -2 mA) are in the same table and are not copied here."
+  },
+  "timing": [
+    {
+      "from": "CP",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 6.0,
+      "maxNs": 9.0,
+      "conditions": "TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "CP",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 8.5,
+      "maxNs": 13,
+      "conditions": "TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "CP",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 6.0,
+      "maxNs": 9.0,
+      "conditions": "OE low; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "CP",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 8.5,
+      "maxNs": 13,
+      "conditions": "OE low; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "/OE",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PZH",
+      "symbol": "tZH",
+      "minNs": null,
+      "typNs": 12.5,
+      "maxNs": 19,
+      "conditions": "output control to output; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "/OE",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PZL",
+      "symbol": "tZL",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 18,
+      "conditions": "output control to output; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 15 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "/OE",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PHZ",
+      "symbol": "tHZ",
+      "minNs": null,
+      "typNs": 4.0,
+      "maxNs": 6.0,
+      "conditions": "output control to output; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 5.0 pF (switching characteristics, page 5-201)"
+    },
+    {
+      "from": "/OE",
+      "to": "Y0, Y1, Y2, Y3",
+      "edge": "PLZ",
+      "symbol": "tLZ",
+      "minNs": null,
+      "typNs": 7.0,
+      "maxNs": 10.5,
+      "conditions": "output control to output; TA 25 C, VCC 5.0 V, RL 280 ohm, CL 5.0 pF (switching characteristics, page 5-201)"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "setup",
+      "pin": "D0",
+      "ref": "CP rising",
+      "minNs": 5.0
+    },
+    {
+      "what": "hold",
+      "pin": "D0",
+      "ref": "CP rising",
+      "minNs": 3.0
+    },
+    {
+      "what": "setup",
+      "pin": "D1",
+      "ref": "CP rising",
+      "minNs": 5.0
+    },
+    {
+      "what": "hold",
+      "pin": "D1",
+      "ref": "CP rising",
+      "minNs": 3.0
+    },
+    {
+      "what": "setup",
+      "pin": "D2",
+      "ref": "CP rising",
+      "minNs": 5.0
+    },
+    {
+      "what": "hold",
+      "pin": "D2",
+      "ref": "CP rising",
+      "minNs": 3.0
+    },
+    {
+      "what": "setup",
+      "pin": "D3",
+      "ref": "CP rising",
+      "minNs": 5.0
+    },
+    {
+      "what": "hold",
+      "pin": "D3",
+      "ref": "CP rising",
+      "minNs": 3.0
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CP",
+      "ref": null,
+      "minNs": 7.0,
+      "text": "clock pulse width, HIGH (switching characteristics, page 5-201)"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CP",
+      "ref": null,
+      "minNs": 9.0,
+      "text": "clock pulse width, LOW (switching characteristics, page 5-201)"
+    },
+    {
+      "what": "clock frequency",
+      "pin": "CP",
+      "minMHz": 75,
+      "typMHz": 100,
+      "text": "maximum clock frequency: 75 MHz in the Min. column, 100 MHz typical, at CL 15 pF (switching characteristics, page 5-201)"
+    }
+  ],
+  "unknown": [
+    "The contents of the four flip-flops at power-on are not stated; the part has no clear or preset input.",
+    "The switching characteristics are given only at TA 25 C and VCC 5.0 V; no figures over the temperature and supply range are printed, and no minimum delays.",
+    "The setup and hold rows of the switching table say only 'Data'; that they are measured to the low-to-high edge of CP is taken from the functional description (data meeting the set-up and hold requirements is transferred on the LOW-to-HIGH transition of the clock).",
+    "The datasheet has no table of recommended output currents: the IOL and IOH figures in electrical are the test currents of VOL and VOH.",
+    "The last two rows of the truth table (OE low, a dash for CP and for D, Q and Y both low or both high) use a dash that the legend under the table does not explain; note 1 says only that with OE low the Y output is in the same logic state as the Q output.",
+    "Whether a setup or hold time applies to OE is not stated."
+  ],
+  "notes": "The connection diagram and the truth table name the clock CP; the logic diagram writes CLOCK beside it and calls OE the output control. The logic diagram draws each Y output as an inverting three-state buffer fed from the flip-flop's Q-bar side, so Y is non-inverted, as the definition of functional terms says. The Am29LS18 is named as the low-power version and has its own datasheet in the same book. A 20-pad leadless chip carrier (L-20-1) with other pin numbers is on the same page and is not described here.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "printed pages 5-200, 5-202 (pdf 361, 363) - AMD Bipolar Microprocessor Logic and Interface Data Book 1983, Am2918",
+    "stored": [
+      {
+        "name": "FF0",
+        "kind": "flip-flop",
+        "next": "FF0 = D0",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "name": "FF1",
+        "kind": "flip-flop",
+        "next": "FF1 = D1",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "name": "FF2",
+        "kind": "flip-flop",
+        "next": "FF2 = D2",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "name": "FF3",
+        "kind": "flip-flop",
+        "next": "FF3 = D3",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "Q0",
+        "formula": "Q0 = FF0",
+        "type": "totem-pole",
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Q1",
+        "formula": "Q1 = FF1",
+        "type": "totem-pole",
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Q2",
+        "formula": "Q2 = FF2",
+        "type": "totem-pole",
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Q3",
+        "formula": "Q3 = FF3",
+        "type": "totem-pole",
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Y0",
+        "formula": "Y0 = FF0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Y1",
+        "formula": "Y1 = FF1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Y2",
+        "formula": "Y2 = FF2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      },
+      {
+        "pin": "Y3",
+        "formula": "Y3 = FF3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "printed page 5-202 (pdf 363) truth table and definition of functional terms - AMD Bipolar Microprocessor Logic and Interface Data Book 1983"
+      }
+    ]
+  }
+}

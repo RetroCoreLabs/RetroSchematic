@@ -42,7 +42,11 @@ public readonly record struct TypeNoteBox(int X, int Y, int Width, int Height);
 /// <param name="Margin">
 /// The score less the score of the best text with another chip number.
 /// </param>
-public readonly record struct TypeNoteReading(string Family, string Number, double Score, double Margin);
+/// <param name="Whole">
+/// True when <paramref name="Number"/> is the whole name of a part that is not a 74-series chip
+/// ("2918", "63S081"), taken as the catalogue writes it; no 74 and no family letters go in front.
+/// </param>
+public readonly record struct TypeNoteReading(string Family, string Number, double Score, double Margin, bool Whole = false);
 
 /// <summary>
 /// What a chip type note of two lines was read as ("74S182/" over "74F182").
@@ -86,8 +90,10 @@ public static class TypeNotes
     private const int CornerReach = 60;
     private const int CornerRise = 30;
 
-    // the look of the multiplication sign of a count ("4x") and of a slash is not scored (the letter
-    // network has no class for a slash): each one costs this much. A type in brackets ("(F241)") was
+    // the look of the multiplication sign of a count ("4x"), of a slash, of the brackets round a
+    // whole part name ("(63S081)") and of the dash inside one ("HY5010-100") is not scored (the
+    // letter network has no class for them): each one costs this much. A type in brackets
+    // ("(F241)") was
     // tried the same way on 2026-12-31 and taken out: it read 2 of 24 bracket notes and, as a cheap
     // rival text for every note, pushed 9 of 72 plain notes under the margin
     private const double TimesSign = -0.7;
@@ -273,6 +279,45 @@ public static class TypeNotes
     }
 
     /// <summary>
+    /// The names of the catalogue's parts that are not 74-series chips and that a note can write
+    /// whole ("2918", "63S081", "PAL16L8", "HY5010-100"): at least four characters, digits and capital
+    /// letters, with a dash allowed inside (a speed grade), each once.
+    /// </summary>
+    /// <param name="chipIds">
+    /// The chip ids of the catalogue.
+    /// </param>
+    /// <returns>
+    /// The names, sorted.
+    /// </returns>
+    public static List<string> Others(IReadOnlyCollection<string> chipIds)
+    {
+        ArgumentNullException.ThrowIfNull(chipIds);
+        List<string> names = new List<string>();
+        // the collection may have no index, so foreach walks it
+        foreach (string id in chipIds)
+        {
+            if (id.Length < 4 || (id[0] == '7' && id[1] == '4'))
+            {
+                continue;
+            }
+
+            bool ok = true;
+            for (int i = 0; i < id.Length && ok; i++)
+            {
+                ok = (id[i] >= '0' && id[i] <= '9') || (id[i] >= 'A' && id[i] <= 'Z') || (id[i] == '-' && i > 0 && i < id.Length - 1);
+            }
+
+            if (ok && !names.Contains(id))
+            {
+                names.Add(id);
+            }
+        }
+
+        names.Sort(StringComparer.Ordinal);
+        return names;
+    }
+
+    /// <summary>
     /// Reads a note from the letter network's answers along its middle line: every chip number, with
     /// and without 74 and a family letter in front, and with the count of the column's chips in front
     /// ("4x") when there is more than one, is laid over the whole writing, each character 0.25 to 1.1
@@ -302,10 +347,15 @@ public static class TypeNotes
     /// True when the line may end in a slash (the upper line of a note of two lines whose lower line
     /// could not be read with it): every text is then tried with a slash after it too.
     /// </param>
+    /// <param name="others">
+    /// The whole names of the parts that are not 74-series chips (<see cref="Others"/>), or null. Each
+    /// is laid over the writing as it stands, plain and in brackets, with the column's count in front
+    /// when there is more than one chip, and is a rival of every chip number and every other name.
+    /// </param>
     /// <returns>
     /// The reading, or null when no text can be laid over the writing.
     /// </returns>
-    public static TypeNoteReading? Read(double[] logP, int classes, int width, int height, IReadOnlyList<string> numbers, int parts, bool slash = false)
+    public static TypeNoteReading? Read(double[] logP, int classes, int width, int height, IReadOnlyList<string> numbers, int parts, bool slash = false, IReadOnlyList<string>? others = null)
     {
         ArgumentNullException.ThrowIfNull(logP);
         ArgumentNullException.ThrowIfNull(numbers);
@@ -326,6 +376,33 @@ public static class TypeNotes
         }
 
         (int at, double best, double other) = Top(perNumber);
+
+        // the parts that are not 74-series: their whole names, rivals of the chip numbers and of
+        // each other
+        int whole = -1;
+        if (others != null && others.Count > 0)
+        {
+            double[] perName = new double[others.Count];
+            ScoreWhole(logP, classes, width, height, others, count, perName);
+            (int nameAt, double nameBest, double nameOther) = Top(perName);
+            if (nameAt >= 0 && nameBest > best)
+            {
+                // the best name wins: the runner-up is the next name or the best chip number
+                other = Math.Max(nameOther, best);
+                best = nameBest;
+                whole = nameAt;
+            }
+            else if (nameAt >= 0)
+            {
+                other = Math.Max(other, nameBest);
+            }
+        }
+
+        if (whole >= 0)
+        {
+            return new TypeNoteReading(string.Empty, others![whole], best, double.IsNegativeInfinity(other) ? double.PositiveInfinity : best - other, true);
+        }
+
         if (at < 0)
         {
             return null;
@@ -652,6 +729,41 @@ public static class TypeNotes
         }
     }
 
+    // The best score of each whole part name laid over the writing: plain and in brackets, with and
+    // without the column's count in front. A name that cannot fill the width keeps minus infinity.
+    private static void ScoreWhole(double[] logP, int classes, int width, int height, IReadOnlyList<string> names, string count, double[] perName)
+    {
+        int windows = logP.Length / classes;
+        int cuts = (width / 2) + 1;
+        int mn = Math.Max(1, (int)(0.25 * height / 2));
+        int mx = Math.Max(2, (int)(1.1 * height / 2));
+        double[] dp = new double[cuts];
+        double[] next = new double[cuts];
+        double[] sums = new double[(windows + 1) * classes];
+        for (int w = 0; w < windows; w++)
+        {
+            for (int c = 0; c < classes; c++)
+            {
+                sums[((w + 1) * classes) + c] = sums[(w * classes) + c] + logP[(w * classes) + c];
+            }
+        }
+
+        Array.Fill(perName, double.NegativeInfinity);
+        for (int n = 0; n < names.Count; n++)
+        {
+            for (int form = 0; form < (count.Length > 0 ? 4 : 2); form++)
+            {
+                string name = (form & 1) != 0 ? "(" + names[n] + ")" : names[n];
+                string text = ((form & 2) != 0 ? count : string.Empty) + name;
+                double sc = Lay(sums, classes, windows, cuts, mn, mx, text, dp, next);
+                if (sc > perName[n])
+                {
+                    perName[n] = sc;
+                }
+            }
+        }
+    }
+
     // Mean log probability per character of one text laid over the whole writing, or minus infinity
     // when its characters cannot fill the width.
     private static double Lay(double[] sums, int classes, int windows, int cuts, int mn, int mx, string text, double[] dp, double[] next)
@@ -661,7 +773,7 @@ public static class TypeNotes
         for (int k = 0; k < text.Length; k++)
         {
             char ch = text[k];
-            int cls = ch == 'x' || ch == '/' ? -1 : LetterNet.IndexOf(ch);
+            int cls = ch == 'x' || ch == '/' || ch == '(' || ch == ')' || ch == '-' ? -1 : LetterNet.IndexOf(ch);
             Array.Fill(next, double.NegativeInfinity);
             for (int b = mn; b < cuts; b++)
             {

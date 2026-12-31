@@ -91,7 +91,9 @@ namespace RetroSchematic.Tests
             // part with no letter is read from the 1981 book): 15 -> 16
             // 2026-12-31: the A sets of 74F151 and 74F251 (the Fairchild 1985 book lists only the
             // lettered parts; the parts with no letter are read from the 1981 book): 16 -> 18
-            Assert.That(sets, Is.EqualTo(18));
+            // 2026-12-31: the A set of 63S081 (Monolithic Memories 1985: the 63S081A differs in its
+            // address access time only): 18 -> 19
+            Assert.That(sets, Is.EqualTo(19));
         }
 
         private static LogicSim Run(string type)

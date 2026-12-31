@@ -1,0 +1,647 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "25LS2569",
+  "family": "25LS",
+  "title": "Four-bit up/down binary counter with three-state outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "AMD Am25LS2568/Am25LS2569 Four-Bit Up/Down Counters with Three-State Outputs (03622B), in AMD 1985 Bipolar Microprocessor Logic and Interface Data Book",
+      "url": "http://www.bitsavers.org/components/amd/_dataBooks/1985_AMD_Bipolar_Microprocessor_Logic_and_Interface.pdf",
+      "pages": "9-157 to 9-162 (PDF pages 994 to 999)",
+      "familyUsed": "Am25LS2569 (commercial)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "U/D",
+      "barOver": "D",
+      "role": "input",
+      "text": "up/down count control: high counts up, low counts down (pin description, page 9-159)"
+    },
+    {
+      "pin": 2,
+      "name": "CP",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock pulse; all synchronous functions occur on its low-to-high transition (pin description, page 9-159)"
+    },
+    {
+      "pin": 3,
+      "name": "A",
+      "role": "input",
+      "text": "programmable data input A; goes into the counter at the next rising clock edge while LOAD is low (pages 9-157, 9-159)"
+    },
+    {
+      "pin": 4,
+      "name": "B",
+      "role": "input",
+      "text": "programmable data input B; goes into the counter at the next rising clock edge while LOAD is low (pages 9-157, 9-159)"
+    },
+    {
+      "pin": 5,
+      "name": "C",
+      "role": "input",
+      "text": "programmable data input C; goes into the counter at the next rising clock edge while LOAD is low (pages 9-157, 9-159)"
+    },
+    {
+      "pin": 6,
+      "name": "D",
+      "role": "input",
+      "text": "programmable data input D; goes into the counter at the next rising clock edge while LOAD is low (pages 9-157, 9-159)"
+    },
+    {
+      "pin": 7,
+      "name": "CEP",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "count enable parallel, active low; must be low to count; used to enable and inhibit counting in high speed cascaded operation (pin description, page 9-159)"
+    },
+    {
+      "pin": 8,
+      "name": "ACLR",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "asynchronous clear, active low: master reset of the counter to zero while it is low, independent of the clock (pin description, page 9-159)"
+    },
+    {
+      "pin": 9,
+      "name": "SCLR",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "synchronous clear, active low: the counter goes to zero on the next clock edge while it is low (pin description, page 9-159)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "LOAD",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "load, active low: the data inputs go into the counter on the next clock edge; must be high to count (pin description, page 9-159)"
+    },
+    {
+      "pin": 12,
+      "name": "CET",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "count enable trickle, active low; must be low to count; enables the ripple carry output for cascaded operation (pin description, page 9-159)"
+    },
+    {
+      "pin": 13,
+      "name": "YD",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "17"
+      ],
+      "text": "counter output YD; high impedance while OE is high (pin description and function table, page 9-159)"
+    },
+    {
+      "pin": 14,
+      "name": "YC",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "17"
+      ],
+      "text": "counter output YC; high impedance while OE is high (pin description and function table, page 9-159)"
+    },
+    {
+      "pin": 15,
+      "name": "YB",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "17"
+      ],
+      "text": "counter output YB; high impedance while OE is high (pin description and function table, page 9-159)"
+    },
+    {
+      "pin": 16,
+      "name": "YA",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "17"
+      ],
+      "text": "counter output YA; high impedance while OE is high (pin description and function table, page 9-159)"
+    },
+    {
+      "pin": 17,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "16",
+        "15",
+        "14",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "output control, active low: high puts the four counter outputs in the high impedance state, low enables them; the counter itself works for any state of OE (pin description and function table note 1, page 9-159)"
+    },
+    {
+      "pin": 18,
+      "name": "CCO",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "clock carry output: while counting and RCO is low it follows the clock high-low-high; otherwise high (pin description and function table notes 2 and 5, page 9-159)"
+    },
+    {
+      "pin": 19,
+      "name": "RCO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "ripple carry output, active low: low on the maximum count (binary 15) counting up, and at 0000 counting down (pages 9-157, 9-159)"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "16",
+      "formula": "YA = /OE' ? F0 : Z",
+      "text": "Shows counter bit 0 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "15",
+      "formula": "YB = /OE' ? F1 : Z",
+      "text": "Shows counter bit 1 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "14",
+      "formula": "YC = /OE' ? F2 : Z",
+      "text": "Shows counter bit 2 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "13",
+      "formula": "YD = /OE' ? F3 : Z",
+      "text": "Shows counter bit 3 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "19",
+      "formula": "/RCO = NOT (NOT /CET AND ((U/D AND YA AND YB AND YC AND YD) OR (NOT U/D AND NOT YA AND NOT YB AND NOT YC AND NOT YD)))",
+      "text": "RCO is low while CET is low and the count is 15 with U/D high (up) or 0 with U/D low (down); high otherwise (general description, page 9-157; pin description and function table, page 9-159). YA to YD here stand for the counter bits, also while OE holds the pins in high impedance."
+    },
+    {
+      "output": "18",
+      "formula": "CCO = NOT (NOT CP AND NOT /CEP AND NOT /CET AND ((U/D AND YA AND YB AND YC AND YD) OR (NOT U/D AND NOT YA AND NOT YB AND NOT YC AND NOT YD)))",
+      "text": "CCO is low while the clock is low, CEP and CET are low and RCO is low; high otherwise: a high-low-high pulse as long as the low time of the clock (general description, page 9-157; function table notes 2 and 5, page 9-159). YA to YD here stand for the counter bits."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "rising edge of CP; ACLR low at once",
+    "rules": [
+      "ACLR low: counter = 0 at once, independent of the clock",
+      "ACLR high, SCLR low: counter = 0 at the rising clock edge, whatever LOAD, CEP, CET and U/D are",
+      "ACLR high, SCLR high, LOAD low: counter = D, C, B, A at the rising clock edge, whatever CEP is",
+      "ACLR, SCLR and LOAD high, CEP low, CET low, U/D high: next higher count in binary sequence at the rising clock edge",
+      "ACLR, SCLR and LOAD high, CEP low, CET low, U/D low: next lower count in binary sequence at the rising clock edge",
+      "ACLR, SCLR and LOAD high, CEP high or CET high: no change (inhibit)",
+      "OE does not affect the counter: it performs all correct logic for any state of OE (function table note 1)"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -2.6,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial (0 to 70 C, VCC 4.75 to 5.25 V): VOL 0.4 V max at IOL 4 mA, 0.45 V max at IOL 8 mA. VOH of the Y outputs 2.4 V min at IOH -2.6 mA; VOH of RCO and CCO 2.7 V min at IOH -440 uA, so outputHighMaxCurrentMa is for YA-YD only. Input low current at 0.4 V: ACLR, OE, U/D, LOAD -0.3 mA; A, B, C, D, CP, CEP -0.4 mA; CET, SCLR -0.65 mA. Input high current 20 uA at 2.7 V. Off-state output current -20 uA at 0.4 V, 20 uA at 2.4 V. ICC 28 typ, 43 max mA at VCC max with OE high, all other inputs at ground, outputs open (page 9-160). outputLowMaxCurrentMa is the 8 mA test point; the sheet has no separate recommended IOL."
+  },
+  "timing": [
+    {
+      "from": "CP",
+      "to": "YA, YB, YC, YD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 18,
+      "conditions": "LOAD low or high; VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CP",
+      "to": "YA, YB, YC, YD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 21,
+      "conditions": "LOAD low or high; VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/CET",
+      "to": "/RCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 16,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/CET",
+      "to": "/RCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 6,
+      "maxNs": 10,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "U/D",
+      "to": "/RCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 23,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "U/D",
+      "to": "/RCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CP",
+      "to": "/RCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 24,
+      "maxNs": 35,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CP",
+      "to": "/RCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 26,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CP",
+      "to": "CCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CP",
+      "to": "CCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/CET, /CEP",
+      "to": "CCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/CET, /CEP",
+      "to": "CCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/ACLR",
+      "to": "YA, YB, YC, YD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 26,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/OE",
+      "to": "YA, YB, YC, YD",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 11,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/OE",
+      "to": "YA, YB, YC, YD",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 19,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/OE",
+      "to": "YA, YB, YC, YD",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 2 kohm"
+    },
+    {
+      "from": "/OE",
+      "to": "YA, YB, YC, YD",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 24,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "clock frequency",
+      "pin": "CP",
+      "minMHz": 20,
+      "typMHz": 40,
+      "text": "fmax: 20 MHz min over the commercial range (page 9-162); at TA 25 C, VCC 5 V min 25, typ 40 MHz (page 9-161)"
+    },
+    {
+      "what": "pulse width",
+      "pin": "CP",
+      "minNs": 31,
+      "text": "the sheet's one figure 'Clock Pulse Width'; it does not say high or low"
+    },
+    {
+      "what": "setup",
+      "pin": "A",
+      "ref": "CP rising",
+      "minNs": 29,
+      "text": "A, B, C, D set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "B",
+      "ref": "CP rising",
+      "minNs": 29,
+      "text": "A, B, C, D set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "C",
+      "ref": "CP rising",
+      "minNs": 29,
+      "text": "A, B, C, D set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "D",
+      "ref": "CP rising",
+      "minNs": 29,
+      "text": "A, B, C, D set-up"
+    },
+    {
+      "what": "hold",
+      "pin": "A",
+      "ref": "CP rising",
+      "minNs": 0,
+      "text": "the sheet's one figure 'Data Hold'"
+    },
+    {
+      "what": "hold",
+      "pin": "B",
+      "ref": "CP rising",
+      "minNs": 0,
+      "text": "the sheet's one figure 'Data Hold'"
+    },
+    {
+      "what": "hold",
+      "pin": "C",
+      "ref": "CP rising",
+      "minNs": 0,
+      "text": "the sheet's one figure 'Data Hold'"
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "CP rising",
+      "minNs": 0,
+      "text": "the sheet's one figure 'Data Hold'"
+    },
+    {
+      "what": "setup",
+      "pin": "/SCLR",
+      "ref": "CP rising",
+      "minNs": 25,
+      "text": "SCLR set-up"
+    },
+    {
+      "what": "recovery",
+      "pin": "/SCLR",
+      "ref": "CP rising",
+      "minNs": 39,
+      "text": "SCLR recovery (inactive) to clock"
+    },
+    {
+      "what": "setup",
+      "pin": "/LOAD",
+      "ref": "CP rising",
+      "minNs": 38,
+      "text": "Load set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "U/D",
+      "ref": "CP rising",
+      "minNs": 38,
+      "text": "U/D set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "/CET",
+      "ref": "CP rising",
+      "minNs": 33,
+      "text": "CET, CEP set-up"
+    },
+    {
+      "what": "setup",
+      "pin": "/CEP",
+      "ref": "CP rising",
+      "minNs": 33,
+      "text": "CET, CEP set-up"
+    }
+  ],
+  "unknown": [
+    "Which of A, B, C, D is the lowest bit is not said in words: the function table (page 9-159) names the data D0-D3 and the counter bits Q0-Q3, the pins are A-D and YA-YD. This file takes A and YA as the lowest bit (F0), from the block diagram (page 9-157), where the carry gates of the stages take one more input at each stage from A down to D.",
+    "The block diagram (page 9-157) was not traced gate by gate; the count, RCO and CCO formulas are written from the general description (page 9-157) and the pin description, function table and its notes (page 9-159).",
+    "What follows 15 counting up and 0 counting down is not printed; the sheet says only 'next higher (lower) count in binary sequence'. The formulas are a plain four-bit binary count, which goes from 15 to 0 and from 0 to 15.",
+    "Whether CET gates RCO in every case: the pin description says CET enables the ripple carry output, the switching table has a CET to RCO delay, and the load rows of the function table show RCO low only with CET low; but the two clear rows with U/D low show RCO low with CET as don't care, and the inhibit rows print 'N.C.' (no change) for RCO with CET high. This file takes RCO as gated by CET.",
+    "Whether CEP gates CCO in every case: note 2 of the function table says CCO follows the clock if CET = CEP = 0 and otherwise stays high, and the switching table has a 'CET or CEP to CCO' delay; but the load and clear rows that show a CCO pulse have CEP as don't care. This file takes note 2. Whether LOAD or SCLR low stops the CCO pulse ('while counting', pin description) is not settled either; the load and clear rows show the pulse, and the formula has no LOAD or SCLR term.",
+    "Whether the 'Clock Pulse Width' minimum is for the high time, the low time or both: the sheet gives one figure.",
+    "Whether 'Data Hold' (0 ns) also covers SCLR, LOAD, U/D, CET and CEP: the sheet lists hold as one row named Data Hold; this file gives it for A, B, C, D only.",
+    "Typical enable and disable times of OE: the 25 C table gives only maximums. No minimum delays are given for any path.",
+    "The delay from ACLR to RCO and CCO, and a minimum ACLR pulse width or recovery time to the clock: the switching tables list only ACLR to any Q.",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated."
+  ],
+  "notes": "The same pages cover the Am25LS2568, the BCD decade counter with the same pins; this file is the Am25LS2569, the binary counter. The sheet says the parts are second sourced as the 54LS/74LS568 and LS569 (page 9-157). Timing is the table at TA 25 C, VCC 5 V (page 9-161). Over the commercial range with CL 50 pF, RL 2 kohm the maximums are (page 9-162): CP to any Q tPLH 22, tPHL 29; CET to RCO 18, 17; U/D to RCO 26, 26; CP to RCO 39, 34; CP to CCO 17, 22; CET or CEP to CCO 16, 36; ACLR to any Q tPHL 37; OE enable tZH 16, tZL 26; OE disable (CL 5 pF) tHZ 20, tLZ 30 ns. Timing limits are the commercial column (page 9-162); at TA 25 C, VCC 5 V they are (page 9-161): set-up A, B, C, D 22; SCLR 20; Load 30; U/D 30; CET, CEP 25; SCLR recovery to clock 30; data hold 0; clock pulse width 25 ns. The pin numbers are the 20-pin DIP (D-20-1; ordered as CERDIP or plastic DIP); the book also draws a 20-pin leadless chip carrier (L-20-1) with the same pin numbers and lists a flatpak (page 9-158).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book",
+    "stored": [
+      {
+        "name": "F0",
+        "kind": "counter",
+        "next": "F0 = /SCLR AND ((NOT /LOAD AND A) OR (/LOAD AND (F0 XOR (NOT /CEP AND NOT /CET))))",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/ACLR",
+          "active": "low"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (function table, page 9-159: ACLR low clears at once; SCLR low clears at the clock edge; LOAD low loads; LOAD high with CEP and CET low counts, U/D high up, low down)"
+      },
+      {
+        "name": "F1",
+        "kind": "counter",
+        "next": "F1 = /SCLR AND ((NOT /LOAD AND B) OR (/LOAD AND (F1 XOR (NOT /CEP AND NOT /CET AND ((U/D AND F0) OR (NOT U/D AND NOT F0))))))",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/ACLR",
+          "active": "low"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (function table, page 9-159: ACLR low clears at once; SCLR low clears at the clock edge; LOAD low loads; LOAD high with CEP and CET low counts, U/D high up, low down)"
+      },
+      {
+        "name": "F2",
+        "kind": "counter",
+        "next": "F2 = /SCLR AND ((NOT /LOAD AND C) OR (/LOAD AND (F2 XOR (NOT /CEP AND NOT /CET AND ((U/D AND F0 AND F1) OR (NOT U/D AND NOT F0 AND NOT F1))))))",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/ACLR",
+          "active": "low"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (function table, page 9-159: ACLR low clears at once; SCLR low clears at the clock edge; LOAD low loads; LOAD high with CEP and CET low counts, U/D high up, low down)"
+      },
+      {
+        "name": "F3",
+        "kind": "counter",
+        "next": "F3 = /SCLR AND ((NOT /LOAD AND D) OR (/LOAD AND (F3 XOR (NOT /CEP AND NOT /CET AND ((U/D AND F0 AND F1 AND F2) OR (NOT U/D AND NOT F0 AND NOT F1 AND NOT F2))))))",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/ACLR",
+          "active": "low"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (function table, page 9-159: ACLR low clears at once; SCLR low clears at the clock edge; LOAD low loads; LOAD high with CEP and CET low counts, U/D high up, low down)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "YA",
+        "formula": "YA = F0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book"
+      },
+      {
+        "pin": "YB",
+        "formula": "YB = F1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book"
+      },
+      {
+        "pin": "YC",
+        "formula": "YC = F2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book"
+      },
+      {
+        "pin": "YD",
+        "formula": "YD = F3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book"
+      },
+      {
+        "pin": "/RCO",
+        "formula": "/RCO = NOT (NOT /CET AND ((U/D AND F0 AND F1 AND F2 AND F3) OR (NOT U/D AND NOT F0 AND NOT F1 AND NOT F2 AND NOT F3)))",
+        "type": "totem-pole",
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (general description, page 9-157; pin description and function table, page 9-159)"
+      },
+      {
+        "pin": "CCO",
+        "formula": "CCO = NOT (NOT CP AND NOT /CEP AND NOT /CET AND ((U/D AND F0 AND F1 AND F2 AND F3) OR (NOT U/D AND NOT F0 AND NOT F1 AND NOT F2 AND NOT F3)))",
+        "type": "totem-pole",
+        "source": "9-157 to 9-159 (PDF pages 994 to 996) - AMD Am25LS2568/Am25LS2569 data sheet, 1985 Bipolar Microprocessor Logic and Interface Data Book (general description, page 9-157; function table notes 2 and 5, page 9-159)"
+      }
+    ]
+  }
+}
