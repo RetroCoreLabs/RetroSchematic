@@ -25,7 +25,10 @@ new network), and on old pieces how often the new network's first answer is the 
    widths), and the window at each character's middle is learned with that character.
 
 Usage: python -I lettertune.py <old.onnx> <out.onnx> <result.json> --old <harvestdir> [...] --new <harvestdir> <names> [...]
-           [--codes <cuts.json> <read.txt> <numbers> <letters>]
+           [--codes <cuts.json> <read.txt> <numbers> <letters>] [--texts <texts.json>]
+  texts.json: [{"picture":..., "box":[x,y,w,h], "text":..., "keptOut":true|false}, ...] other joined
+  writing (chip type notes; the multiplication sign is written x and learned as "not a character");
+  learned like the codes, those kept out are left alone for measuring elsewhere.
   A new harvest's file numbers (pages.json) decide what is kept out: every 6th picture of pages.
   cuts.json: [[picture, x, y, w, h], ...] the box of the writing; read.txt: "<index> <code>" per line
   ("-" = no code read, left out); numbers such as 1-34 and letters such as ABCDEFGH say which codes
@@ -143,14 +146,38 @@ def lay_over(lp, w, h, text):
     return pick
 
 
+def lay_over_long(lp, w, h, text):
+    """As lay_over, for a text of any length (a chip type note): cuts every 2 px, each character 0.25 to
+    1.1 heights wide, held near equal widths. Gives the window of each character, or None."""
+    n = len(text); P = w // 2 + 1
+    mn, mx = max(1, int(0.25 * h / 2)), max(2, int(1.1 * h / 2))
+    even = w / n / 2.0
+    NEG = -1e9
+    dp = np.full((n + 1, P), NEG); dp[0, 0] = 0.0; back = np.zeros((n + 1, P), np.int32)
+    for k in range(1, n + 1):
+        ci = CI[text[k - 1]]
+        for b in range(P):
+            for d in range(mn, mx + 1):
+                a = b - d
+                if a < 0 or dp[k - 1, a] <= NEG / 2: continue
+                v = dp[k - 1, a] + lp[min(lp.shape[0] - 1, (a + b) // 2), ci] - 2.0 * abs(d - even) / h
+                if v > dp[k, b]: dp[k, b] = v; back[k, b] = a
+    if dp[n, P - 1] <= NEG / 2: return None
+    idx, b = [], P - 1
+    for k in range(n, 0, -1):
+        a = back[k, b]; idx.append(min(lp.shape[0] - 1, (a + b) // 2)); b = a
+    return idx[::-1]
+
+
 def main():
     a = sys.argv[1:]
     old_path, out_path, res_path = a[0], a[1], a[2]
-    olds, news, codes, i = [], [], None, 3
+    olds, news, codes, texts, i = [], [], None, None, 3
     while i < len(a):
         if a[i] == "--old": olds.append(a[i + 1]); i += 2
         elif a[i] == "--new": news.append((a[i + 1], a[i + 2])); i += 3
         elif a[i] == "--codes": codes = a[i + 1:i + 5]; i += 5
+        elif a[i] == "--texts": texts = a[i + 1]; i += 2
         else: sys.exit(__doc__)
     PASSES = int(os.environ.get("PASSES", "12")); NEWREP = int(os.environ.get("NEWREP", "3"))
     torch.manual_seed(0); np.random.seed(0)
@@ -205,6 +232,14 @@ def main():
             if pic not in pics: pics[pic] = cv2.imread(pic, cv2.IMREAD_GRAYSCALE)
             C.append({"k": k, "text": p[1].upper(), "w": w, "h": h, "win": torch.tensor(code_windows(pics[pic], x, y, w, h))[:, None], "held": k % 6 == 5})
         print("codes read by eye:", len(C), "kept out", sum(c["held"] for c in C), flush=True)
+    # other joined texts (chip type notes): learned like the codes; those marked kept out are not learned
+    if texts:
+        pics = {}
+        for t in json.load(open(texts)):
+            pic, (x, y, w, h) = t["picture"], t["box"]
+            if pic not in pics: pics[pic] = cv2.imread(pic, cv2.IMREAD_GRAYSCALE)
+            C.append({"k": -1, "text": t["text"], "w": w, "h": h, "win": torch.tensor(code_windows(pics[pic], x, y, w, h))[:, None], "held": bool(t.get("keptOut")), "note": True})
+        print("with the other texts:", len(C), flush=True)
 
     def logp(net, win):
         net.eval()
@@ -212,7 +247,7 @@ def main():
             return torch.log(F.softmax(net(win), 1) + 1e-6).numpy()
 
     def codes_right(net):
-        held = [c for c in C if c["held"]]
+        held = [c for c in C if c["held"] and not c.get("note")]
         return sum(slide_read(logp(net, c["win"]), c["w"], c["h"], numbers, letters) == c["text"] for c in held), len(held)
 
     def code_samples(net):
@@ -220,7 +255,7 @@ def main():
         X, Y = [], []
         for c in C:
             if c["held"]: continue
-            idx = lay_over(logp(net, c["win"]), c["w"], c["h"], c["text"])
+            idx = (lay_over_long if c.get("note") else lay_over)(logp(net, c["win"]), c["w"], c["h"], c["text"])
             if idx is None: continue
             for k, i in enumerate(idx):
                 for d in (-1, 0, 1):

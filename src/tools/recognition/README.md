@@ -54,6 +54,11 @@ kept, so a new letter network goes on from the old one's weights (`scripts/lette
    <dir> <names> ... --codes <codes.json> <read.txt> 1-34 ABCDEFGH` trains and prints what it
    measures on what was kept out.
 
+`--texts <texts.json>` adds other joined writing of any length (a list of picture, box of the
+writing and text; an entry with `keptOut` is not learned). It was tried on the chip type notes
+of the ND-500 drawings and did not give a reader good enough to use, so no network in
+`src/models/` was trained with it.
+
 `data/labels-nd500/` holds what made `letters-B` (the ND-500 drawings): the pile names of both
 cuts, the codes read by eye, the run's result, and 258 chip type notes read by eye that nothing
 uses yet. The new network goes into `src/models/` with its numbers in `src/models/README.md`,
