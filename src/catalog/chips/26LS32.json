@@ -1,0 +1,303 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "26LS32",
+  "family": "26LS",
+  "title": "Quad differential line receiver, RS-422/RS-423, three-state",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "AMD Linear and Interface Data Book 1979, Am26LS32/Am26LS33 Quad Differential Line Receivers",
+      "url": "https://bitsavers.mirrorservice.org/components/amd/_dataBooks/1979_AMD_Linear_and_Interface_Data_Book.pdf",
+      "pages": "4-40, 4-41 (PDF pages 272, 273)",
+      "familyUsed": "commercial part (TA 0..70 C)"
+    },
+    {
+      "document": "TI AM26LS32A/AM26LS33A datasheet SLLS115G (October 1980, revised August 2023): pin names and function table only",
+      "url": "https://www.ti.com/lit/ds/symlink/am26ls32a.pdf",
+      "pages": "3, 12",
+      "familyUsed": "AM26LS32A"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1B",
+      "role": "analog",
+      "text": "inverting (-) line input of receiver 1"
+    },
+    {
+      "pin": 2,
+      "name": "1A",
+      "role": "analog",
+      "text": "non-inverting (+) line input of receiver 1"
+    },
+    {
+      "pin": 3,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "output of receiver 1: high when 1A is above 1B by 0.2 V or more, low when below by 0.2 V or more; high with both inputs open (page 4-40; function table)"
+    },
+    {
+      "pin": 4,
+      "name": "G",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "3",
+        "5",
+        "11",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "enable, active high, common to all four: the outputs drive when G is high OR /G is low; only G low with /G high makes all four outputs float"
+    },
+    {
+      "pin": 5,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "output of receiver 2: high when 2A is above 2B by 0.2 V or more, low when below by 0.2 V or more; high with both inputs open (page 4-40; function table)"
+    },
+    {
+      "pin": 6,
+      "name": "2A",
+      "role": "analog",
+      "text": "non-inverting (+) line input of receiver 2"
+    },
+    {
+      "pin": 7,
+      "name": "2B",
+      "role": "analog",
+      "text": "inverting (-) line input of receiver 2"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "3B",
+      "role": "analog",
+      "text": "inverting (-) line input of receiver 3"
+    },
+    {
+      "pin": 10,
+      "name": "3A",
+      "role": "analog",
+      "text": "non-inverting (+) line input of receiver 3"
+    },
+    {
+      "pin": 11,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "output of receiver 3: high when 3A is above 3B by 0.2 V or more, low when below by 0.2 V or more; high with both inputs open (page 4-40; function table)"
+    },
+    {
+      "pin": 12,
+      "name": "G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "3",
+        "5",
+        "11",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "enable, active low, common to all four: the outputs drive when G is high OR /G is low; only G low with /G high makes all four outputs float"
+    },
+    {
+      "pin": 13,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "output of receiver 4: high when 4A is above 4B by 0.2 V or more, low when below by 0.2 V or more; high with both inputs open (page 4-40; function table)"
+    },
+    {
+      "pin": 14,
+      "name": "4A",
+      "role": "analog",
+      "text": "non-inverting (+) line input of receiver 4"
+    },
+    {
+      "pin": 15,
+      "name": "4B",
+      "role": "analog",
+      "text": "inverting (-) line input of receiver 4"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "3",
+      "formula": "1Y = (1A - 1B >= 0.2 V) when G OR NOT /G; Z otherwise",
+      "text": "Receiver 1: high when 1A is above 1B, low when below; between -0.2 V and +0.2 V the level is not given."
+    },
+    {
+      "output": "5",
+      "formula": "2Y = (2A - 2B >= 0.2 V) when G OR NOT /G; Z otherwise",
+      "text": "Receiver 2: high when 2A is above 2B, low when below; between -0.2 V and +0.2 V the level is not given."
+    },
+    {
+      "output": "11",
+      "formula": "3Y = (3A - 3B >= 0.2 V) when G OR NOT /G; Z otherwise",
+      "text": "Receiver 3: high when 3A is above 3B, low when below; between -0.2 V and +0.2 V the level is not given."
+    },
+    {
+      "output": "13",
+      "formula": "4Y = (4A - 4B >= 0.2 V) when G OR NOT /G; Z otherwise",
+      "text": "Receiver 4: high when 4A is above 4B, low when below; between -0.2 V and +0.2 V the level is not given."
+    }
+  ],
+  "state": null,
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF"
+    }
+  ],
+  "timingLimits": [],
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.44,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "VCC 5 V +-5%: VOL 0.4 V max at 4 mA, 0.45 V max at 8 mA; VOH 2.7 V min at -0.44 mA. Differential input threshold 0.2 V max over a common mode range of -7..+7 V, hysteresis 30 mV typ; input resistance 6 k min; supply current 70 mA max with the outputs disabled (page 4-41)."
+  },
+  "unknown": [
+    "No minimum propagation delays printed."
+  ],
+  "notes": "The AMD sheet names the receivers by letters; the names here are TI's (1A, 1B, 1Y), whose pin numbers are the same. The figures are AMD's for the plain Am26LS32, not TI's for the AM26LS32A. The Am26LS33 on the same sheet has the same pins and other input figures (0.5 V, -15..+15 V).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1",
+    "conditions": [
+      {
+        "name": "DIFF1",
+        "meaning": "1 when 1A - 1B >= +0.2 V or both inputs are open, 0 when <= -0.2 V; between, the output is not given",
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "name": "DIFF2",
+        "meaning": "1 when 2A - 2B >= +0.2 V or both inputs are open, 0 when <= -0.2 V; between, the output is not given",
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "name": "DIFF3",
+        "meaning": "1 when 3A - 3B >= +0.2 V or both inputs are open, 0 when <= -0.2 V; between, the output is not given",
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "name": "DIFF4",
+        "meaning": "1 when 4A - 4B >= +0.2 V or both inputs are open, 0 when <= -0.2 V; between, the output is not given",
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = DIFF1",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = DIFF2",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = DIFF3",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = DIFF4",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS32, pages 4-40 and 4-41, and TI SLLS115G, function table 8-1"
+      }
+    ]
+  }
+}

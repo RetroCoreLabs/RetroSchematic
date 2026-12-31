@@ -4,6 +4,13 @@
   "id": "7493",
   "family": "74",
   "title": "4-bit binary counter",
+  "alsoNamed": [
+    {
+      "name": "7493A",
+      "source": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, page 7-72: the sheet this file is written from is the one for the SN7493A",
+      "text": "The book lists no plain SN7493, so every figure in this file is the A part."
+    }
+  ],
   "package": "DIP-14",
   "sources": [
     {

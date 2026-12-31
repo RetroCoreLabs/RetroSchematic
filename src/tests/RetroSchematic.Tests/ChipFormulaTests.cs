@@ -204,7 +204,10 @@ namespace RetroSchematic.Tests
             // 2026-12-26: the same twelve files; refused are texts in words: 74194 (1,
             // "QA..QD = Q[0..3]"), 74LS208 (4, the memory in words), 74LS490 (2, "counter bits"),
             // 74S299 (3, the register bits and the three-state note): 471 -> 481 refused
-            Assert.That(refused, Is.EqualTo(481));
+            // 2026-12-26: 7492 (4, "QA = stateA" as in the 7493), 26LS31 (8) and 26LS32 (4), written
+            // "... when G OR NOT /G; Z otherwise" as the 8831 is; what they do is in "behaviour" and
+            // is held to the data sheets by LineDriverAndCounterChipTests: 481 -> 497 refused
+            Assert.That(refused, Is.EqualTo(497));
         }
     }
 }

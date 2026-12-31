@@ -1,0 +1,357 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "26LS31",
+  "family": "26LS",
+  "title": "Quad differential line driver, RS-422, three-state",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "AMD Linear and Interface Data Book 1979, Am26LS31 Quad High Speed Differential Line Driver",
+      "url": "https://bitsavers.mirrorservice.org/components/amd/_dataBooks/1979_AMD_Linear_and_Interface_Data_Book.pdf",
+      "pages": "4-36, 4-37 (PDF pages 268, 269)",
+      "familyUsed": "commercial part (TA 0..70 C)"
+    },
+    {
+      "document": "TI AM26LS31 datasheet SLLS114N (January 1979, revised June 2026): pin names and function table only",
+      "url": "https://www.ti.com/lit/ds/symlink/am26ls31.pdf",
+      "pages": "3, 12",
+      "familyUsed": "AM26LS31"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "data input of driver 1"
+    },
+    {
+      "pin": 2,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "true line output of driver 1: the same level as 1A (function table)"
+    },
+    {
+      "pin": 3,
+      "name": "1Z",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "inverted line output of driver 1: the opposite of 1A (function table)"
+    },
+    {
+      "pin": 4,
+      "name": "G",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "2",
+        "3",
+        "6",
+        "5",
+        "10",
+        "11",
+        "14",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "enable, active high, common to all four: the outputs drive when G is high OR /G is low; only G low with /G high makes all four outputs float"
+    },
+    {
+      "pin": 5,
+      "name": "2Z",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "inverted line output of driver 2: the opposite of 2A (function table)"
+    },
+    {
+      "pin": 6,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "true line output of driver 2: the same level as 2A (function table)"
+    },
+    {
+      "pin": 7,
+      "name": "2A",
+      "role": "input",
+      "text": "data input of driver 2"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "3A",
+      "role": "input",
+      "text": "data input of driver 3"
+    },
+    {
+      "pin": 10,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "true line output of driver 3: the same level as 3A (function table)"
+    },
+    {
+      "pin": 11,
+      "name": "3Z",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "inverted line output of driver 3: the opposite of 3A (function table)"
+    },
+    {
+      "pin": 12,
+      "name": "G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "2",
+        "3",
+        "6",
+        "5",
+        "10",
+        "11",
+        "14",
+        "13"
+      ],
+      "whenInactive": "float",
+      "text": "enable, active low, common to all four: the outputs drive when G is high OR /G is low; only G low with /G high makes all four outputs float"
+    },
+    {
+      "pin": 13,
+      "name": "4Z",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "inverted line output of driver 4: the opposite of 4A (function table)"
+    },
+    {
+      "pin": 14,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G,/G",
+      "text": "true line output of driver 4: the same level as 4A (function table)"
+    },
+    {
+      "pin": 15,
+      "name": "4A",
+      "role": "input",
+      "text": "data input of driver 4"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "1Y = 1A when G OR NOT /G; Z otherwise",
+      "text": "Driver 1, true output."
+    },
+    {
+      "output": "3",
+      "formula": "1Z = NOT 1A when G OR NOT /G; Z otherwise",
+      "text": "Driver 1, inverted output."
+    },
+    {
+      "output": "6",
+      "formula": "2Y = 2A when G OR NOT /G; Z otherwise",
+      "text": "Driver 2, true output."
+    },
+    {
+      "output": "5",
+      "formula": "2Z = NOT 2A when G OR NOT /G; Z otherwise",
+      "text": "Driver 2, inverted output."
+    },
+    {
+      "output": "10",
+      "formula": "3Y = 3A when G OR NOT /G; Z otherwise",
+      "text": "Driver 3, true output."
+    },
+    {
+      "output": "11",
+      "formula": "3Z = NOT 3A when G OR NOT /G; Z otherwise",
+      "text": "Driver 3, inverted output."
+    },
+    {
+      "output": "14",
+      "formula": "4Y = 4A when G OR NOT /G; Z otherwise",
+      "text": "Driver 4, true output."
+    },
+    {
+      "output": "13",
+      "formula": "4Z = NOT 4A when G OR NOT /G; Z otherwise",
+      "text": "Driver 4, inverted output."
+    }
+  ],
+  "state": null,
+  "timing": [
+    {
+      "from": "*A",
+      "to": "*Y, *Z",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 30 pF, load 75 ohm to ground and 180 ohm to VCC (page 4-37)"
+    },
+    {
+      "from": "*A",
+      "to": "*Y, *Z",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 30 pF, load 75 ohm to ground and 180 ohm to VCC (page 4-37)"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y, *Z",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 30 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y, *Z",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 45,
+      "conditions": "VCC 5 V, TA 25 C, CL 30 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y, *Z",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 10 pF"
+    },
+    {
+      "from": "G, /G",
+      "to": "*Y, *Z",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 23,
+      "maxNs": 35,
+      "conditions": "VCC 5 V, TA 25 C, CL 10 pF"
+    }
+  ],
+  "timingLimits": [],
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -20,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "VCC 5 V +-5%: VOL 0.5 V max at 20 mA, VOH 2.5 V min at -20 mA; short circuit current -30..-150 mA; supply current 80 mA max with all outputs disabled; difference between the two outputs of a driver 2 ns typ, 6 ns max (page 4-37)."
+  },
+  "unknown": [
+    "No minimum propagation delays printed."
+  ],
+  "notes": "The AMD sheet names the drivers A, B, C, D and the outputs + and -; the names here are TI's (1A, 1Y, 1Z), whose pin numbers are the same. ND card 1162 draws the four drivers of a pack as a stack of boxes, + for Y and - for Z.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = 1A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "1Z",
+        "formula": "1Z = NOT 1A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = 2A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "2Z",
+        "formula": "2Z = NOT 2A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = 3A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "3Z",
+        "formula": "3Z = NOT 3A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = 4A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      },
+      {
+        "pin": "4Z",
+        "formula": "4Z = NOT 4A",
+        "type": "three-state",
+        "outputEnable": {
+          "when": "G OR NOT /G",
+          "disabled": "Z"
+        },
+        "source": "AMD Linear and Interface Data Book 1979, Am26LS31, page 4-36, and TI SLLS114N, function table 7-1"
+      }
+    ]
+  }
+}
