@@ -198,13 +198,27 @@ Measured on what it never trained on, with the page reader's rule and limits:
 
 | | `letters-B` | `notes-A` |
 |---|---|---|
-| Notes kept out that name a chip number of the catalogue (136): chip number right when every note is given an answer | not measured with this rule | 133 |
-| The same 136 with the reader's limits: answers given, wrong among them | not measured with this rule | 118 given, 0 wrong |
+| Notes kept out that name a chip number of the catalogue (145): chip number right when every note is given an answer | not measured with this rule | 142 |
+| The same 145 with the reader's limits: answers given, wrong among them | not measured with this rule | 123 given, 0 wrong |
 | Sequencer card 324306, sheet 1, in the program (13 notes under 32 chips, read by eye) | 6 notes right, 1 wrong, 6 not read | 11 notes right, 0 wrong, 2 not read |
 | Position codes of that sheet when it reads the codes too | 27 of 32 right | 25 of 32 right |
 
 Because of the last row the position codes keep `letters-B` and only the notes are read with
 `notes-A`.
+
+Notes of two lines ("74S182/" over "74F182") need no network of their own: both lines are read
+with `notes-A` and must name one chip number. Measured in the program on the 30 labelled pages that
+hold such notes (most single lines of those pages were among the training notes, so this shows
+the pair reading at work, not the network on pages it never saw):
+
+| Notes on those pages | Right | Wrong | No type |
+|---|---|---|---|
+| Plain (79) | 71 | 1 | 7 |
+| Two lines with a slash (67 that name a 74-series chip) | 59 | 1 | 7 |
+| In brackets (24 that name a 74-series chip) | 1 | 0 | 23 |
+
+Read as one line each, before the pair reading and before the catalogue had the chips these notes
+name, the two-line notes gave 35 right and 16 wrong.
 
 ## The page-style rule
 

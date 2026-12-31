@@ -84,7 +84,10 @@ namespace RetroSchematic.Tests
         // stored key of such a page) and from nothing else: the words in a box there are pin numbers
         // and the drawn shape of a part of a column says nothing. A NORD-10 or ND-100 page takes none
         // of the new steps: six of them were read before and after and gave the same finds
-        private const string AnalyserSourceHash = "f1c0251cf0a8df8474f556ec6b78a4cdb92a8797b45afce554235cab28c42243";
+        // 2026-12-31 (version stays 10): a type note of two lines ("74S182/" over "74F182") is read
+        // as a pair (TypeNotes.FindLines, ReadPair), and a note's reading is dropped under a higher
+        // floor (-0.6); both only on the path of a board type with stackedChips
+        private const string AnalyserSourceHash = "36c26a943b3ca5de6d82b9544e46284db18a4d687a0ea6dde01fc2898dc16e29";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs", "TypeNotes.cs" };
 

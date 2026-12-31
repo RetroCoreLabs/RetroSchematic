@@ -28,7 +28,7 @@ INDEX = {c: i for i, c in enumerate(CLASSES)}
 FAMILIES = ("", "F", "S", "LS", "AS", "ALS", "H")
 TIMES_SIGN = -0.7      # TypeNotes.TimesSign
 MIDDLE_SHARE = 0.5     # TypeNotes.MiddleShare
-FLOOR, MARGIN = -1.0, 0.15   # PageAnalyser.NoteFloor, NoteMargin
+FLOOR, MARGIN = -0.6, 0.15   # PageAnalyser.NoteFloor, NoteMargin
 
 
 def lay(lp, w, h, text):

@@ -45,6 +45,26 @@ public readonly record struct TypeNoteBox(int X, int Y, int Width, int Height);
 public readonly record struct TypeNoteReading(string Family, string Number, double Score, double Margin);
 
 /// <summary>
+/// What a chip type note of two lines was read as ("74S182/" over "74F182").
+/// </summary>
+/// <param name="UpperFamily">
+/// The family letters of the upper line ("S"), empty for the plain series.
+/// </param>
+/// <param name="LowerFamily">
+/// The family letters of the lower line ("F").
+/// </param>
+/// <param name="Number">
+/// The chip number both lines name ("182").
+/// </param>
+/// <param name="Score">
+/// The mean of the two lines' scores (each a mean log probability per character).
+/// </param>
+/// <param name="Margin">
+/// The score less the score of the best other chip number.
+/// </param>
+public readonly record struct TypeNotePairReading(string UpperFamily, string LowerFamily, string Number, double Score, double Margin);
+
+/// <summary>
 /// The chip type notes of the ND-500 drawings: under the foot of a chip box (or of a column of chips)
 /// the type is written once in a small hand, right of the control pin's number ("19 | F244",
 /// "15 | 2x74S153"), its characters often joined. <see cref="Find"/> finds the note's writing,
@@ -56,7 +76,15 @@ public static class TypeNotes
     // number's box, never part of the note (the notes are 14 to 18 px tall at 300 dpi)
     private const int StemRun = 20;
 
-    // the look of the multiplication sign of a count ("4x") is not scored: each one costs this much
+    // the strip under a box's foot a note's first line is looked for in is this tall, and this tall
+    // when its second line is looked for (three lines of writing: a count, a type, a second type)
+    private const int StripHeight = 60;
+    private const int TallStripHeight = 100;
+
+    // the look of the multiplication sign of a count ("4x") and of a slash is not scored (the letter
+    // network has no class for a slash): each one costs this much. A type in brackets ("(F241)") was
+    // tried the same way on 2026-12-31 and taken out: it read 2 of 24 bracket notes and, as a cheap
+    // rival text for every note, pushed 9 of 72 plain notes under the margin
     private const double TimesSign = -0.7;
 
     // the share of a character's stretch of the writing, taken round its middle, over which the
@@ -94,10 +122,306 @@ public static class TypeNotes
     {
         ArgumentNullException.ThrowIfNull(ink);
         ArgumentNullException.ThrowIfNull(text);
+        List<int[]>? words = Words(ink, text, width, height, x, foot, StripHeight);
+        int[]? best = words == null ? null : First(words, foot + 2);
+        return best == null ? null : new TypeNoteBox(best[0], best[1], best[2] - best[0], best[3] - best[1]);
+    }
+
+    /// <summary>
+    /// Finds the type note under the foot of a chip box as <see cref="Find"/> does, and with it the
+    /// line written straight under it when the note has two lines ("74S182/" over "74F182": one type
+    /// or the other may be fitted). The other line starts within 1.2 heights under the line found, or
+    /// ends within 1.2 heights over it (the lower line is found first when it starts further left), its left
+    /// edge within 2 heights of the first line's, its height 0.6 to 1.6 times the first line's, and it
+    /// is at least three characters long.
+    /// </summary>
+    /// <param name="ink">
+    /// The page's ink, 255 = ink, one byte per pixel.
+    /// </param>
+    /// <param name="text">
+    /// The page's ink with the long lines taken out, same form.
+    /// </param>
+    /// <param name="width">
+    /// Page width.
+    /// </param>
+    /// <param name="height">
+    /// Page height.
+    /// </param>
+    /// <param name="x">
+    /// Left edge of the chip box.
+    /// </param>
+    /// <param name="foot">
+    /// The row of the box's bottom line.
+    /// </param>
+    /// <returns>
+    /// The note's lines from the top, one or two; empty when no note is there.
+    /// </returns>
+    public static List<TypeNoteBox> FindLines(byte[] ink, byte[] text, int width, int height, int x, int foot)
+    {
+        List<TypeNoteBox> lines = new List<TypeNoteBox>(2);
+        TypeNoteBox? first = Find(ink, text, width, height, x, foot);
+        if (first == null)
+        {
+            return lines;
+        }
+
+        TypeNoteBox f = first.Value;
+        lines.Add(f);
+
+        // the same strip made taller, so a second line is whole in it; the first line was picked in
+        // the strip of the usual height, so a note of one line is found exactly as before
+        List<int[]>? words = Words(ink, text, width, height, x, foot, TallStripHeight);
+        // the other line: straight under the first, or straight over it (the lower line is the one
+        // found first when it starts further left than the upper)
+        int[]? under = null;
+        int[]? over = null;
+        for (int k = 0; words != null && k < words.Count; k++)
+        {
+            int[] wd = words[k];
+            int wh = wd[3] - wd[1];
+            if (Math.Abs(wd[0] - f.X) > 2 * f.Height || wh < 0.6 * f.Height || wh > 1.6 * f.Height || wd[2] - wd[0] < 1.9 * wh)
+            {
+                continue;
+            }
+
+            if (wd[1] >= f.Y + f.Height - 2 && wd[1] <= f.Y + f.Height + (1.2 * f.Height))
+            {
+                if (under == null || wd[1] < under[1])
+                {
+                    under = wd;
+                }
+            }
+            else if (wd[3] <= f.Y + 2 && wd[3] >= f.Y - (1.2 * f.Height))
+            {
+                if (over == null || wd[3] > over[3])
+                {
+                    over = wd;
+                }
+            }
+        }
+
+        if (over != null)
+        {
+            lines.Insert(0, new TypeNoteBox(over[0], over[1], over[2] - over[0], over[3] - over[1]));
+        }
+        else if (under != null)
+        {
+            lines.Add(new TypeNoteBox(under[0], under[1], under[2] - under[0], under[3] - under[1]));
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// The chip numbers the 74-series chips of a catalogue have ("244" for 74244, 74LS244, 74S244), each
+    /// once.
+    /// </summary>
+    /// <param name="chipIds">
+    /// The chip ids of the catalogue.
+    /// </param>
+    /// <returns>
+    /// The numbers, sorted.
+    /// </returns>
+    public static List<string> Numbers(IReadOnlyCollection<string> chipIds)
+    {
+        ArgumentNullException.ThrowIfNull(chipIds);
+        HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+        List<string> numbers = new List<string>();
+        // the collection may have no index, so foreach walks it
+        foreach (string id in chipIds)
+        {
+            if (id.Length < 4 || id[0] != '7' || id[1] != '4')
+            {
+                continue;
+            }
+
+            int at = 2;
+            while (at < id.Length && id[at] >= 'A' && id[at] <= 'Z')
+            {
+                at++;
+            }
+
+            int digits = id.Length - at;
+            bool ok = at - 2 <= 3 && digits >= 2 && digits <= 3;
+            for (int i = at; i < id.Length && ok; i++)
+            {
+                ok = id[i] >= '0' && id[i] <= '9';
+            }
+
+            if (ok && seen.Add(id.Substring(at)))
+            {
+                numbers.Add(id.Substring(at));
+            }
+        }
+
+        numbers.Sort(StringComparer.Ordinal);
+        return numbers;
+    }
+
+    /// <summary>
+    /// Reads a note from the letter network's answers along its middle line: every chip number, with
+    /// and without 74 and a family letter in front, and with the count of the column's chips in front
+    /// ("4x") when there is more than one, is laid over the whole writing, each character 0.25 to 1.1
+    /// heights wide and scored by the mean over the windows in the middle half of its stretch; the
+    /// text with the best mean log probability per character wins.
+    /// </summary>
+    /// <param name="logP">
+    /// Log probabilities, one row of <paramref name="classes"/> values per window, windows every 2 px
+    /// from the note's left edge to its right edge.
+    /// </param>
+    /// <param name="classes">
+    /// Values per window.
+    /// </param>
+    /// <param name="width">
+    /// Width of the note in the picture the windows were cut from.
+    /// </param>
+    /// <param name="height">
+    /// Height of the note there.
+    /// </param>
+    /// <param name="numbers">
+    /// The chip numbers it may be (<see cref="Numbers"/>).
+    /// </param>
+    /// <param name="parts">
+    /// How many chips the column has.
+    /// </param>
+    /// <param name="slash">
+    /// True when the line may end in a slash (the upper line of a note of two lines whose lower line
+    /// could not be read with it): every text is then tried with a slash after it too.
+    /// </param>
+    /// <returns>
+    /// The reading, or null when no text can be laid over the writing.
+    /// </returns>
+    public static TypeNoteReading? Read(double[] logP, int classes, int width, int height, IReadOnlyList<string> numbers, int parts, bool slash = false)
+    {
+        ArgumentNullException.ThrowIfNull(logP);
+        ArgumentNullException.ThrowIfNull(numbers);
+        if (logP.Length / classes == 0 || (width / 2) + 1 < 3 || numbers.Count == 0)
+        {
+            return null;
+        }
+
+        double[] perNumber = new double[numbers.Count];
+        string[] familyOf = new string[numbers.Count];
+        Array.Fill(perNumber, double.NegativeInfinity);
+        Array.Fill(familyOf, string.Empty);
+        string count = Count(parts);
+        Score(logP, classes, width, height, numbers, count, string.Empty, string.Empty, perNumber, familyOf);
+        if (slash)
+        {
+            Score(logP, classes, width, height, numbers, count, string.Empty, "/", perNumber, familyOf);
+        }
+
+        (int at, double best, double other) = Top(perNumber);
+        if (at < 0)
+        {
+            return null;
+        }
+
+        return new TypeNoteReading(familyOf[at], numbers[at], best, double.IsNegativeInfinity(other) ? double.PositiveInfinity : best - other);
+    }
+
+    /// <summary>
+    /// Reads a note of two lines, the upper ending in a slash ("74S182/" over "74F182": one type or
+    /// the other may be fitted). Both lines name the same chip number, so every chip number is laid
+    /// over both lines (the upper with the slash after it and the column's count in front when there
+    /// is more than one chip, the lower plain) and scored by the mean of its two scores.
+    /// </summary>
+    /// <param name="upper">
+    /// Log probabilities along the upper line, as <see cref="Read"/> takes them.
+    /// </param>
+    /// <param name="upperWidth">
+    /// Width of the upper line in the picture its windows were cut from.
+    /// </param>
+    /// <param name="upperHeight">
+    /// Height of the upper line there.
+    /// </param>
+    /// <param name="lower">
+    /// Log probabilities along the lower line.
+    /// </param>
+    /// <param name="lowerWidth">
+    /// Width of the lower line.
+    /// </param>
+    /// <param name="lowerHeight">
+    /// Height of the lower line.
+    /// </param>
+    /// <param name="classes">
+    /// Values per window.
+    /// </param>
+    /// <param name="numbers">
+    /// The chip numbers it may be (<see cref="Numbers"/>).
+    /// </param>
+    /// <param name="parts">
+    /// How many chips the column has.
+    /// </param>
+    /// <returns>
+    /// The reading, or null when no chip number can be laid over both lines.
+    /// </returns>
+    public static TypeNotePairReading? ReadPair(double[] upper, int upperWidth, int upperHeight, double[] lower, int lowerWidth, int lowerHeight, int classes, IReadOnlyList<string> numbers, int parts)
+    {
+        ArgumentNullException.ThrowIfNull(upper);
+        ArgumentNullException.ThrowIfNull(lower);
+        ArgumentNullException.ThrowIfNull(numbers);
+        if (upper.Length / classes == 0 || lower.Length / classes == 0 || (upperWidth / 2) + 1 < 3 || (lowerWidth / 2) + 1 < 3 || numbers.Count == 0)
+        {
+            return null;
+        }
+
+        double[] up = new double[numbers.Count];
+        double[] low = new double[numbers.Count];
+        string[] upFamily = new string[numbers.Count];
+        string[] lowFamily = new string[numbers.Count];
+        Array.Fill(up, double.NegativeInfinity);
+        Array.Fill(low, double.NegativeInfinity);
+        Array.Fill(upFamily, string.Empty);
+        Array.Fill(lowFamily, string.Empty);
+        Score(upper, classes, upperWidth, upperHeight, numbers, Count(parts), string.Empty, "/", up, upFamily);
+        Score(lower, classes, lowerWidth, lowerHeight, numbers, string.Empty, string.Empty, string.Empty, low, lowFamily);
+        for (int n = 0; n < numbers.Count; n++)
+        {
+            up[n] = (up[n] + low[n]) / 2;
+        }
+
+        (int at, double best, double other) = Top(up);
+        if (at < 0)
+        {
+            return null;
+        }
+
+        return new TypeNotePairReading(upFamily[at], lowFamily[at], numbers[at], best, double.IsNegativeInfinity(other) ? double.PositiveInfinity : best - other);
+    }
+
+    // The leftmost word of at least three characters whose top is within 30 px under the strip's top
+    // and that starts within 170 px of the strip's left edge (the words are in page pixels, sorted by
+    // their left edge, so the first that fits is the leftmost).
+    private static int[]? First(List<int[]> words, int stripTop)
+    {
+        int[]? best = null;
+        for (int k = 0; k < words.Count; k++)
+        {
+            int[] wd = words[k];
+            if (wd[1] - stripTop > 30 || wd[2] - wd[0] < 1.9 * (wd[3] - wd[1]) || wd[0] - wd[4] > 170)
+            {
+                continue;
+            }
+
+            if (best == null || wd[0] < best[0])
+            {
+                best = wd;
+            }
+        }
+
+        return best;
+    }
+
+    // The words of the strip under a chip box's foot (400 px wide from the box's left edge, stripHeight
+    // tall from 2 px under the foot): left, top, right, bottom in page pixels, and the strip's left
+    // edge as the fifth value. Null when the strip is too small to hold a note.
+    private static List<int[]>? Words(byte[] ink, byte[] text, int width, int height, int x, int foot, int stripHeight)
+    {
         int rx = Math.Max(0, x);
         int ry = foot + 2;
         int rw = Math.Min(400, width - rx);
-        int rh = Math.Min(60, height - ry);
+        int rh = Math.Min(stripHeight, height - ry);
         if (rw < 30 || rh < 12 || ry < 0)
         {
             return null;
@@ -181,114 +505,59 @@ public static class TypeNotes
 
             if (!joined)
             {
-                words.Add(new[] { p.X, p.Y, p.X + p.W, p.Y + p.H });
+                words.Add(new[] { p.X, p.Y, p.X + p.W, p.Y + p.H, 0 });
             }
         }
 
-        int[]? best = null;
+        // from the strip's pixels to the page's
         for (int k = 0; k < words.Count; k++)
         {
             int[] wd = words[k];
-            if (wd[1] > 30 || wd[2] - wd[0] < 1.9 * (wd[3] - wd[1]) || wd[0] > 170)
-            {
-                continue;
-            }
-
-            if (best == null || wd[0] < best[0])
-            {
-                best = wd;
-            }
+            wd[0] += rx;
+            wd[1] += ry;
+            wd[2] += rx;
+            wd[3] += ry;
+            wd[4] = rx;
         }
 
-        return best == null ? null : new TypeNoteBox(rx + best[0], ry + best[1], best[2] - best[0], best[3] - best[1]);
+        return words;
     }
 
-    /// <summary>
-    /// The chip numbers the 74-series chips of a catalogue have ("244" for 74244, 74LS244, 74S244), each
-    /// once.
-    /// </summary>
-    /// <param name="chipIds">
-    /// The chip ids of the catalogue.
-    /// </param>
-    /// <returns>
-    /// The numbers, sorted.
-    /// </returns>
-    public static List<string> Numbers(IReadOnlyCollection<string> chipIds)
+    // The count written in front of the type under a column of chips ("4x"), or nothing for one chip.
+    private static string Count(int parts)
+        => parts >= 2 && parts <= 9 ? parts.ToString(System.Globalization.CultureInfo.InvariantCulture) + "x" : string.Empty;
+
+    // The best score and where it is, and the second best.
+    private static (int At, double Best, double Other) Top(double[] perNumber)
     {
-        ArgumentNullException.ThrowIfNull(chipIds);
-        HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
-        List<string> numbers = new List<string>();
-        // the collection may have no index, so foreach walks it
-        foreach (string id in chipIds)
+        double best = double.NegativeInfinity;
+        double other = double.NegativeInfinity;
+        int at = -1;
+        for (int n = 0; n < perNumber.Length; n++)
         {
-            if (id.Length < 4 || id[0] != '7' || id[1] != '4')
+            if (perNumber[n] > best)
             {
-                continue;
+                other = best;
+                best = perNumber[n];
+                at = n;
             }
-
-            int at = 2;
-            while (at < id.Length && id[at] >= 'A' && id[at] <= 'Z')
+            else if (perNumber[n] > other)
             {
-                at++;
-            }
-
-            int digits = id.Length - at;
-            bool ok = at - 2 <= 3 && digits >= 2 && digits <= 3;
-            for (int i = at; i < id.Length && ok; i++)
-            {
-                ok = id[i] >= '0' && id[i] <= '9';
-            }
-
-            if (ok && seen.Add(id.Substring(at)))
-            {
-                numbers.Add(id.Substring(at));
+                other = perNumber[n];
             }
         }
 
-        numbers.Sort(StringComparer.Ordinal);
-        return numbers;
+        return (double.IsNegativeInfinity(best) ? -1 : at, best, other);
     }
 
-    /// <summary>
-    /// Reads a note from the letter network's answers along its middle line: every chip number, with
-    /// and without 74 and a family letter in front, and with the count of the column's chips in front
-    /// ("4x") when there is more than one, is laid over the whole writing, each character 0.25 to 1.1
-    /// heights wide and scored by the mean over the windows in the middle half of its stretch; the
-    /// text with the best mean log probability per character wins.
-    /// </summary>
-    /// <param name="logP">
-    /// Log probabilities, one row of <paramref name="classes"/> values per window, windows every 2 px
-    /// from the note's left edge to its right edge.
-    /// </param>
-    /// <param name="classes">
-    /// Values per window.
-    /// </param>
-    /// <param name="width">
-    /// Width of the note in the picture the windows were cut from.
-    /// </param>
-    /// <param name="height">
-    /// Height of the note there.
-    /// </param>
-    /// <param name="numbers">
-    /// The chip numbers it may be (<see cref="Numbers"/>).
-    /// </param>
-    /// <param name="parts">
-    /// How many chips the column has.
-    /// </param>
-    /// <returns>
-    /// The reading, or null when no text can be laid over the writing.
-    /// </returns>
-    public static TypeNoteReading? Read(double[] logP, int classes, int width, int height, IReadOnlyList<string> numbers, int parts)
+    // Lays every chip number over one line of writing, with each family and with and without 74, the
+    // marks before and after it, and the count in front (tried with and without when there is one),
+    // and keeps for each number its best score and the family that gave it where that beats what the
+    // caller already has.
+    private static void Score(double[] logP, int classes, int width, int height, IReadOnlyList<string> numbers, string count, string before, string after, double[] perNumber, string[] familyOf)
     {
-        ArgumentNullException.ThrowIfNull(logP);
-        ArgumentNullException.ThrowIfNull(numbers);
         int windows = logP.Length / classes;
         int cuts = (width / 2) + 1;
-        if (windows == 0 || cuts < 3 || numbers.Count == 0)
-        {
-            return null;
-        }
-
         int mn = Math.Max(1, (int)(0.25 * height / 2));
         int mx = Math.Max(2, (int)(1.1 * height / 2));
         double[] dp = new double[cuts];
@@ -305,23 +574,13 @@ public static class TypeNotes
             }
         }
 
-        string count = parts >= 2 && parts <= 9 ? parts.ToString(System.Globalization.CultureInfo.InvariantCulture) + "x" : string.Empty;
-
-        double best = double.NegativeInfinity;
-        double other = double.NegativeInfinity;
-        string bestFamily = string.Empty;
-        string bestNumber = string.Empty;
-        double[] perNumber = new double[numbers.Count];
-        string[] familyOf = new string[numbers.Count];
         for (int n = 0; n < numbers.Count; n++)
         {
-            perNumber[n] = double.NegativeInfinity;
-            familyOf[n] = string.Empty;
             for (int f = 0; f < Families.Length; f++)
             {
                 for (int form = 0; form < (count.Length > 0 ? 4 : 2); form++)
                 {
-                    string text = ((form & 2) != 0 ? count : string.Empty) + ((form & 1) != 0 ? "74" : string.Empty) + Families[f] + numbers[n];
+                    string text = ((form & 2) != 0 ? count : string.Empty) + before + ((form & 1) != 0 ? "74" : string.Empty) + Families[f] + numbers[n] + after;
                     double sc = Lay(sums, classes, windows, cuts, mn, mx, text, dp, next);
                     if (sc > perNumber[n])
                     {
@@ -331,30 +590,6 @@ public static class TypeNotes
                 }
             }
         }
-
-        int at = -1;
-        for (int n = 0; n < numbers.Count; n++)
-        {
-            if (perNumber[n] > best)
-            {
-                other = best;
-                best = perNumber[n];
-                at = n;
-            }
-            else if (perNumber[n] > other)
-            {
-                other = perNumber[n];
-            }
-        }
-
-        if (at < 0 || double.IsNegativeInfinity(best))
-        {
-            return null;
-        }
-
-        bestFamily = familyOf[at];
-        bestNumber = numbers[at];
-        return new TypeNoteReading(bestFamily, bestNumber, best, double.IsNegativeInfinity(other) ? double.PositiveInfinity : best - other);
     }
 
     // Mean log probability per character of one text laid over the whole writing, or minus infinity
@@ -366,7 +601,7 @@ public static class TypeNotes
         for (int k = 0; k < text.Length; k++)
         {
             char ch = text[k];
-            int cls = ch == 'x' ? -1 : LetterNet.IndexOf(ch);
+            int cls = ch == 'x' || ch == '/' ? -1 : LetterNet.IndexOf(ch);
             Array.Fill(next, double.NegativeInfinity);
             for (int b = mn; b < cuts; b++)
             {

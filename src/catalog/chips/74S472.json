@@ -1,0 +1,373 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S472",
+  "family": "74S",
+  "title": "4096-bit (512 x 8) Schottky TTL programmable read-only memory, three-state outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "TI The Bipolar Microcomputer Components Data Book 1977: Series 54S/74S Programmable Read-Only Memories (September 1977)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1977_TI_Bipolar_Microcomputer_Components_Data_Book.pdf",
+      "pages": "pdf 174 (printed 1 of section 4: type table, pin assignments 'S472/'S473, description), pdf 175 (printed 2: description continued, schematics of inputs and outputs, absolute maximum ratings, programming conditions), pdf 176 (printed 3: programming procedure), pdf 177 (printed 4: recommended operating conditions, electrical and switching characteristics of the three-state parts)",
+      "familyUsed": "SN74S472 (J, N)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "ADA",
+      "role": "input",
+      "text": "address input, printed AD A; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 2,
+      "name": "ADB",
+      "role": "input",
+      "text": "address input, printed AD B; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 3,
+      "name": "ADC",
+      "role": "input",
+      "text": "address input, printed AD C; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 4,
+      "name": "ADD",
+      "role": "input",
+      "text": "address input, printed AD D; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 5,
+      "name": "ADE",
+      "role": "input",
+      "text": "address input, printed AD E; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 6,
+      "name": "DO1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 1; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 7,
+      "name": "DO2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 2; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 8,
+      "name": "DO3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 3; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 9,
+      "name": "DO4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 4; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "DO5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 5; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 12,
+      "name": "DO6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 6; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 13,
+      "name": "DO7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 7; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 14,
+      "name": "DO8",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "S",
+      "text": "data output, printed DO 8; three-state: gives its bit of the addressed word while S is low, off while S is high"
+    },
+    {
+      "pin": 15,
+      "name": "S",
+      "role": "enable",
+      "inverted": true,
+      "active": "low",
+      "controls": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "whenInactive": "float",
+      "text": "chip select (drawn S with a bar): low enables all eight outputs; high turns them off (description, printed page 2 of section 4)"
+    },
+    {
+      "pin": 16,
+      "name": "ADF",
+      "role": "input",
+      "text": "address input, printed AD F; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 17,
+      "name": "ADG",
+      "role": "input",
+      "text": "address input, printed AD G; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 18,
+      "name": "ADH",
+      "role": "input",
+      "text": "address input, printed AD H; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 19,
+      "name": "ADI",
+      "role": "input",
+      "text": "address input, printed AD I; the nine address inputs AD A-AD I pick one of the 512 words"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (Series 74S)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "6-9, 11-14",
+      "formula": null,
+      "text": "DO 1-DO 8 give the 8-bit word addressed by AD A-AD I while S is low; high impedance while S is high."
+    }
+  ],
+  "state": {
+    "bits": 4096,
+    "organisation": "512 x 8",
+    "type": "fuse PROM (titanium-tungsten fuse links)",
+    "write": "Not in circuit: the part is supplied with a low logic level at every bit location; programming opens Ti-W links, which changes the output of a bit to a high level, and is irreversible (printed page 2, with note 2 of the programming table).",
+    "contents": "The contents are programmed for each card and were not read; this file describes the blank part."
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 12,
+    "outputHighMaxCurrentMa": -6.5,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Series 74S (J, N), printed page 4: VCC 4.75..5.25 V, TA 0..70 C, IOH -6.5 mA, IOL 12 mA; VIH 2 V min, VIL 0.8 V max, VIK -1.2 V max at -18 mA; VOH 2.4 V min (3.2 typ), VOL 0.5 V max; IOZH 50 uA max at 2.4 V, IOZL -50 uA max at 0.5 V; II 1 mA max at 5.5 V, IIH 25 uA max at 2.7 V, IIL -250 uA max at 0.5 V (p-n-p inputs); IOS -30..-100 mA; ICC 120 typ, 155 max mA (chip select at 0 V, outputs open; the typical value is with all outputs low). Absolute maximum (printed page 2): supply voltage 7 V, input voltage 5.5 V, off-state output voltage 5.5 V. Typical power dissipation 600 mW (type table, printed page 1)."
+  },
+  "timing": [
+    {
+      "from": "ADA, ADB, ADC, ADD, ADE, ADF, ADG, ADH, ADI",
+      "to": "DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8",
+      "edge": "access",
+      "minNs": null,
+      "typNs": 55,
+      "maxNs": 75,
+      "conditions": "SN74S472, over the recommended ranges of TA and VCC (typical at VCC 5 V, TA 25 C); CL 30 pF, RL 300 ohm",
+      "symbol": "ta(ad)"
+    },
+    {
+      "from": "/S",
+      "to": "DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8",
+      "edge": "access",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 40,
+      "conditions": "access time from chip select (enable time); SN74S472, over the recommended ranges of TA and VCC (typical at VCC 5 V, TA 25 C); CL 30 pF, RL 300 ohm",
+      "symbol": "ta(S)"
+    },
+    {
+      "from": "/S",
+      "to": "DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 35,
+      "conditions": "disable time from high or low level; SN74S472, over the recommended ranges of TA and VCC (typical at VCC 5 V, TA 25 C); CL 5 pF, RL 300 ohm",
+      "symbol": "tPXZ"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The bit pattern stored in each card's PROM: card specific and not read.",
+    "Which of the address inputs AD A-AD I is the least significant: the data sheet prints only the letters. The memory of the behaviour lists them in letter order, AD A first; that order is not from the data sheet.",
+    "Which of DO 1-DO 8 is the least significant bit: the data sheet does not say.",
+    "Minimum access, enable and disable times: the data sheet gives only typical and maximum values.",
+    "The test load circuit and waveforms: the switching table points to Figure 2 on printed page 13 of the section, which was not read; only the load values printed in the table (CL 30 pF or 5 pF, RL 300 ohm) are given here.",
+    "The National Semiconductor DM74S472: no National data sheet was read, so whether its pins and figures are the same as the Texas Instruments part is not known."
+  ],
+  "notes": "Texas Instruments SN74S472, read from the 1977 data book, where the data sheet is marked preliminary. The open-collector version with the same pins is the SN74S473; the SN74S474 and SN74S475 are the same 512 x 8 memory in a 24-pin case with four chip selects (printed page 1). The memory of the behaviour has no defined contents.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs",
+    "memory": {
+      "name": "M",
+      "words": 512,
+      "width": 8,
+      "address": [
+        "ADA",
+        "ADB",
+        "ADC",
+        "ADD",
+        "ADE",
+        "ADF",
+        "ADG",
+        "ADH",
+        "ADI"
+      ],
+      "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: read-only in circuit; contents card specific and not read; the order of the address inputs is the letter order, the data sheet gives no weights"
+    },
+    "outputs": [
+      {
+        "pin": "DO1",
+        "formula": "DO1 = M1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO2",
+        "formula": "DO2 = M2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO3",
+        "formula": "DO3 = M3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO4",
+        "formula": "DO4 = M4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO5",
+        "formula": "DO5 = M5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO6",
+        "formula": "DO6 = M6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO7",
+        "formula": "DO7 = M7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      },
+      {
+        "pin": "DO8",
+        "formula": "DO8 = M8",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/S",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 174-177 (printed 1-4 of section 4) - TI Bipolar Microcomputer Components Data Book 1977, Series 54S/74S PROMs: pin assignments page 1; description page 2: an active level at the chip-select input enables all of the outputs, an inactive level causes all outputs to be off; three-state outputs (type table page 1)"
+      }
+    ]
+  }
+}

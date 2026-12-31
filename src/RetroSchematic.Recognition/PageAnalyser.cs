@@ -45,8 +45,11 @@ public sealed class PageAnalyser : IDisposable
     /// </summary>
     public const string NoteNetworkFile = "notes-A.onnx";
 
-    // a type note's reading is dropped at or under this mean log probability per character
-    private const double NoteFloor = -1.0;
+    // a type note's reading is dropped at or under this mean log probability per character. Measured
+    // 2026-12-31: at -1.0 three notes in brackets on 30 labelled pages came out as a wrong type
+    // ("(F138)" as 74F181); at -0.6 none did, for one plain note of 72 less on those pages and 4 of
+    // 127 readings less on the notes kept out of training
+    private const double NoteFloor = -0.6;
 
     // ... and when the best other chip number is nearer than this. Measured 2026-12-31 on 136 notes
     // kept out of the note network's training: at 0.15, 118 readings given and none wrong; at 0.06,
@@ -1259,11 +1262,14 @@ public sealed class PageAnalyser : IDisposable
         /// made <see cref="NoteScale"/> times larger (the notes are written smaller than the letter
         /// network reads well), and every 74-series chip number of the catalogue is laid over it. A
         /// reading at or under <see cref="NoteFloor"/>, or less than <see cref="NoteMargin"/> ahead of the
-        /// best other chip number, is dropped.
+        /// best other chip number, is dropped. A note of two lines, the upper ending in a slash
+        /// ("74S182/" over "74F182": one type or the other may be fitted), is read as a pair that must
+        /// name one chip number.
         /// </summary>
         /// <returns>
-        /// The type as text (74, family letter, number) and the catalogue's chip id when it has that
-        /// chip; an empty text when no note is read.
+        /// The type as text (74, family letter, number; the two types of a two-line note with a slash
+        /// between them) and the catalogue's chip id when it has that chip (of a two-line note the
+        /// type written first, else the second); an empty text when no note is read.
         /// </returns>
         private (string Raw, string? Id) TypeFromFootNote(int x, int foot, int parts, IReadOnlyCollection<string> chipIds)
         {
@@ -1272,13 +1278,51 @@ public sealed class PageAnalyser : IDisposable
                 return (string.Empty, null);
             }
 
-            TypeNoteBox? found = TypeNotes.Find(ink, txt, page.Width, page.Height, x, foot);
-            if (found == null)
+            List<TypeNoteBox> lines = TypeNotes.FindLines(ink, txt, page.Width, page.Height, x, foot);
+            if (lines.Count == 0)
             {
                 return (string.Empty, null);
             }
 
-            TypeNoteBox b = found.Value;
+            noteNumbers ??= TypeNotes.Numbers(chipIds);
+            HashSet<string> ids = chipIds as HashSet<string> ?? new HashSet<string>(chipIds, StringComparer.Ordinal);
+            double[] lp = NoteWindows(lines[0], out int sw, out int sh);
+
+            // two lines: "type/" over "type", one or the other may be fitted. When the pair does not
+            // read (the line under the note is something else), the note is read as one line
+            if (lines.Count == 2)
+            {
+                double[] lp2 = NoteWindows(lines[1], out int sw2, out int sh2);
+                TypeNotePairReading? pair = TypeNotes.ReadPair(lp, sw, sh, lp2, sw2, sh2, LetterNet.Classes.Length, noteNumbers, parts);
+                if (pair != null && pair.Value.Score > NoteFloor && pair.Value.Margin >= NoteMargin)
+                {
+                    string first = "74" + pair.Value.UpperFamily + pair.Value.Number;
+                    string second = "74" + pair.Value.LowerFamily + pair.Value.Number;
+                    if (first == second)
+                    {
+                        return (first, ids.Contains(first) ? first : null);
+                    }
+
+                    // the catalogue chip is the type written first when it has that one
+                    return (first + "/" + second, ids.Contains(first) ? first : ids.Contains(second) ? second : null);
+                }
+            }
+
+            TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts, lines.Count == 2);
+            if (reading == null || reading.Value.Score <= NoteFloor || reading.Value.Margin < NoteMargin)
+            {
+                return (string.Empty, null);
+            }
+
+            string raw = "74" + reading.Value.Family + reading.Value.Number;
+            return (raw, ids.Contains(raw) ? raw : null);
+        }
+
+        // What the note network sees along one line of a note: the line is cut out with some paper
+        // around it, made NoteScale times larger, and read through windows every 2 px along its middle
+        // line. Gives the log probabilities and the line's width and height in the enlarged cut.
+        private double[] NoteWindows(TypeNoteBox b, out int sw, out int sh)
+        {
             int cx0 = Math.Max(0, b.X - 60);
             int cy0 = Math.Max(0, b.Y - 40);
             int cx1 = Math.Min(page.Width, b.X + b.Width + 60);
@@ -1294,8 +1338,8 @@ public sealed class PageAnalyser : IDisposable
             GreyImage large = ImageOps.Scale(new GreyImage(cw, chh, cut), NoteScale);
             int sx = (int)((b.X - cx0) * NoteScale);
             int sy = (int)((b.Y - cy0) * NoteScale);
-            int sw = (int)(b.Width * NoteScale);
-            int sh = (int)(b.Height * NoteScale);
+            sw = (int)(b.Width * NoteScale);
+            sh = (int)(b.Height * NoteScale);
             int cy = sy + (sh / 2);
             List<(int X, int Y)> cs = new List<(int X, int Y)>((sw / 2) + 1);
             for (int cx = sx; cx <= sx + sw; cx += 2)
@@ -1303,23 +1347,14 @@ public sealed class PageAnalyser : IDisposable
                 cs.Add((cx, cy));
             }
 
-            float[] pr = NoteNet.Probabilities(large, cs);
+            float[] pr = NoteNet!.Probabilities(large, cs);
             double[] lp = new double[pr.Length];
             for (int i = 0; i < pr.Length; i++)
             {
                 lp[i] = Math.Log(pr[i] + 1e-6);
             }
 
-            noteNumbers ??= TypeNotes.Numbers(chipIds);
-            TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts);
-            if (reading == null || reading.Value.Score <= NoteFloor || reading.Value.Margin < NoteMargin)
-            {
-                return (string.Empty, null);
-            }
-
-            string raw = "74" + reading.Value.Family + reading.Value.Number;
-            HashSet<string> ids = chipIds as HashSet<string> ?? new HashSet<string>(chipIds, StringComparer.Ordinal);
-            return (raw, ids.Contains(raw) ? raw : null);
+            return lp;
         }
 
         /// <summary>

@@ -129,17 +129,20 @@ nav:
       - "74F112": src/docs/reference/chips/74F112.md
       - "74F138": src/docs/reference/chips/74F138.md
       - "74F139": src/docs/reference/chips/74F139.md
+      - "74F151": src/docs/reference/chips/74F151.md
       - "74F153": src/docs/reference/chips/74F153.md
       - "74F157": src/docs/reference/chips/74F157.md
       - "74F161": src/docs/reference/chips/74F161.md
       - "74F169": src/docs/reference/chips/74F169.md
       - "74F174": src/docs/reference/chips/74F174.md
       - "74F182": src/docs/reference/chips/74F182.md
+      - "74F189": src/docs/reference/chips/74F189.md
       - "74F191": src/docs/reference/chips/74F191.md
       - "74F240": src/docs/reference/chips/74F240.md
       - "74F241": src/docs/reference/chips/74F241.md
       - "74F244": src/docs/reference/chips/74F244.md
       - "74F245": src/docs/reference/chips/74F245.md
+      - "74F251": src/docs/reference/chips/74F251.md
       - "74F258": src/docs/reference/chips/74F258.md
       - "74F260": src/docs/reference/chips/74F260.md
       - "74F280": src/docs/reference/chips/74F280.md
@@ -147,6 +150,9 @@ nav:
       - "74F350": src/docs/reference/chips/74F350.md
       - "74F373": src/docs/reference/chips/74F373.md
       - "74F374": src/docs/reference/chips/74F374.md
+      - "74F381": src/docs/reference/chips/74F381.md
+      - "74F399": src/docs/reference/chips/74F399.md
+      - "74F521": src/docs/reference/chips/74F521.md
       - "74F533": src/docs/reference/chips/74F533.md
       - "74F534": src/docs/reference/chips/74F534.md
       - "74F74": src/docs/reference/chips/74F74.md
@@ -225,6 +231,8 @@ nav:
       - "74S32": src/docs/reference/chips/74S32.md
       - "74S373": src/docs/reference/chips/74S373.md
       - "74S374": src/docs/reference/chips/74S374.md
+      - "74S381": src/docs/reference/chips/74S381.md
+      - "74S472": src/docs/reference/chips/74S472.md
       - "74S51": src/docs/reference/chips/74S51.md
       - "74S64": src/docs/reference/chips/74S64.md
       - "74S74": src/docs/reference/chips/74S74.md

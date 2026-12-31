@@ -77,6 +77,60 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// A note of two lines ("74S182/" over "74F182") gives both lines, the upper first; a note of one
+        /// line gives that line alone, and it is the box <see cref="TypeNotes.Find"/> gives.
+        /// </summary>
+        [Test]
+        public void ANoteOfTwoLines_GivesBothLines_AndANoteOfOneLineOnlyItsOwn()
+        {
+            byte[] ink = new byte[W * H];
+            Fill(ink, 130, 100, 131, 139);
+            for (int i = 0; i < 5; i++)
+                Fill(ink, 140 + (i * 14), 106, 149 + (i * 14), 121);
+
+            List<TypeNoteBox> one = TypeNotes.FindLines(ink, ink, W, H, 100, 100);
+            Assert.That(one.Count, Is.EqualTo(1));
+            Assert.That(one[0], Is.EqualTo(TypeNotes.Find(ink, ink, W, H, 100, 100)!.Value));
+
+            // the second line, 6 px under the first and a little to the left, four characters
+            for (int i = 0; i < 4; i++)
+                Fill(ink, 136 + (i * 14), 128, 145 + (i * 14), 143);
+
+            // the lower line starts further left, so it is the line found first; the upper is still first
+            List<TypeNoteBox> two = TypeNotes.FindLines(ink, ink, W, H, 100, 100);
+            Assert.That(two.Count, Is.EqualTo(2));
+            Assert.That(two[0], Is.EqualTo(one[0]));
+            Assert.That(two[1], Is.EqualTo(new TypeNoteBox(136, 128, 52, 16)));
+
+            // and with the lower line starting further right than the upper
+            byte[] ink2 = new byte[W * H];
+            for (int i = 0; i < 5; i++)
+                Fill(ink2, 140 + (i * 14), 106, 149 + (i * 14), 121);
+            for (int i = 0; i < 4; i++)
+                Fill(ink2, 146 + (i * 14), 128, 155 + (i * 14), 143);
+            List<TypeNoteBox> right = TypeNotes.FindLines(ink2, ink2, W, H, 100, 100);
+            Assert.That(right.Count, Is.EqualTo(2));
+            Assert.That(right[0], Is.EqualTo(new TypeNoteBox(140, 106, 66, 16)));
+            Assert.That(right[1], Is.EqualTo(new TypeNoteBox(146, 128, 52, 16)));
+        }
+
+        /// <summary>
+        /// Writing far under the note (a signal name three lines down) is not its second line.
+        /// </summary>
+        [Test]
+        public void WritingFarUnderTheNote_IsNotItsSecondLine()
+        {
+            byte[] ink = new byte[W * H];
+            for (int i = 0; i < 4; i++)
+            {
+                Fill(ink, 140 + (i * 14), 106, 149 + (i * 14), 121);
+                Fill(ink, 140 + (i * 14), 160, 149 + (i * 14), 175);
+            }
+
+            Assert.That(TypeNotes.FindLines(ink, ink, W, H, 100, 100).Count, Is.EqualTo(1));
+        }
+
+        /// <summary>
         /// The chip numbers are those of the 74-series ids, each once, whatever the family letters.
         /// </summary>
         [Test]
@@ -144,6 +198,66 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// "74S182/" over "74F182" is the 182 with the family of each line; the slash is not read as a
+        /// character of the number.
+        /// </summary>
+        [Test]
+        public void ATwoLineNote_IsReadAsOneNumberWithTheFamilyOfEachLine()
+        {
+            int classes = LetterNet.Classes.Length;
+            TypeNotePairReading? r = TypeNotes.ReadPair(Windows("74S182/"), Width("74S182/"), 26, Windows("74F182"), Width("74F182"), 26, classes, new[] { "18", "181", "182", "82" }, 1);
+
+            Assert.That(r, Is.Not.Null);
+            Assert.That(r!.Value.Number, Is.EqualTo("182"));
+            Assert.That(r.Value.UpperFamily, Is.EqualTo("S"));
+            Assert.That(r.Value.LowerFamily, Is.EqualTo("F"));
+            Assert.That(r.Value.Score, Is.GreaterThan(-1.0));
+            Assert.That(r.Value.Margin, Is.GreaterThan(0.15));
+        }
+
+        /// <summary>
+        /// Under a column the upper line carries the count: "3x74S381/" over "74F381".
+        /// </summary>
+        [Test]
+        public void ATwoLineNoteUnderAColumn_HasItsCountOnTheUpperLine()
+        {
+            int classes = LetterNet.Classes.Length;
+            TypeNotePairReading? r = TypeNotes.ReadPair(Windows("3x74S381/"), Width("3x74S381/"), 26, Windows("74F381"), Width("74F381"), 26, classes, new[] { "181", "381", "38" }, 3);
+
+            Assert.That(r, Is.Not.Null);
+            Assert.That(r!.Value.Number, Is.EqualTo("381"));
+            Assert.That(r.Value.UpperFamily, Is.EqualTo("S"));
+            Assert.That(r.Value.LowerFamily, Is.EqualTo("F"));
+        }
+
+        /// <summary>
+        /// Two lines that name different chip numbers are no pair: no number scores well on both.
+        /// </summary>
+        [Test]
+        public void TwoLinesThatNameDifferentNumbers_AreNoPair()
+        {
+            int classes = LetterNet.Classes.Length;
+            TypeNotePairReading? r = TypeNotes.ReadPair(Windows("S240/"), Width("S240/"), 26, Windows("F374"), Width("F374"), 26, classes, new[] { "240", "374" }, 1);
+
+            Assert.That(r == null || r.Value.Score <= -1.0, Is.True);
+        }
+
+        /// <summary>
+        /// An upper line read alone, told it may end in a slash, gives its type and not the number with
+        /// a character more; without being told, the reading of "S240/" is not trusted to be the 240.
+        /// </summary>
+        [Test]
+        public void AnUpperLineReadAlone_MayEndInASlash()
+        {
+            int classes = LetterNet.Classes.Length;
+            TypeNoteReading? r = TypeNotes.Read(Windows("S240/"), classes, Width("S240/"), 26, new[] { "240", "241", "40" }, 1, true);
+
+            Assert.That(r, Is.Not.Null);
+            Assert.That(r!.Value.Number, Is.EqualTo("240"));
+            Assert.That(r.Value.Family, Is.EqualTo("S"));
+        }
+
+        /// <summary>
         /// With no chip numbers to try there is no reading.
         /// </summary>
         [Test]
@@ -168,9 +282,11 @@ namespace RetroSchematic.Tests
             for (int w = 0; w < windows; w++)
             {
                 char ch = text[Math.Min(text.Length - 1, w / PerChar)];
-                int cls = ch == 'x' ? Array.IndexOf(LetterNet.Classes, "x") : LetterNet.IndexOf(ch);
+
+                // a slash has no class: the network sees nothing it knows there (-1 = every class low)
+                int cls = ch == 'x' ? Array.IndexOf(LetterNet.Classes, "x") : ch == '/' ? -1 : LetterNet.IndexOf(ch);
                 for (int c = 0; c < classes; c++)
-                    logP[(w * classes) + c] = c == cls ? Math.Log(0.97) : rest;
+                    logP[(w * classes) + c] = cls < 0 ? Math.Log(1.0 / classes) : c == cls ? Math.Log(0.97) : rest;
             }
 
             return logP;

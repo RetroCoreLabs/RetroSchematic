@@ -249,9 +249,12 @@ On an ND-500 page a chip's type comes only from the note written under the chip 
 column ("F244", "4 x F240", "74S153"). The reader finds the note right of the control pin's line,
 makes it larger, and lays every 74-series chip number of the catalogue over the whole writing, with
 and without the 74, the family letters and the column's count; a reading that is not clearly ahead
-of the next chip number is dropped, so a chip then has no type. A note with two types and a slash,
-a type in brackets, or a part that is not a 74-series chip (a memory, a PAL, a delay line) is not
-read. A type the catalogue has no chip file for is still shown as the note's text.
+of the next chip number is dropped, so a chip then has no type. A note of two lines, the upper
+ending in a slash ("74S182/" over "74F182": one type or the other may be fitted), is read as a
+pair that must name one chip number; the chip's type text is then both types with the slash
+between them, and its catalogue chip is the type written first when the catalogue has it, else
+the second. A type in brackets and a part that is not a 74-series chip (a memory, a PAL, a delay
+line) are not read. A type the catalogue has no chip file for is still shown as the note's text.
 
 The ND-500 pages are read with a letter network of their own, `letters-B` (the board type names
 it, docs/FORMAT.md; how it was taught is in `models/README.md`). The NORD-10 and ND-100 pages keep

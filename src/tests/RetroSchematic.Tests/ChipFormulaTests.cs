@@ -188,7 +188,11 @@ namespace RetroSchematic.Tests
             // drawings write under their chips (Fairchild FAST 1985: 74F139, 74F153, 74F157, 74F169,
             // 74F182, 74F240, 74F241, 74F244, 74F258, 74F280, 74F350, 74F373, 74F374, 74F533,
             // 74F534; TI 1976: 74S85, 74S138, 74S153): 443 -> 483 read
-            Assert.That(read, Is.EqualTo(483));
+            // 2026-12-31: eight more files from their datasheets for types the ND-500 chip type notes
+            // name and the catalogue had no chip number for (Fairchild FAST 1985 and 1981: 74F151,
+            // 74F189, 74F251, 74F381, 74F399, 74F521; TI 1976: 74S381; TI 1977: 74S472):
+            // 483 -> 488 read
+            Assert.That(read, Is.EqualTo(488));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -217,7 +221,10 @@ namespace RetroSchematic.Tests
             // words ("Q0,Q1,Q2,Q3 = counter state bits 0..3"); and 2 among those of the 74S85 and
             // the 74S153, which are written letter for letter as the 7485 and 74153 files write
             // theirs: 497 -> 557 refused
-            Assert.That(refused, Is.EqualTo(557));
+            // 2026-12-31: the eight files added for the ND-500 chip type notes (74F151, 74F189, 74F251,
+            // 74F381, 74F399, 74F521, 74S381, 74S472) hold 14 formulas a reader does not take, counted
+            // by this test and not looked at one by one: 557 -> 571 refused
+            Assert.That(refused, Is.EqualTo(571));
         }
     }
 }

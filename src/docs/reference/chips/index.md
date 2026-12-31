@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 290 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 298 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -131,17 +131,20 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74F112](74F112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 | 4 |
 | [74F138](74F138.md) | 1-of-8 decoder/demultiplexer | DIP-16 | 2 |
 | [74F139](74F139.md) | Dual 1-of-4 decoder/demultiplexer | DIP-16 |  |
+| [74F151](74F151.md) | 8-input multiplexer | DIP-16 | 1 |
 | [74F153](74F153.md) | Dual 4-input multiplexer | DIP-16 |  |
 | [74F157](74F157.md) | Quad 2-input multiplexer | DIP-16 |  |
 | [74F161](74F161.md) | Synchronous 4-bit counter | DIP-16 | 1 |
 | [74F169](74F169.md) | 4-stage synchronous bidirectional (up/down) binary counter | DIP-16 |  |
 | [74F174](74F174.md) | Hex D flip-flop with master reset | DIP-16 |  |
 | [74F182](74F182.md) | Carry lookahead generator | DIP-16 |  |
+| [74F189](74F189.md) | 64-bit random access memory (16 words of 4 bits) with 3-state outputs, inverting | DIP-16 |  |
 | [74F191](74F191.md) | Synchronous up/down counter | DIP-16 | 4 |
 | [74F240](74F240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 |  |
 | [74F241](74F241.md) | Octal buffer and line driver with 3-state outputs, non-inverting, one enable active low and one active high | DIP-20 |  |
 | [74F244](74F244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
 | [74F245](74F245.md) | Octal bidirectional transceiver with 3-state inputs/outputs | DIP-20 |  |
+| [74F251](74F251.md) | 8-input multiplexer with 3-state outputs | DIP-16 |  |
 | [74F258](74F258.md) | Quad 2-input multiplexer with 3-state outputs, inverting | DIP-16 |  |
 | [74F260](74F260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
 | [74F280](74F280.md) | 9-bit parity generator/checker | DIP-14 | 8 |
@@ -149,6 +152,9 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74F350](74F350.md) | 4-bit shifter with 3-state outputs | DIP-16 |  |
 | [74F373](74F373.md) | Octal Transparent Latch With 3-State Outputs | DIP-20 |  |
 | [74F374](74F374.md) | Octal D-Type Flip-Flop With 3-State Outputs | DIP-20 | 8 |
+| [74F381](74F381.md) | 4-bit arithmetic logic unit | DIP-20 |  |
+| [74F399](74F399.md) | Quad 2-port register | DIP-16 |  |
+| [74F521](74F521.md) | 8-bit identity comparator | DIP-20 |  |
 | [74F533](74F533.md) | Octal Transparent Latch With 3-State Outputs | DIP-20 |  |
 | [74F534](74F534.md) | Octal D-type flip-flop with 3-state outputs, inverted outputs | DIP-20 |  |
 | [74F74](74F74.md) | Dual D-type edge-triggered flip-flop | DIP-14 | 10 |
@@ -227,6 +233,8 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S32](74S32.md) | Quadruple 2-input OR gate | DIP-14 | 1 |
 | [74S373](74S373.md) | Octal D-type transparent latches with 3-state outputs | DIP-20 |  |
 | [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 | 17 |
+| [74S381](74S381.md) | Arithmetic logic unit/function generator | DIP-20 |  |
+| [74S472](74S472.md) | 4096-bit (512 x 8) Schottky TTL programmable read-only memory, three-state outputs | DIP-20 |  |
 | [74S51](74S51.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 6 |
 | [74S64](74S64.md) | 4-2-3-2-input AND-OR-invert gates | DIP-14 | 52 |
 | [74S74](74S74.md) | Dual D-type edge-triggered flip-flop | DIP-14 | 42 |
