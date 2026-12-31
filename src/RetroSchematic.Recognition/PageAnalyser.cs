@@ -34,6 +34,25 @@ public sealed class PageAnalyser : IDisposable
     /// </summary>
     public const double DefaultThreshold = 0.3;
 
+    // a chip type note is cut out and made this much larger before it is read (TypeFromFootNote)
+    private const double NoteScale = 1.6;
+
+    /// <summary>
+    /// The file in the models folder of the network the chip type notes under chip columns are read
+    /// with. It is a letter network (the same characters, the same crop) trained on the notes made
+    /// <see cref="NoteScale"/> times larger; the position codes are read better by the board type's own
+    /// letter network, so the two are kept apart.
+    /// </summary>
+    public const string NoteNetworkFile = "notes-A.onnx";
+
+    // a type note's reading is dropped at or under this mean log probability per character
+    private const double NoteFloor = -1.0;
+
+    // ... and when the best other chip number is nearer than this. Measured 2026-12-31 on 136 notes
+    // kept out of the note network's training: at 0.15, 118 readings given and none wrong; at 0.06,
+    // 128 given and none wrong, but on sheet 1 of card 324306 a "4xF374" then came out as 74F37
+    private const double NoteMargin = 0.15;
+
     private const double CodeFloor = -2.995732273553991; // log(0.05): weaker code readings are dropped
     private const int Bar = 60;                           // long-line bar length, classic.py L
 
@@ -54,6 +73,10 @@ public sealed class PageAnalyser : IDisposable
     // the letter networks a board type asks for by name (CodeRange.LetterNetwork), loaded when first asked for
     private readonly Dictionary<string, LetterNet> namedLetters = new Dictionary<string, LetterNet>(StringComparer.Ordinal);
     private readonly string modelsFolder;
+
+    // the network the chip type notes under chip columns are read with (NoteNetworkFile), loaded when
+    // the first page of a board type with chip columns is read
+    private LetterNet? noteLetters;
     private readonly SymbolDetector handDetector;
     private readonly SymbolDetector cadDetector;
     private readonly TypeNet types;
@@ -234,7 +257,7 @@ public sealed class PageAnalyser : IDisposable
         GreyImage page = g.Rotate(turn);
 
         t0 = sw.ElapsedMilliseconds;
-        PageWork w = new PageWork(page, net, range);
+        PageWork w = new PageWork(page, net, range) { NoteNet = NotesFor(range) };
         result.PiecesMs = sw.ElapsedMilliseconds - t0;
         PageStyle st = style ?? StyleOf(w);
         result.Style = st;
@@ -299,7 +322,13 @@ public sealed class PageAnalyser : IDisposable
             }
 
             PartsListTypes.Apply(result, listWords, catalog, chipIds);
-            TypesByShape(result, source, PartsListTypes.Find(listWords, chipIds));
+
+            // drawings that write the type under the chip (CodeRange.StackedChips) draw every chip as
+            // a plain box, so the shape of a box names no type there
+            if (!range.StackedChips)
+            {
+                TypesByShape(result, source, PartsListTypes.Find(listWords, chipIds));
+            }
         }
 
         result.Milliseconds = sw.ElapsedMilliseconds;
@@ -363,6 +392,8 @@ public sealed class PageAnalyser : IDisposable
             }
 
             namedLetters.Clear();
+            noteLetters?.Dispose();
+            noteLetters = null;
         }
 
         handDetector.Dispose();
@@ -586,6 +617,37 @@ public sealed class PageAnalyser : IDisposable
             }
 
             return net;
+        }
+    }
+
+    /// <summary>
+    /// The network the chip type notes are read with, for a board type whose drawings stack chips into
+    /// columns; null for every other board type, whose pages have no such notes read.
+    /// </summary>
+    /// <exception cref="FileNotFoundException">
+    /// The note network's file is not in the models folder.
+    /// </exception>
+    private LetterNet? NotesFor(CodeRange range)
+    {
+        if (!range.StackedChips)
+        {
+            return null;
+        }
+
+        lock (namedLetters)
+        {
+            if (noteLetters == null)
+            {
+                string path = Path.Combine(modelsFolder, NoteNetworkFile);
+                if (!File.Exists(path))
+                {
+                    throw new FileNotFoundException("The network the chip type notes are read with is not in the models folder.", path);
+                }
+
+                noteLetters = new LetterNet(path);
+            }
+
+            return noteLetters;
         }
     }
 
@@ -863,6 +925,15 @@ public sealed class PageAnalyser : IDisposable
         private readonly List<int> bigp = new List<int>();
         private List<Word>? words;
 
+        // the chip numbers of the catalogue's 74-series chips, made when the first type note is read
+        private List<string>? noteNumbers;
+
+        /// <summary>
+        /// The network the chip type notes are read with, or null when the page's board type has none
+        /// read.
+        /// </summary>
+        public LetterNet? NoteNet { get; init; }
+
         public PageWork(GreyImage page, LetterNet net, BoardGrid board)
             : this(page, net, RangeOf(board))
         {
@@ -1119,8 +1190,25 @@ public sealed class PageAnalyser : IDisposable
                 List<StackSection>? parts = ChipStacks.Split(ink, page.Width, page.Height, c.X, c.Y, c.Width, c.Height, letter);
                 if (parts == null)
                 {
+                    // a chip that stands alone has its type note under its own foot. A word in or over
+                    // the box is not taken as its type: on these drawings it is a pin number (on 226
+                    // chips with their note read by eye such words gave a type 12 times, each wrong)
+                    (string noteRaw, string? noteId) = TypeFromFootNote(c.X, c.Y + c.Height, 1, chipIds);
+                    c.TypeText = noteRaw;
+                    c.TypeId = noteId;
+
                     result.Add(c);
                     continue;
+                }
+
+                // the type is written once, under the foot of the column, and holds for all its chips
+                bool noteRead = false;
+                string columnRaw = string.Empty;
+                string? columnId = null;
+                int foot = 0;
+                for (int k = 0; k < parts.Count; k++)
+                {
+                    foot = Math.Max(foot, parts[k].Y + parts[k].Height);
                 }
 
                 for (int k = 0; k < parts.Count; k++)
@@ -1140,9 +1228,17 @@ public sealed class PageAnalyser : IDisposable
 
                     seen.Add(s);
                     PageFind p = new PageFind { Kind = "chip", X = s.X, Y = s.Y, Width = s.Width, Height = s.Height, Score = c.Score };
-                    (string raw, string? typ) = TypeOf(p, chipIds);
-                    p.TypeText = raw;
-                    p.TypeId = typ;
+
+                    // the type is the column's note; a word in or over the part is a pin number
+                    if (!noteRead)
+                    {
+                        (columnRaw, columnId) = TypeFromFootNote(parts[0].X, foot, parts.Count, chipIds);
+                        noteRead = true;
+                    }
+
+                    p.TypeText = columnRaw;
+                    p.TypeId = columnId;
+
                     // the code written across the inside of the part wins; a chip that stands alone has
                     // its code over its box, where the code boxes of the detector are tried
                     if (!SetCodeWrittenInside(p, letter))
@@ -1155,6 +1251,75 @@ public sealed class PageAnalyser : IDisposable
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Reads the chip type note under the foot of a chip box or of a column of chips
+        /// (<see cref="TypeNotes"/>): the note's writing is found, cut out with some paper around it and
+        /// made <see cref="NoteScale"/> times larger (the notes are written smaller than the letter
+        /// network reads well), and every 74-series chip number of the catalogue is laid over it. A
+        /// reading at or under <see cref="NoteFloor"/>, or less than <see cref="NoteMargin"/> ahead of the
+        /// best other chip number, is dropped.
+        /// </summary>
+        /// <returns>
+        /// The type as text (74, family letter, number) and the catalogue's chip id when it has that
+        /// chip; an empty text when no note is read.
+        /// </returns>
+        private (string Raw, string? Id) TypeFromFootNote(int x, int foot, int parts, IReadOnlyCollection<string> chipIds)
+        {
+            if (chipIds.Count == 0 || NoteNet == null)
+            {
+                return (string.Empty, null);
+            }
+
+            TypeNoteBox? found = TypeNotes.Find(ink, txt, page.Width, page.Height, x, foot);
+            if (found == null)
+            {
+                return (string.Empty, null);
+            }
+
+            TypeNoteBox b = found.Value;
+            int cx0 = Math.Max(0, b.X - 60);
+            int cy0 = Math.Max(0, b.Y - 40);
+            int cx1 = Math.Min(page.Width, b.X + b.Width + 60);
+            int cy1 = Math.Min(page.Height, b.Y + b.Height + 40);
+            int cw = cx1 - cx0;
+            int chh = cy1 - cy0;
+            byte[] cut = new byte[cw * chh];
+            for (int r = 0; r < chh; r++)
+            {
+                Array.Copy(page.Pixels, ((cy0 + r) * page.Width) + cx0, cut, r * cw, cw);
+            }
+
+            GreyImage large = ImageOps.Scale(new GreyImage(cw, chh, cut), NoteScale);
+            int sx = (int)((b.X - cx0) * NoteScale);
+            int sy = (int)((b.Y - cy0) * NoteScale);
+            int sw = (int)(b.Width * NoteScale);
+            int sh = (int)(b.Height * NoteScale);
+            int cy = sy + (sh / 2);
+            List<(int X, int Y)> cs = new List<(int X, int Y)>((sw / 2) + 1);
+            for (int cx = sx; cx <= sx + sw; cx += 2)
+            {
+                cs.Add((cx, cy));
+            }
+
+            float[] pr = NoteNet.Probabilities(large, cs);
+            double[] lp = new double[pr.Length];
+            for (int i = 0; i < pr.Length; i++)
+            {
+                lp[i] = Math.Log(pr[i] + 1e-6);
+            }
+
+            noteNumbers ??= TypeNotes.Numbers(chipIds);
+            TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts);
+            if (reading == null || reading.Value.Score <= NoteFloor || reading.Value.Margin < NoteMargin)
+            {
+                return (string.Empty, null);
+            }
+
+            string raw = "74" + reading.Value.Family + reading.Value.Number;
+            HashSet<string> ids = chipIds as HashSet<string> ?? new HashSet<string>(chipIds, StringComparer.Ordinal);
+            return (raw, ids.Contains(raw) ? raw : null);
         }
 
         /// <summary>

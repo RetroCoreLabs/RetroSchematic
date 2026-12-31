@@ -34,7 +34,8 @@ Usage: python -I lettertune.py <old.onnx> <out.onnx> <result.json> --old <harves
   ("-" = no code read, left out); numbers such as 1-34 and letters such as ABCDEFGH say which codes
   the board allows. Every 6th code is kept out, and on those the sliding reader's own rule is run
   with the old and the new network: codes right is printed.
-Environment: PASSES (default 12), NEWREP (how many times a new letter is shown per pass, default 3).
+Environment: PASSES (default 12), NEWREP (how many times a new letter is shown per pass, default 3),
+EVERYPASS=1 (also write each pass's network as <out>.pass<N>.onnx, to pick one by a measure of your own).
 """
 import site, sys, os, json, time
 sys.path.append(site.getusersitepackages())
@@ -298,6 +299,10 @@ def main():
         print(log[-1], round(time.time() - t0), flush=True)
         if acc > best:
             best, best_ep, best_state = acc, ep, {k: v.clone() for k, v in net.state_dict().items()}
+        if os.environ.get("EVERYPASS") == "1":
+            net.eval()
+            torch.onnx.export(net, torch.zeros(1, 1, 32, 32), out_path[:-5] + ".pass%d.onnx" % ep, input_names=["x"], output_names=["logits"],
+                              dynamic_axes={"x": {0: "n"}, "logits": {0: "n"}}, opset_version=17, dynamo=False)
     net.load_state_dict(best_state); net.eval()
     torch.onnx.export(net, torch.zeros(1, 1, 32, 32), out_path, input_names=["x"], output_names=["logits"],
                       dynamic_axes={"x": {0: "n"}, "logits": {0: "n"}}, opset_version=17, dynamo=False)

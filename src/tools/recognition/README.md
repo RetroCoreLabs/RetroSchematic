@@ -55,13 +55,29 @@ kept, so a new letter network goes on from the old one's weights (`scripts/lette
    measures on what was kept out.
 
 `--texts <texts.json>` adds other joined writing of any length (a list of picture, box of the
-writing and text; an entry with `keptOut` is not learned). It was tried on the chip type notes
-of the ND-500 drawings and did not give a reader good enough to use, so no network in
-`src/models/` was trained with it.
+writing and text; an entry with `keptOut` is not learned). `EVERYPASS=1` in the environment also
+writes each pass's network, to pick one by a measure of your own.
+
+The network for the chip type notes of the ND-500 drawings (`notes-A`) was trained this way:
+
+```
+python -I scripts/notecrops.py data/labels-nd500/type-note-boxes.json <notes>
+PASSES=6 EVERYPASS=1 python -I scripts/lettertune.py ../../models/letters-A.onnx <out.onnx> <result.json> \
+    <the --old, --new and --codes arguments of letters-B> --texts <notes>/texts.json
+python -I scripts/notescore.py <out>.pass<N>.onnx <notes>/texts.json
+```
+
+`notecrops.py` cuts each labelled note out of its page the way the page reader does (some paper
+around it, 1.6 times larger); `notescore.py` reads the notes kept out the way the page reader does
+and prints how many chip numbers are right and how many readings pass the reader's limits. Both run
+from `src/`. A first try at the notes' own size, with one window per character, gave 17 of 34
+kept-out notes right; the enlarging and the rule that a character must show over the middle half of
+its stretch are what made the difference (numbers in `src/models/README.md`).
 
 `data/labels-nd500/` holds what made `letters-B` (the ND-500 drawings): the pile names of both
-cuts, the codes read by eye, the run's result, and 258 chip type notes read by eye that nothing
-uses yet. The new network goes into `src/models/` with its numbers in `src/models/README.md`,
+cuts, the codes read by eye, the run's result, and the chip type notes read by eye
+(`type-notes.json`: 258 notes with the strip they stand in; `type-note-boxes.json`: 992 notes with
+the box of the writing, of which 911 can be learned, used for `notes-A`). The new network goes into `src/models/` with its numbers in `src/models/README.md`,
 and a board type names it (`letterNetwork`, `src/docs/FORMAT.md`). Measure the pages of the
 other machines before and after with `retroschematic analyse-page` against their checked boxes.
 

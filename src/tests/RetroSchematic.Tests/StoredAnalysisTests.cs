@@ -78,9 +78,15 @@ namespace RetroSchematic.Tests
         // 2026-12-31 (version stays 10): a board type can name its letter network (letters-B for the
         // ND-500 type; PageAnalyser.LettersFor), and a stored reading's key then holds that file too.
         // Six NORD-10 and ND-100 pages were read before and after and gave the same finds
-        private const string AnalyserSourceHash = "bf8d138851ca356889598313c9fd8fc60de23f9462cd0236cb913062774ee593";
+        // 2026-12-31 (version stays 10): on a board type marked stackedChips (the ND-500 type alone)
+        // a chip's type is read from the note under the chip or its column (TypeNotes.cs, now one of
+        // the sources; PageWork.TypeFromFootNote, with the network notes-A, whose file is in the
+        // stored key of such a page) and from nothing else: the words in a box there are pin numbers
+        // and the drawn shape of a part of a column says nothing. A NORD-10 or ND-100 page takes none
+        // of the new steps: six of them were read before and after and gave the same finds
+        private const string AnalyserSourceHash = "f1c0251cf0a8df8474f556ec6b78a4cdb92a8797b45afce554235cab28c42243";
 
-        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs" };
+        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs", "TypeNotes.cs" };
 
         private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");

@@ -78,8 +78,12 @@ namespace RetroSchematic.Tests
         /// <remarks>
         /// The position codes written in the boxes are read right on 27 of the 32 (17 before the letter
         /// network letters-B, which was taught the hand of the ND-500 drawings and never saw this card)
-        /// and the type notes at the foot of the columns on none. The 27 are held here; the other 5 and
-        /// the type notes are an open fault in the project's fault list.
+        /// and the type notes at the foot of the columns on 11 of the 13 (the note network notes-A, which
+        /// never saw this card either; none before it). The 27 codes and the 11 notes are held here, and
+        /// so is that the two notes not read (4xF374 and 2xF374, both with a 4 drawn as an open hook run
+        /// into the 7) give no type and not a wrong one. The types are a reading by eye of the notes on
+        /// the sheet, 2026-12-31. The 74F158 has no chip file, so its chips carry the note's text and no
+        /// catalogue chip.
         /// </remarks>
         [Test]
         public void AnalysePage_OnAnNd500Sheet_GivesOneChipBoxPerChipOfAColumn()
@@ -88,19 +92,19 @@ namespace RetroSchematic.Tests
             Assert.That(Run(out string output, out string error, "analyse-page", card, "3"), Is.EqualTo(0), error);
 
             // left edge, top edge, height, and the code where the reader has it right ("" = not held)
-            (int X, int Y, int H, string Code)[] want =
+            (int X, int Y, int H, string Code, string Type)[] want =
             {
-                (331, 354, 261, "33A"), (331, 614, 261, "33B"), (331, 874, 260, "33C"), (331, 1133, 260, "33D"),
-                (470, 1636, 261, "6B"),
-                (846, 352, 263, ""), (846, 614, 261, "32B"), (846, 874, 261, "32C"), (846, 1134, 259, "32D"),
-                (1013, 2113, 119, ""),
-                (1479, 354, 262, "26A"), (1479, 615, 261, "26B"), (1477, 960, 261, "24A"), (1477, 1220, 259, "24B"),
-                (1766, 355, 261, "27A"), (1766, 615, 261, "27B"), (1766, 875, 260, "27C"), (1766, 1134, 261, "27D"),
-                (2023, 357, 262, "28A"), (2023, 618, 258, "28B"), (2023, 875, 262, "28C"), (2023, 1136, 258, "28D"),
-                (2308, 992, 260, ""),
-                (2480, 1753, 132, "30C"), (2480, 1884, 133, "30D"), (2480, 2016, 131, "30C"), (2480, 2146, 132, "30D"),
-                (2567, 360, 263, "30A"), (2567, 622, 260, "30B"), (2563, 995, 259, ""),
-                (2997, 365, 261, ""), (2997, 625, 260, "27G"),
+                (331, 354, 261, "33A", "74F240"), (331, 614, 261, "33B", "74F240"), (331, 874, 260, "33C", "74F240"), (331, 1133, 260, "33D", "74F240"),
+                (470, 1636, 261, "6B", "74F138"),
+                (846, 352, 263, "", "74F240"), (846, 614, 261, "32B", "74F240"), (846, 874, 261, "32C", "74F240"), (846, 1134, 259, "32D", "74F240"),
+                (1013, 2113, 119, "", "74F74"),
+                (1479, 354, 262, "26A", "74F245"), (1479, 615, 261, "26B", "74F245"), (1477, 960, 261, "24A", "74F245"), (1477, 1220, 259, "24B", "74F245"),
+                (1766, 355, 261, "27A", ""), (1766, 615, 261, "27B", ""), (1766, 875, 260, "27C", ""), (1766, 1134, 261, "27D", ""),
+                (2023, 357, 262, "28A", "74S240"), (2023, 618, 258, "28B", "74S240"), (2023, 875, 262, "28C", "74S240"), (2023, 1136, 258, "28D", "74S240"),
+                (2308, 992, 260, "", "74F374"),
+                (2480, 1753, 132, "30C", ""), (2480, 1884, 133, "30D", ""), (2480, 2016, 131, "30C", ""), (2480, 2146, 132, "30D", ""),
+                (2567, 360, 263, "30A", "74F245"), (2567, 622, 260, "30B", "74F245"), (2563, 995, 259, "", "74F244"),
+                (2997, 365, 261, "", "74F158"), (2997, 625, 260, "27G", "74F158"),
             };
             string[] lines = output.Split('\n');
             Assert.That(lines[0], Does.StartWith("page\t"));
@@ -125,6 +129,8 @@ namespace RetroSchematic.Tests
                 met[at] = true;
                 if (want[at].Code.Length > 0)
                     Assert.That(f[6], Is.EqualTo(want[at].Code), "the code of the chip at " + x + "," + y);
+                Assert.That(f[8], Is.EqualTo(want[at].Type), "the type read from the note under the chip at " + x + "," + y);
+                Assert.That(f[9], Is.EqualTo(want[at].Type == "74F158" ? string.Empty : want[at].Type), "the catalogue chip of the chip at " + x + "," + y);
             }
             Assert.That(chips, Is.EqualTo(want.Length));
             Assert.That(output, Does.Contain("\nsmall word\t"), "the words read with the page made larger are listed too");

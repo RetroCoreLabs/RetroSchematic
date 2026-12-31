@@ -613,7 +613,10 @@ A board type may say `"stackedChips": true`: its drawings draw chips that do the
 neighbouring bits as one tall column, cut by lines across it into one part per chip, each part
 with its own position code written in it and the type once at the foot of the column (the ND-500
 drawings: `33A`, `33B`, `33C`, `33D` as one column with `4 x F240` under it). The page reader then
-gives one chip box per part of such a column. Left out, a chip is one box of its own.
+gives one chip box per part of such a column, and takes a chip's type only from the note under
+the chip or under its column (the words inside a box on these drawings are pin numbers), read with
+the note network `notes-A.onnx` of the models folder. A reading kept with a card of such a board
+type remembers that file among its `models` too. Left out, a chip is one box of its own.
 
 A board type may name the letter network its drawings are read with: `"letterNetwork":
 "letters-B"` is the file `letters-B.onnx` in the models folder (letters, digits and the minus

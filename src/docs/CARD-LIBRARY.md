@@ -241,9 +241,17 @@ halves) cuts too. The code written in each part is read with the letter network.
 with box, code and type, and the words), and stores nothing; it is the tool to measure a change
 to the reader with. Measured on sheet 1 of the sequencer card 324306 against a count by eye of
 its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 27 of the
-32 codes read right (1 before the columns were split, 17 with the first letter network); the type
-notes at the foot of the columns are not read yet, so a chip on an ND-500 page has no type from
-the reader.
+32 codes read right (1 before the columns were split, 17 with the first letter network); 11 of the
+13 type notes at the foot of the chips and columns read right, covering 24 of the 32 chips, none
+read wrong, and 2 notes (8 chips) given no type.
+
+On an ND-500 page a chip's type comes only from the note written under the chip or under its
+column ("F244", "4 x F240", "74S153"). The reader finds the note right of the control pin's line,
+makes it larger, and lays every 74-series chip number of the catalogue over the whole writing, with
+and without the 74, the family letters and the column's count; a reading that is not clearly ahead
+of the next chip number is dropped, so a chip then has no type. A note with two types and a slash,
+a type in brackets, or a part that is not a 74-series chip (a memory, a PAL, a delay line) is not
+read. A type the catalogue has no chip file for is still shown as the note's text.
 
 The ND-500 pages are read with a letter network of their own, `letters-B` (the board type names
 it, docs/FORMAT.md; how it was taught is in `models/README.md`). The NORD-10 and ND-100 pages keep

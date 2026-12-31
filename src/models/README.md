@@ -16,6 +16,7 @@ Original view, the MCP tool `connect_pin_on_page`, `tools/card-readings.py`).
 | `det-A.onnx` | symbols on a CAD-drawn page | ND-120, SCSI and other computer-drawn pages |
 | `letters-A.onnx` | one handwritten or printed character | position codes, chip type text, turning the page upright |
 | `letters-B.onnx` | the same, taught the hand of the ND-500 drawings | the same, on pages of a board type that names it (`letterNetwork`, the ND-500 card type) |
+| `notes-A.onnx` | one character of a chip type note, on the note made 1.6 times larger | the chip type notes under chips and chip columns, on pages of a board type with `stackedChips` (the ND-500 card type) |
 | `types-B.onnx` (class names in `types-B.txt`, types drawn alike in `types-B-alike.txt`) | the chip type a chip or gate box is drawn as | a type for boxes with no written type and none from the parts list |
 | `pins-A.onnx` | the pin number written at a wire end on a chip or gate box | the wire reader (`read_wires`, `retroschematic read-wires`) |
 | `det-L3-before-R001.onnx` | the hand-drawn page finder that was in use until 2026-12-26 | nothing; kept by `review_use_model` so the step can be taken back |
@@ -174,6 +175,36 @@ Measured on what it never trained on:
 
 Because of the 36, `letters-B` is not used on NORD-10 and ND-100 pages. On pieces of those pages
 kept out of training its first answer is that of `letters-A` on 92.3 %.
+
+## The network for the chip type notes of the ND-500 drawings (`notes-A`)
+
+Same input, output and classes as `letters-A`. The page reader uses it only for the type note
+under a chip or a chip column ("F244", "4 x F240"), on pages of a board type with `stackedChips`.
+The notes are written smaller than the codes (14 to 18 px tall at 300 dpi), so the reader cuts a
+note out and makes it 1.6 times larger before this network sees it; the network was trained on
+notes cut and enlarged the same way.
+
+How it was trained (2026-12-31, `tools/recognition/scripts/lettertune.py` with `--texts`): as
+`letters-B` was, from the weights of `letters-A`, on the same ND-500 letters, the same position
+codes and the same NORD-10 and ND-100 pieces, and with them 760 chip type notes laid over the
+sliding windows like the codes (151 more were kept out). The notes were read by AI sessions from
+numbered cut-outs of 126 ND-500 pages of 28 cards (card 324306 is not among them), told to give no reading where a
+character was unsure. They are in `tools/recognition/data/labels-nd500/type-note-boxes.json`;
+`scripts/notecrops.py` cuts the training pictures from them and `scripts/notescore.py` measures a
+network on the notes kept out. Six passes were run and each pass's network kept (`EVERYPASS=1`);
+`notes-A` is the second pass, picked by `notescore.py`.
+
+Measured on what it never trained on, with the page reader's rule and limits:
+
+| | `letters-B` | `notes-A` |
+|---|---|---|
+| Notes kept out that name a chip number of the catalogue (136): chip number right when every note is given an answer | not measured with this rule | 133 |
+| The same 136 with the reader's limits: answers given, wrong among them | not measured with this rule | 118 given, 0 wrong |
+| Sequencer card 324306, sheet 1, in the program (13 notes under 32 chips, read by eye) | 6 notes right, 1 wrong, 6 not read | 11 notes right, 0 wrong, 2 not read |
+| Position codes of that sheet when it reads the codes too | 27 of 32 right | 25 of 32 right |
+
+Because of the last row the position codes keep `letters-B` and only the notes are read with
+`notes-A`.
 
 ## The page-style rule
 

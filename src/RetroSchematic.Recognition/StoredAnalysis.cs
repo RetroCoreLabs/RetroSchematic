@@ -103,17 +103,24 @@ namespace RetroSchematic.Recognition
                 PageAnalyser.RangeOf(board), modelsDir);
 
         // A board type with a letter network of its own (CodeRange.LetterNetwork): its file is one more
-        // model of the run, after the three every run has.
+        // model of the run, after the three every run has. A board type whose drawings stack chips into
+        // columns (CodeRange.StackedChips) has its chip type notes read with the note network, which is
+        // then one more model as well.
         private static AnalysisKey WithLetterNetwork(AnalysisKey key, CodeRange range, string modelsDir)
         {
-            if (range.LetterNetwork == null)
-                return key;
-            string file = PageAnalyser.LetterNetworkFile(range.LetterNetwork);
-            string[] models = new string[key.Models.Length + 1];
-            Array.Copy(key.Models, models, key.Models.Length);
-            models[^1] = file + ":" + Hash(File.ReadAllBytes(Path.Combine(modelsDir, file)));
-            key.Models = models;
+            if (range.LetterNetwork != null)
+                key.Models = WithModel(key.Models, PageAnalyser.LetterNetworkFile(range.LetterNetwork), modelsDir);
+            if (range.StackedChips)
+                key.Models = WithModel(key.Models, PageAnalyser.NoteNetworkFile, modelsDir);
             return key;
+        }
+
+        private static string[] WithModel(string[] have, string file, string modelsDir)
+        {
+            string[] models = new string[have.Length + 1];
+            Array.Copy(have, models, have.Length);
+            models[^1] = file + ":" + Hash(File.ReadAllBytes(Path.Combine(modelsDir, file)));
+            return models;
         }
 
         /// <summary>

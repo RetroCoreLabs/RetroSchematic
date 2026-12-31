@@ -156,8 +156,12 @@ namespace RetroSchematic.Tests
             AnalysisKey nd500 = StoredAnalysis.KeyFor(picture, 300, Nd500().CodeRangeFor(null, null)!, null, ids, models, 0.3, true);
             AnalysisKey byGrid = StoredAnalysis.KeyFor(picture, 300, BoardGrid.Nd500, null, ids, models, 0.3, true);
             Assert.That(old.Models.Length, Is.EqualTo(StoredAnalysis.ModelFiles.Length));
-            Assert.That(nd500.Models.Length, Is.EqualTo(old.Models.Length + 1));
-            Assert.That(nd500.Models[^1], Does.StartWith("letters-B.onnx:"));
+            // 2026-12-31: the ND-500 type's drawings stack chips, so the network their chip type notes
+            // are read with (notes-A) is in the key as well, after the letter network
+            Assert.That(nd500.Models.Length, Is.EqualTo(old.Models.Length + 2));
+            Assert.That(nd500.Models[^2], Does.StartWith("letters-B.onnx:"));
+            Assert.That(nd500.Models[^1], Does.StartWith(PageAnalyser.NoteNetworkFile + ":"));
+            Assert.That(File.Exists(Path.Combine(models, PageAnalyser.NoteNetworkFile)), Is.True);
             Assert.That(byGrid.Models, Is.EqualTo(nd500.Models));
             Assert.That(StoredAnalysis.KeyFor(picture, 300, BoardGrid.Nd100, null, ids, models, 0.3, true).Models.Length, Is.EqualTo(old.Models.Length));
 
