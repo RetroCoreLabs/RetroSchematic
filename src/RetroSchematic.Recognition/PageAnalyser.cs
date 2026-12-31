@@ -314,6 +314,26 @@ public sealed class PageAnalyser : IDisposable
             result.Words.Add(p);
         }
 
+        // what was made of each chip type note, back to source pixels the same way
+        for (int i = 0; i < w.NoteTrials.Count; i++)
+        {
+            PageFind p = w.NoteTrials[i];
+            Unturn(p, turn, g.Width, g.Height);
+            if (f != 1.0)
+            {
+                int x0 = (int)Math.Round(p.X / f);
+                int y0 = (int)Math.Round(p.Y / f);
+                int x1 = (int)Math.Round((p.X + p.Width) / f);
+                int y1 = (int)Math.Round((p.Y + p.Height) / f);
+                p.X = x0;
+                p.Y = y0;
+                p.Width = x1 - x0;
+                p.Height = y1 - y0;
+            }
+
+            result.TypeNotes.Add(p);
+        }
+
         if (catalog != null)
         {
             // the parts list is often written smaller than the signal names (card 1026: 12 of its
@@ -937,6 +957,12 @@ public sealed class PageAnalyser : IDisposable
         /// </summary>
         public LetterNet? NoteNet { get; init; }
 
+        /// <summary>
+        /// Gets what was made of each chip type note looked for, in page pixels
+        /// (<see cref="PageAnalysis.TypeNotes"/> says what each field holds).
+        /// </summary>
+        public List<PageFind> NoteTrials { get; } = new List<PageFind>();
+
         public PageWork(GreyImage page, LetterNet net, BoardGrid board)
             : this(page, net, RangeOf(board))
         {
@@ -1179,9 +1205,11 @@ public sealed class PageAnalyser : IDisposable
         /// <summary>
         /// On drawings that draw chips as stacks (<see cref="CodeRange.StackedChips"/>): each chip box of the
         /// detector that lies on a column gives way to the chips the column is cut into
-        /// (<see cref="ChipStacks.Split"/>), each read for its own code and type. Several boxes on one
-        /// column give its chips once. A box that lies on no column stays as it is.
+        /// (<see cref="ChipStacks.Split"/>), each read for its own code and type.
         /// </summary>
+        /// <remarks>
+        /// Several boxes on one column give its chips once. A box that lies on no column stays as it is.
+        /// </remarks>
         private List<PageFind> SplitStacks(List<PageFind> chips, IReadOnlyCollection<string> chipIds, List<double[]> codeBoxes)
         {
             List<PageFind> result = new List<PageFind>(chips.Count * 2);
@@ -1196,7 +1224,7 @@ public sealed class PageAnalyser : IDisposable
                     // a chip that stands alone has its type note under its own foot. A word in or over
                     // the box is not taken as its type: on these drawings it is a pin number (on 226
                     // chips with their note read by eye such words gave a type 12 times, each wrong)
-                    (string noteRaw, string? noteId) = TypeFromFootNote(c.X, c.Y + c.Height, 1, chipIds);
+                    (string noteRaw, string? noteId) = TypeFromFootNote(c.X, c.X + c.Width, c.Y + c.Height, 1, chipIds);
                     c.TypeText = noteRaw;
                     c.TypeId = noteId;
 
@@ -1235,7 +1263,7 @@ public sealed class PageAnalyser : IDisposable
                     // the type is the column's note; a word in or over the part is a pin number
                     if (!noteRead)
                     {
-                        (columnRaw, columnId) = TypeFromFootNote(parts[0].X, foot, parts.Count, chipIds);
+                        (columnRaw, columnId) = TypeFromFootNote(parts[0].X, parts[0].X + parts[0].Width, foot, parts.Count, chipIds);
                         noteRead = true;
                     }
 
@@ -1258,34 +1286,94 @@ public sealed class PageAnalyser : IDisposable
 
         /// <summary>
         /// Reads the chip type note under the foot of a chip box or of a column of chips
-        /// (<see cref="TypeNotes"/>): the note's writing is found, cut out with some paper around it and
+        /// (<see cref="TypeNotes"/>).
+        /// </summary>
+        /// <remarks>
+        /// The note's writing is found, cut out with some paper around it and
         /// made <see cref="NoteScale"/> times larger (the notes are written smaller than the letter
         /// network reads well), and every 74-series chip number of the catalogue is laid over it. A
         /// reading at or under <see cref="NoteFloor"/>, or less than <see cref="NoteMargin"/> ahead of the
         /// best other chip number, is dropped. A note of two lines, the upper ending in a slash
         /// ("74S182/" over "74F182": one type or the other may be fitted), is read as a pair that must
-        /// name one chip number.
-        /// </summary>
+        /// name one chip number. The note is looked for under the foot (<see cref="TypeNotes.FindLines"/>)
+        /// and beside the box's lower right corner (<see cref="TypeNotes.FindAtCorner"/>); when both
+        /// places hold writing, the reading with the better score is taken. What was made of the note is
+        /// kept in <see cref="NoteTrials"/>, also when no type is given.
+        /// </remarks>
         /// <returns>
         /// The type as text (74, family letter, number; the two types of a two-line note with a slash
         /// between them) and the catalogue's chip id when it has that chip (of a two-line note the
         /// type written first, else the second); an empty text when no note is read.
         /// </returns>
-        private (string Raw, string? Id) TypeFromFootNote(int x, int foot, int parts, IReadOnlyCollection<string> chipIds)
+        private (string Raw, string? Id) TypeFromFootNote(int x, int right, int foot, int parts, IReadOnlyCollection<string> chipIds)
         {
             if (chipIds.Count == 0 || NoteNet == null)
             {
                 return (string.Empty, null);
             }
 
-            List<TypeNoteBox> lines = TypeNotes.FindLines(ink, txt, page.Width, page.Height, x, foot);
-            if (lines.Count == 0)
+            List<TypeNoteBox> under = TypeNotes.FindLines(ink, txt, page.Width, page.Height, x, foot);
+            List<TypeNoteBox> corner = TypeNotes.FindAtCorner(ink, txt, page.Width, page.Height, right, foot);
+
+            // one piece of writing found both ways (a note under the foot that starts right of the box,
+            // or one the box's side line cuts for the corner strip: "F241" seen there as "241") is read
+            // once, over all of it. Measured 2026-12-31: read as two, the cut half won 60 times over
+            // the pages and the type lost its family letter
+            if (under.Count > 0 && corner.Count > 0)
             {
+                TypeNoteBox u = under[0];
+                TypeNoteBox c = corner[0];
+                if (u.X < c.X + c.Width && c.X < u.X + u.Width && u.Y < c.Y + c.Height && c.Y < u.Y + u.Height)
+                {
+                    int left = Math.Min(u.X, c.X);
+                    int top = Math.Min(u.Y, c.Y);
+                    under[0] = new TypeNoteBox(left, top, Math.Max(u.X + u.Width, c.X + c.Width) - left, Math.Max(u.Y + u.Height, c.Y + c.Height) - top);
+                    corner.Clear();
+                }
+            }
+
+            if (under.Count == 0 && corner.Count == 0)
+            {
+                // the strip that was searched (TypeNotes.Find: 170 px wide from the box's left edge)
+                NoteTrials.Add(new PageFind { Kind = "type note", X = x, Y = foot, Width = 170, Height = 60, Code = "no writing" });
                 return (string.Empty, null);
             }
 
-            noteNumbers ??= TypeNotes.Numbers(chipIds);
             HashSet<string> ids = chipIds as HashSet<string> ?? new HashSet<string>(chipIds, StringComparer.Ordinal);
+            PageFind? first = null;
+            PageFind? second = null;
+            (string Raw, string? Id) a = (string.Empty, null);
+            (string Raw, string? Id) b = (string.Empty, null);
+            if (under.Count > 0)
+            {
+                first = new PageFind { Kind = "type note" };
+                a = ReadNote(under, parts, ids, first);
+            }
+
+            if (corner.Count > 0)
+            {
+                second = new PageFind { Kind = "type note" };
+                b = ReadNote(corner, parts, ids, second);
+            }
+
+            // the reading that is given wins over one that is dropped, then the better score; what
+            // was made of the place that won is what is kept
+            bool takeSecond = first == null
+                || (second != null && (second.Code == "given") != (first.Code == "given") ? second.Code == "given"
+                    : second != null && second.TypeText.Length > 0 && (first.TypeText.Length == 0 || second.Score > first.Score));
+            NoteTrials.Add(takeSecond ? second! : first!);
+            return takeSecond ? b : a;
+        }
+
+        // Reads the lines of one note (one line, or two: "type/" over "type") and fills in what was made
+        // of it: the box of the first line, the best reading, its score and lead, and the outcome.
+        private (string Raw, string? Id) ReadNote(List<TypeNoteBox> lines, int parts, HashSet<string> ids, PageFind trial)
+        {
+            trial.X = lines[0].X;
+            trial.Y = lines[0].Y;
+            trial.Width = lines[0].Width;
+            trial.Height = lines[0].Height;
+            noteNumbers ??= TypeNotes.Numbers(ids);
             double[] lp = NoteWindows(lines[0], out int sw, out int sh);
 
             // two lines: "type/" over "type", one or the other may be fitted. When the pair does not
@@ -1298,6 +1386,10 @@ public sealed class PageAnalyser : IDisposable
                 {
                     string first = "74" + pair.Value.UpperFamily + pair.Value.Number;
                     string second = "74" + pair.Value.LowerFamily + pair.Value.Number;
+                    trial.TypeText = first == second ? first : first + "/" + second;
+                    trial.Score = pair.Value.Score;
+                    trial.CodeScore = pair.Value.Margin;
+                    trial.Code = "given";
                     if (first == second)
                     {
                         return (first, ids.Contains(first) ? first : null);
@@ -1309,12 +1401,23 @@ public sealed class PageAnalyser : IDisposable
             }
 
             TypeNoteReading? reading = TypeNotes.Read(lp, LetterNet.Classes.Length, sw, sh, noteNumbers, parts, lines.Count == 2);
-            if (reading == null || reading.Value.Score <= NoteFloor || reading.Value.Margin < NoteMargin)
+            if (reading == null)
             {
+                trial.Code = "no reading";
                 return (string.Empty, null);
             }
 
             string raw = "74" + reading.Value.Family + reading.Value.Number;
+            trial.TypeText = raw;
+            trial.Score = reading.Value.Score;
+            trial.CodeScore = reading.Value.Margin;
+            if (reading.Value.Score <= NoteFloor || reading.Value.Margin < NoteMargin)
+            {
+                trial.Code = reading.Value.Score <= NoteFloor ? "score" : "margin";
+                return (string.Empty, null);
+            }
+
+            trial.Code = "given";
             return (raw, ids.Contains(raw) ? raw : null);
         }
 

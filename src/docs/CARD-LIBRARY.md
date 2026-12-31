@@ -239,14 +239,17 @@ halves) cuts too. The code written in each part is read with the letter network.
 
 `retroschematic analyse-page <sheet> <source>` prints what the reader finds on one page (symbols
 with box, code and type, and the words), and stores nothing; it is the tool to measure a change
-to the reader with. Measured on sheet 1 of the sequencer card 324306 against a count by eye of
+to the reader with. For each chip type note it looked for it prints a `type note` line: the box of
+the note, the best reading, its score, its lead over the next chip number, and what became of it
+(`given`, `no writing` found, `no reading`, or dropped for its `score` or its `margin`). Measured on sheet 1 of the sequencer card 324306 against a count by eye of
 its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 27 of the
 32 codes read right (1 before the columns were split, 17 with the first letter network); 11 of the
 13 type notes at the foot of the chips and columns read right, covering 24 of the 32 chips, none
 read wrong, and 2 notes (8 chips) given no type.
 
 On an ND-500 page a chip's type comes only from the note written under the chip or under its
-column ("F244", "4 x F240", "74S153"). The reader finds the note right of the control pin's line,
+column ("F244", "4 x F240", "74S153"). The reader finds the note right of the control pin's line, or beside the box's lower right corner
+when the box has no control pin at its foot,
 makes it larger, and lays every 74-series chip number of the catalogue over the whole writing, with
 and without the 74, the family letters and the column's count; a reading that is not clearly ahead
 of the next chip number is dropped, so a chip then has no type. A note of two lines, the upper

@@ -110,9 +110,22 @@ namespace RetroSchematic.Tests
             Assert.That(lines[0], Does.StartWith("page\t"));
             bool[] met = new bool[want.Length];
             int chips = 0;
+            int notesGiven = 0;
+            int notesNotGiven = 0;
             for (int i = 0; i < lines.Length; i++)
             {
                 string[] f = lines[i].TrimEnd('\r').Split('\t');
+                if (f[0] == "type note")
+                {
+                    // one line per note looked for, with what became of it, so a note that was never
+                    // found can be told from one that was found and dropped
+                    Assert.That(f[6], Is.AnyOf("given", "no writing", "no reading", "score", "margin"), lines[i]);
+                    if (f[6] == "given")
+                        notesGiven++;
+                    else
+                        notesNotGiven++;
+                    continue;
+                }
                 if (f[0] != "chip")
                     continue;
                 chips++;
@@ -133,6 +146,8 @@ namespace RetroSchematic.Tests
                 Assert.That(f[9], Is.EqualTo(want[at].Type == "74F158" ? string.Empty : want[at].Type), "the catalogue chip of the chip at " + x + "," + y);
             }
             Assert.That(chips, Is.EqualTo(want.Length));
+            Assert.That(notesGiven, Is.GreaterThanOrEqualTo(11), "the 11 notes read are listed as given");
+            Assert.That(notesNotGiven, Is.GreaterThanOrEqualTo(2), "the 2 notes not read are listed with the reason");
             Assert.That(output, Does.Contain("\nsmall word\t"), "the words read with the page made larger are listed too");
 
             Assert.That(Run(out _, out error, "analyse-page", card), Is.EqualTo(2));

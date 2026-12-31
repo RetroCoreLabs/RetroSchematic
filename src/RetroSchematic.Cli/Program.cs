@@ -952,6 +952,13 @@ namespace RetroSchematic.Cli
                 PageFind w = a.Words[i];
                 Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"word\t{w.X}\t{w.Y}\t{w.Width}\t{w.Height}\t{w.Score:0.###}\t\t\t{w.TypeText}\t\t"));
             }
+            // what was made of each chip type note (drawings that write the type under the chip): the note's
+            // first line or the strip searched, the best reading with its score and lead, and the outcome
+            for (int i = 0; i < a.TypeNotes.Count; i++)
+            {
+                PageFind n = a.TypeNotes[i];
+                Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"type note\t{n.X}\t{n.Y}\t{n.Width}\t{n.Height}\t{n.Score:0.###}\t{n.Code}\t{n.CodeScore:0.###}\t{n.TypeText}\t\t"));
+            }
             // the words read once more with the page made larger, as the parts list reading does for text
             // written in a smaller hand than the signal names (kind "small word")
             if (a.TurnCw == 0)

@@ -143,6 +143,21 @@ public sealed class PageAnalysis
     public List<PageFind> Words { get; } = new List<PageFind>();
 
     /// <summary>
+    /// Gets what the reader made of each chip type note it looked for, in source pixels: kind
+    /// <c>type note</c>. Filled only on drawings that write the type under the chip.
+    /// </summary>
+    /// <remarks>
+    /// The fields of each entry:
+    ///  - the box is the note's first line, or the strip searched when no writing was found.
+    ///  - <see cref="PageFind.TypeText"/> is the best reading, also one that was dropped.
+    ///  - <see cref="PageFind.Score"/> is the mean score of that reading.
+    ///  - <see cref="PageFind.CodeScore"/> is its lead over the best other chip number.
+    ///  - <see cref="PageFind.Code"/> is the outcome: <c>given</c>, <c>no writing</c>, <c>no reading</c>,
+    ///    <c>score</c> (dropped for its score) or <c>margin</c> (dropped for its lead).
+    /// </remarks>
+    public List<PageFind> TypeNotes { get; } = new List<PageFind>();
+
+    /// <summary>
     /// Gets or sets the page style the rule chose.
     /// </summary>
     public PageStyle Style { get; set; }

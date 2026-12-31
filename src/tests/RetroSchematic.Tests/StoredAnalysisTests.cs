@@ -87,7 +87,11 @@ namespace RetroSchematic.Tests
         // 2026-12-31 (version stays 10): a type note of two lines ("74S182/" over "74F182") is read
         // as a pair (TypeNotes.FindLines, ReadPair), and a note's reading is dropped under a higher
         // floor (-0.6); both only on the path of a board type with stackedChips
-        private const string AnalyserSourceHash = "36c26a943b3ca5de6d82b9544e46284db18a4d687a0ea6dde01fc2898dc16e29";
+        // 2026-12-31 (version stays 10): a type note is also looked for beside the box's lower right
+        // corner (TypeNotes.FindAtCorner), and what became of each note looked for is kept
+        // (PageAnalysis.TypeNotes); again only on the path of a board type with stackedChips, and no
+        // ND-500 card has a kept reading
+        private const string AnalyserSourceHash = "423592a11f6dc0bb358b7b7e5215d4f4aecc8ab0362a333e201901c19369e26e";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs", "TypeNotes.cs" };
 

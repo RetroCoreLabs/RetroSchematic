@@ -81,6 +81,11 @@ public static class TypeNotes
     private const int StripHeight = 60;
     private const int TallStripHeight = 100;
 
+    // a note beside a box's lower right corner starts at most this far right of the box's side line,
+    // and its top is at most this far over or under the foot line (FindAtCorner)
+    private const int CornerReach = 60;
+    private const int CornerRise = 30;
+
     // the look of the multiplication sign of a count ("4x") and of a slash is not scored (the letter
     // network has no class for a slash): each one costs this much. A type in brackets ("(F241)") was
     // tried the same way on 2026-12-31 and taken out: it read 2 of 24 bracket notes and, as a cheap
@@ -122,8 +127,8 @@ public static class TypeNotes
     {
         ArgumentNullException.ThrowIfNull(ink);
         ArgumentNullException.ThrowIfNull(text);
-        List<int[]>? words = Words(ink, text, width, height, x, foot, StripHeight);
-        int[]? best = words == null ? null : First(words, foot + 2);
+        List<int[]>? words = Words(ink, text, width, height, x, foot + 2, StripHeight);
+        int[]? best = words == null ? null : First(words, foot + 2, 30, 170);
         return best == null ? null : new TypeNoteBox(best[0], best[1], best[2] - best[0], best[3] - best[1]);
     }
 
@@ -165,51 +170,60 @@ public static class TypeNotes
             return lines;
         }
 
-        TypeNoteBox f = first.Value;
-        lines.Add(f);
-
         // the same strip made taller, so a second line is whole in it; the first line was picked in
         // the strip of the usual height, so a note of one line is found exactly as before
-        List<int[]>? words = Words(ink, text, width, height, x, foot, TallStripHeight);
-        // the other line: straight under the first, or straight over it (the lower line is the one
-        // found first when it starts further left than the upper)
-        int[]? under = null;
-        int[]? over = null;
-        for (int k = 0; words != null && k < words.Count; k++)
-        {
-            int[] wd = words[k];
-            int wh = wd[3] - wd[1];
-            if (Math.Abs(wd[0] - f.X) > 2 * f.Height || wh < 0.6 * f.Height || wh > 1.6 * f.Height || wd[2] - wd[0] < 1.9 * wh)
-            {
-                continue;
-            }
+        return WithOtherLine(first.Value, Words(ink, text, width, height, x, foot + 2, TallStripHeight));
+    }
 
-            if (wd[1] >= f.Y + f.Height - 2 && wd[1] <= f.Y + f.Height + (1.2 * f.Height))
-            {
-                if (under == null || wd[1] < under[1])
-                {
-                    under = wd;
-                }
-            }
-            else if (wd[3] <= f.Y + 2 && wd[3] >= f.Y - (1.2 * f.Height))
-            {
-                if (over == null || wd[3] > over[3])
-                {
-                    over = wd;
-                }
-            }
+    /// <summary>
+    /// Finds the type note written beside the lower right corner of a chip box, where a box with no
+    /// control pin at its foot has it ("F138" right of the corner, level with the foot line or just
+    /// under it), with its second line when it has two.
+    /// </summary>
+    /// <remarks>
+    /// The first line is the leftmost word of at least three characters that starts within
+    /// <see cref="CornerReach"/> px right of the box's right edge and whose top is at most
+    /// <see cref="CornerRise"/> px over the foot line or under it. Measured 2026-12-31 on the ND-500
+    /// pages: of 40 notes looked at that were not found or were read off other writing, 15 stood
+    /// at the corner.
+    /// </remarks>
+    /// <param name="ink">
+    /// The page's ink, 255 = ink, one byte per pixel.
+    /// </param>
+    /// <param name="text">
+    /// The page's ink with the long lines taken out, same form.
+    /// </param>
+    /// <param name="width">
+    /// Page width.
+    /// </param>
+    /// <param name="height">
+    /// Page height.
+    /// </param>
+    /// <param name="right">
+    /// Right edge of the chip box.
+    /// </param>
+    /// <param name="foot">
+    /// The row of the box's bottom line.
+    /// </param>
+    /// <returns>
+    /// The note's lines from the top, one or two; empty when no note is there.
+    /// </returns>
+    public static List<TypeNoteBox> FindAtCorner(byte[] ink, byte[] text, int width, int height, int right, int foot)
+    {
+        ArgumentNullException.ThrowIfNull(ink);
+        ArgumentNullException.ThrowIfNull(text);
+
+        // from 3 px right of the box's side line, so that line is not in the strip
+        int top = foot - CornerRise - 2;
+        List<int[]>? words = Words(ink, text, width, height, right + 3, top, (2 * CornerRise) + 2 + StripHeight);
+        int[]? best = words == null ? null : First(words, top, 2 * CornerRise, CornerReach);
+        if (best == null)
+        {
+            return new List<TypeNoteBox>(0);
         }
 
-        if (over != null)
-        {
-            lines.Insert(0, new TypeNoteBox(over[0], over[1], over[2] - over[0], over[3] - over[1]));
-        }
-        else if (under != null)
-        {
-            lines.Add(new TypeNoteBox(under[0], under[1], under[2] - under[0], under[3] - under[1]));
-        }
-
-        return lines;
+        TypeNoteBox first = new TypeNoteBox(best[0], best[1], best[2] - best[0], best[3] - best[1]);
+        return WithOtherLine(first, Words(ink, text, width, height, right + 3, top, (2 * CornerRise) + 2 + TallStripHeight));
     }
 
     /// <summary>
@@ -390,16 +404,61 @@ public static class TypeNotes
         return new TypeNotePairReading(upFamily[at], lowFamily[at], numbers[at], best, double.IsNegativeInfinity(other) ? double.PositiveInfinity : best - other);
     }
 
-    // The leftmost word of at least three characters whose top is within 30 px under the strip's top
-    // and that starts within 170 px of the strip's left edge (the words are in page pixels, sorted by
+    // The first line of a note together with its other line, when it has one: the line straight under
+    // it, or straight over it (the lower line is the one found first when it starts further left than
+    // the upper). The words are those of a strip tall enough to hold both lines.
+    private static List<TypeNoteBox> WithOtherLine(TypeNoteBox f, List<int[]>? words)
+    {
+        List<TypeNoteBox> lines = new List<TypeNoteBox>(2) { f };
+        int[]? under = null;
+        int[]? over = null;
+        for (int k = 0; words != null && k < words.Count; k++)
+        {
+            int[] wd = words[k];
+            int wh = wd[3] - wd[1];
+            if (Math.Abs(wd[0] - f.X) > 2 * f.Height || wh < 0.6 * f.Height || wh > 1.6 * f.Height || wd[2] - wd[0] < 1.9 * wh)
+            {
+                continue;
+            }
+
+            if (wd[1] >= f.Y + f.Height - 2 && wd[1] <= f.Y + f.Height + (1.2 * f.Height))
+            {
+                if (under == null || wd[1] < under[1])
+                {
+                    under = wd;
+                }
+            }
+            else if (wd[3] <= f.Y + 2 && wd[3] >= f.Y - (1.2 * f.Height))
+            {
+                if (over == null || wd[3] > over[3])
+                {
+                    over = wd;
+                }
+            }
+        }
+
+        if (over != null)
+        {
+            lines.Insert(0, new TypeNoteBox(over[0], over[1], over[2] - over[0], over[3] - over[1]));
+        }
+        else if (under != null)
+        {
+            lines.Add(new TypeNoteBox(under[0], under[1], under[2] - under[0], under[3] - under[1]));
+        }
+
+        return lines;
+    }
+
+    // The leftmost word of at least three characters whose top is within drop px under the strip's top
+    // and that starts within reach px of the strip's left edge (the words are in page pixels, sorted by
     // their left edge, so the first that fits is the leftmost).
-    private static int[]? First(List<int[]> words, int stripTop)
+    private static int[]? First(List<int[]> words, int stripTop, int drop, int reach)
     {
         int[]? best = null;
         for (int k = 0; k < words.Count; k++)
         {
             int[] wd = words[k];
-            if (wd[1] - stripTop > 30 || wd[2] - wd[0] < 1.9 * (wd[3] - wd[1]) || wd[0] - wd[4] > 170)
+            if (wd[1] - stripTop > drop || wd[2] - wd[0] < 1.9 * (wd[3] - wd[1]) || wd[0] - wd[4] > reach)
             {
                 continue;
             }
@@ -413,13 +472,14 @@ public static class TypeNotes
         return best;
     }
 
-    // The words of the strip under a chip box's foot (400 px wide from the box's left edge, stripHeight
-    // tall from 2 px under the foot): left, top, right, bottom in page pixels, and the strip's left
-    // edge as the fifth value. Null when the strip is too small to hold a note.
-    private static List<int[]>? Words(byte[] ink, byte[] text, int width, int height, int x, int foot, int stripHeight)
+    // The words of a strip of the page (400 px wide from x, stripHeight tall from top; under a chip
+    // box's foot that is from the box's left edge and 2 px under the foot): left, top, right, bottom
+    // in page pixels, and the strip's left edge as the fifth value. Null when the strip is too small
+    // to hold a note.
+    private static List<int[]>? Words(byte[] ink, byte[] text, int width, int height, int x, int top, int stripHeight)
     {
         int rx = Math.Max(0, x);
-        int ry = foot + 2;
+        int ry = top;
         int rw = Math.Min(400, width - rx);
         int rh = Math.Min(stripHeight, height - ry);
         if (rw < 30 || rh < 12 || ry < 0)

@@ -66,6 +66,70 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// A box with no control pin at its foot has its note beside its lower right corner, level with
+        /// the foot line. It is found there, where the strip under the foot holds nothing.
+        /// </summary>
+        [Test]
+        public void TheNoteBesideTheLowerRightCorner_IsFound()
+        {
+            byte[] ink = new byte[W * H];
+
+            // the box's side line down to the foot at row 100, and its foot line
+            Fill(ink, 160, 20, 161, 100);
+            Fill(ink, 100, 100, 161, 101);
+
+            // the note: four characters of 10 x 16 px, 4 px apart, from 9 px right of the side line,
+            // its top 8 px over the foot line
+            for (int i = 0; i < 4; i++)
+                Fill(ink, 170 + (i * 14), 92, 179 + (i * 14), 107);
+
+            Assert.That(TypeNotes.Find(ink, ink, W, H, 100, 100), Is.Null, "the strip under the foot starts under the note's top");
+            List<TypeNoteBox> lines = TypeNotes.FindAtCorner(ink, ink, W, H, 161, 100);
+
+            Assert.That(lines.Count, Is.EqualTo(1));
+            Assert.That(lines[0], Is.EqualTo(new TypeNoteBox(170, 92, 52, 16)));
+        }
+
+        /// <summary>
+        /// Writing higher over the foot than a note stands (a pin's signal name), or further right of
+        /// the box than a note starts (the next chip's writing), is not the box's corner note.
+        /// </summary>
+        [Test]
+        public void WritingHighOverTheFoot_OrFarRightOfTheBox_IsNoCornerNote()
+        {
+            byte[] high = new byte[W * H];
+            for (int i = 0; i < 4; i++)
+                Fill(high, 170 + (i * 14), 50, 179 + (i * 14), 65);
+
+            Assert.That(TypeNotes.FindAtCorner(high, high, W, H, 161, 100), Is.Empty);
+
+            byte[] far = new byte[W * H];
+            for (int i = 0; i < 4; i++)
+                Fill(far, 240 + (i * 14), 92, 249 + (i * 14), 107);
+
+            Assert.That(TypeNotes.FindAtCorner(far, far, W, H, 161, 100), Is.Empty);
+        }
+
+        /// <summary>
+        /// A corner note of two lines ("S381/" over "F381") gives both lines, the upper first.
+        /// </summary>
+        [Test]
+        public void ACornerNoteOfTwoLines_GivesBothLines()
+        {
+            byte[] ink = new byte[W * H];
+            for (int i = 0; i < 5; i++)
+                Fill(ink, 170 + (i * 14), 84, 179 + (i * 14), 99);
+            for (int i = 0; i < 4; i++)
+                Fill(ink, 170 + (i * 14), 104, 179 + (i * 14), 119);
+
+            List<TypeNoteBox> lines = TypeNotes.FindAtCorner(ink, ink, W, H, 161, 100);
+
+            Assert.That(lines.Count, Is.EqualTo(2));
+            Assert.That(lines[0], Is.EqualTo(new TypeNoteBox(170, 84, 66, 16)));
+            Assert.That(lines[1], Is.EqualTo(new TypeNoteBox(170, 104, 52, 16)));
+        }
+
+        /// <summary>
         /// A strip that runs off the page's lower edge is no note and no error.
         /// </summary>
         [Test]
