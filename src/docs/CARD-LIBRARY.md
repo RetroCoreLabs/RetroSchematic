@@ -65,6 +65,14 @@ Something no source gives is written `unknown`. Never a guessed value.
   (the book's own scan resolution, so nothing is lost), black and white PNG. A page is about
   150-400 KB; the whole book is about 37 MB in 166 files.
 - Write `sheet` from the title block as printed. `sheet.source.document` names the PDF and page.
+- A card whose drawing is a PDF of its own (the ND-500 cards): `retroschematic new-card
+  <out.rsc> <id> <nord-10|nd-100|nd-500|unknown> <title> --source <text> --note <text>` makes
+  the file, and `retroschematic add-pages <card> <drawing.pdf> [first-last]` draws the pages into
+  `<card>-files/sources/` at 300 dpi and lists them, each with the PDF's name and page.
+- ND gave some ND-500 boards the same card number (5110 is both 324310 Cache Control and 324164
+  Memory Channel Control), so an ND-500 card file is named part number first:
+  `sheets/nd-500/324306-5106-sequencer.rsc`. Two files count as one card only when the card
+  number and the part number are both the same.
 
 ### 2. Board facts from the ND PCB catalogue
 
@@ -77,6 +85,9 @@ draw, so its photos are packed for the photo views. The board is found by part n
 boards share a part number (an NEC CCIS edition such as `322610NCCI`), the board whose photo
 folder is named the part number is taken, and the card note says the other exists. A card the
 catalogue lacks gets `board.number`, `board.title` and `board.ndSystem` by hand, and a note.
+`retroschematic new-card ... --part <part number> <document>` writes them when the card is made:
+card number, part number and title with the document's title block as their source, and the
+machine marked as inferred from the machine the card was made for.
 
 The catalogue writes a switch position row letter first (`E1`); our drawings write it column
 first (`1E`).
@@ -216,6 +227,28 @@ From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or o
 `premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks, on each page, the
 kinds (chip, gate) the page has no review boxes of yet; boxes already there are never marked
 again or changed, so no verdict is replaced.
+
+### Columns of chips (ND-500 drawings)
+
+The ND-500 drawings draw chips on neighbouring bits as one tall column cut by lines across it:
+one part per chip, its position code written in it, the type once at the foot with the count
+(`4 x F240`). For a board type marked `stackedChips` (docs/FORMAT.md) the page reader takes each
+chip box of the finder that lies on such a column, reads the column's outline and the lines
+across it off the page, and gives one box per chip; a dashed line across (a chip drawn in two
+halves) cuts too. The code written in each part is read with the letter network.
+
+`retroschematic analyse-page <sheet> <source>` prints what the reader finds on one page (symbols
+with box, code and type, and the words), and stores nothing; it is the tool to measure a change
+to the reader with. Measured on sheet 1 of the sequencer card 324306 against a count by eye of
+its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 27 of the
+32 codes read right (1 before the columns were split, 17 with the first letter network); the type
+notes at the foot of the columns are not read yet, so a chip on an ND-500 page has no type from
+the reader.
+
+The ND-500 pages are read with a letter network of their own, `letters-B` (the board type names
+it, docs/FORMAT.md; how it was taught is in `models/README.md`). The NORD-10 and ND-100 pages keep
+the first letter network: the new one gave more right codes on them in total, but made 36 of
+2483 checked boxes wrong that were right, so it is not used there.
 
 ### From checked boxes to chips
 

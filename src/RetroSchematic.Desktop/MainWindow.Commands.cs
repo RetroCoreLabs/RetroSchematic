@@ -23,6 +23,7 @@ namespace RetroSchematic.Desktop
         {
             Add("ui.file.new-sheet.nord-10-card", "File > New sheet > NORD-10 card", On(UiFileNewSheetNord10Card, OnNewForBus));
             Add("ui.file.new-sheet.nd-100-card", "File > New sheet > ND-100 card", On(UiFileNewSheetNd100Card, OnNewForBus));
+            Add("ui.file.new-sheet.nd-500-card", "File > New sheet > ND-500 card", On(UiFileNewSheetNd500Card, OnNewForBus));
             Add("ui.file.new-sheet.bus-not-known-yet", "File > New sheet > Bus not known yet", On(UiFileNewSheetBusNotKnownYet, OnNew), On(TbNew, OnNew));
             Add("ui.file.open-sheet", "File > Open sheet...", On(UiFileOpenSheet, OnOpen), On(TbOpen, OnOpen));
             Add("ui.file.card-library", "File > Card library...", On(CardLibraryItem, OnCardLibrary));

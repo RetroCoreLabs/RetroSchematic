@@ -43,8 +43,8 @@ namespace RetroSchematic.Desktop
         /// </summary>
         private static readonly string[] s_widthChoices = WidthTexts();
 
-        private static readonly string[] s_busChoices = { "NORD-10", "ND-100", "Unknown (warning)" };
-        private static readonly MachineBus[] s_buses = { MachineBus.Nord10, MachineBus.Nd100, MachineBus.Unknown };
+        private static readonly string[] s_busChoices = { "NORD-10", "ND-100", "ND-500", "Unknown (warning)" };
+        private static readonly MachineBus[] s_buses = { MachineBus.Nord10, MachineBus.Nd100, MachineBus.Nd500, MachineBus.Unknown };
         private const string UseDefault = "Use default";
 
         private readonly SheetSession? _session;

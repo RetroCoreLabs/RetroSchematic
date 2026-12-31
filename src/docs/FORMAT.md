@@ -62,7 +62,7 @@ the scan while the other is smudged.
 
 | Field | What it is |
 |---|---|
-| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
+| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100`, `nd-500` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; `nd-500` is a card of the ND-500 CPU crate, whose backplane has no signal catalogue yet; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
 | `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position`, optional `turned` (true: drawn turned round, mirrored left to right, by hand; false: never turned; missing: the layout decides - it turns a chip whose line pins face away from their connector box; the hand choice wins; chips only, 2026-11-29) |
 | `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position`, optional `place` |
 | `nets[]` | one signal: `name` as on the drawing without subscript, `active` (`high` = subscript 1, `low` = subscript 0, `none`), `pins[]`, `note` |
@@ -452,7 +452,7 @@ outside the repository), wherever a field means the same, so an import is a stra
 | `number` | the card number ND gave the board, such as `1050` |
 | `partNumber` | the part number printed on the board, such as `322049` |
 | `title` | the board's name, such as `Synchronous Modem Buffer` |
-| `ndSystem` | `NORD-10` or `ND-100`: the machine the card plugs into (the catalogue writes `10` and `100`; an import turns them into these names and leaves other machines empty) |
+| `ndSystem` | `NORD-10`, `ND-100` or `ND-500`: the machine the card plugs into (the catalogue writes `10`, `100` and `500`; an import turns them into these names and leaves other machines empty) |
 | `group` | the catalogue's group code, such as `1C` (what the codes mean is not written there) |
 | `description` | what the board is, in words |
 | `printVersion`, `ecoVersion` | the print (PCB) version (`I`) and the engineering change version (`3`) |
@@ -477,7 +477,9 @@ card number (several boards can share one; then the part number is needed). One 
   `PART-component-side-VERSION-VARIANT.jpg` (a .rsc: on disk in the folder its photos are in
   already, else `SHEETNAME-files/photos/`; a .rsx or an unsaved sheet: held inside). A photo
   the sheet has already (the same bytes) keeps its file. Each gets `version`, `variant`,
-  `caption` and `source`;
+  `caption`, `source` and `catalogueFile` (its folder and file name in the catalogue). Two
+  photos of one board with the same side, version and variant also carry the name of their
+  picture on the catalogue's page in the file name;
 - the catalogue's switch text goes on the switch block it names as one of its `moreSources`,
   word for word in `quote`. The catalogue writes a position row letter first (`E1`); our
   drawings write the column first (`1E`), so `E1` there is `1E` here, and the note says so.
@@ -538,6 +540,14 @@ on screen is still chosen by `display.nameStyle`.
 `solder`), `version` (print version), `variant` (which board when there are several, such as
 `old` or `new`: the PCB views have a picker for it), `caption`, `source` (where the photo came
 from) and `note`.
+`catalogueFile` (optional): the same picture in the ND PCB catalogue, as the board's folder and
+the catalogue's own file name with a forward slash between, such as
+`324306/324306-Component Side - PCB Version E.jpg`. The import from the catalogue writes it. The
+catalogue's web site keeps every photo under that name (`https://ndlib.hackercorp.no/pcb/`, then
+the folder and the file name), so a copy of the library that leaves the picture files out can
+fetch a photo there: the page for the web browser is built without the photos of the ND-500
+cards and does so. A text that is not one folder and one file name is refused when the card is
+read.
 `corners` (four `{ x, y }`, the photo's pixels): where the board's top left, top right, bottom
 right and bottom left corners are, as the chip grid sees the board (finger edge at the top). It
 is set by hand; without it the viewer looks for the board against the light background and,
@@ -598,6 +608,18 @@ type may give shared `rows` (the ND-100 letter bands A-H and J); a sheet's own `
 numbers and letters a position code may use (the page reader reads codes only in this range)
 come from the board type: the generation's numbers (all generations together when none is
 named) and the letters of the sheet's rows, else the type's rows, else its `codeLetters`.
+
+A board type may say `"stackedChips": true`: its drawings draw chips that do the same job on
+neighbouring bits as one tall column, cut by lines across it into one part per chip, each part
+with its own position code written in it and the type once at the foot of the column (the ND-500
+drawings: `33A`, `33B`, `33C`, `33D` as one column with `4 x F240` under it). The page reader then
+gives one chip box per part of such a column. Left out, a chip is one box of its own.
+
+A board type may name the letter network its drawings are read with: `"letterNetwork":
+"letters-B"` is the file `letters-B.onnx` in the models folder (letters, digits and the minus
+sign only). Left out, the program's first letter network reads the page. A reading kept with a
+card remembers the named network's file among its `models`, so a new network makes the kept
+reading old.
 
 ```json
 "pcb": { "template": "nd100-card", "generation": "nd100-0.4in",

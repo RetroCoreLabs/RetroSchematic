@@ -38,6 +38,9 @@ namespace RetroSchematic.Desktop.Tests
             w.NewSheet(MachineBus.Nd100);
             Assert.That(w.Session!.Bus, Is.EqualTo(MachineBus.Nd100));
             Assert.That(w.Title, Does.Contain("(ND-100)"));
+            w.NewSheet(MachineBus.Nd500);
+            Assert.That(w.Session!.Bus, Is.EqualTo(MachineBus.Nd500));
+            Assert.That(w.Title, Does.Contain("(ND-500)"));
             w.NewSheet();
             Assert.That(w.Title, Does.Contain("(unknown bus)"));
             Assert.That(w.FindControl<TextBlock>("StatusText")!.Text, Does.Contain("does not say which machine bus"));
@@ -58,6 +61,35 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Session!.Bus, Is.EqualTo(MachineBus.Nd100));
             Assert.That(w.Session.Editor.Modified, Is.True);
             Assert.That(w.Title, Does.Contain("(ND-100)"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void TheSettingsWindow_OffersNd500()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            SettingsPage s = w.OpenSettings();
+            ComboBox bus = s.SheetControls["bus"];
+            bus.SelectedItem = "ND-500";
+            Assert.That(bus.SelectedIndex, Is.GreaterThanOrEqualTo(0), "ND-500 is one of the choices");
+            s.ApplyChoices();
+            s.Close();
+            Assert.That(w.Session!.Bus, Is.EqualTo(MachineBus.Nd500));
+            Assert.That(w.Title, Does.Contain("(ND-500)"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void TheNewSheetMenu_HasAnNd500Card()
+        {
+            MainWindow w = new();
+            w.Show();
+            MenuItem item = w.FindControl<MenuItem>("UiFileNewSheetNd500Card")!;
+            Assert.That(item.Header, Is.EqualTo("ND-500 card"));
+            item.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.That(w.Session!.Bus, Is.EqualTo(MachineBus.Nd500));
             w.Close();
         }
     }

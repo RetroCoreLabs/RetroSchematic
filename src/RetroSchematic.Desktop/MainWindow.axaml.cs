@@ -403,10 +403,54 @@ namespace RetroSchematic.Desktop
             SupplyPortsItem.IsChecked = UiSettings.Instance.ShowSupplyPorts;
             _session?.SetShowSupplyPorts(UiSettings.Instance.ShowSupplyPorts);
             Canvas.TracePulse = d.TracePulse;
-            // a sheet with a theme of its own shows in it; the saved choice is not changed
-            if (!string.IsNullOrEmpty(d.Theme) && !string.Equals(ThemeManager.Instance.ActiveThemeId, d.Theme, StringComparison.OrdinalIgnoreCase))
-                ThemeManager.Instance.Apply(d.Theme, persist: false);
+            ShowSheetTheme(_session?.SheetDisplay.Theme);
             Canvas.InvalidateVisual();
+        }
+
+        // The sheet's own theme on screen now, or null while the program's choice is shown, and that choice as it was
+        // before the sheet's theme took its place.
+        private string? _sheetTheme;
+        private ThemeMode _modeBefore;
+        private string _lightBefore = "";
+        private string _darkBefore = "";
+
+        /// <summary>
+        /// Shows a sheet with a theme of its own in it, and goes back to the program's choice for a sheet without
+        /// one. The saved choice is not changed.
+        /// </summary>
+        /// <param name="own">
+        /// The sheet's own theme id as the file has it, or null. Every theme of the window counts, so it is looked up
+        /// in the theme manager: <see cref="DisplaySettings.Resolve"/> knows only the ids of the drawing colour rows,
+        /// and dropped the others without a word (found 2026-12-26). An id nobody has counts as none.
+        /// </param>
+        private void ShowSheetTheme(string? own)
+        {
+            ThemeManager themes = ThemeManager.Instance;
+            ThemeDefinition? theme = string.IsNullOrEmpty(own) ? null : themes.Find(own);
+            bool sheetThemeShown = _sheetTheme != null && themes.ActiveThemeId == _sheetTheme;
+            if (theme != null)
+            {
+                // not while another sheet theme is shown: that one is not the program's choice. A theme the user
+                // picked in the meantime is.
+                if (!sheetThemeShown)
+                {
+                    _modeBefore = themes.Mode;
+                    _lightBefore = themes.LightThemeId;
+                    _darkBefore = themes.DarkThemeId;
+                }
+                if (themes.ActiveThemeId != theme.Id)
+                    themes.Apply(theme.Id, persist: false);
+                _sheetTheme = theme.Id;
+                return;
+            }
+            if (sheetThemeShown)
+            {
+                // the mode last: choosing a theme can change it
+                themes.SetTheme(_lightBefore, persist: false);
+                themes.SetTheme(_darkBefore, persist: false);
+                themes.SetMode(_modeBefore, persist: false);
+            }
+            _sheetTheme = null;
         }
 
         /// <summary>
@@ -876,7 +920,12 @@ namespace RetroSchematic.Desktop
         private void OnNew(object? sender, RoutedEventArgs e) => NewSheet();
 
         private void OnNewForBus(object? sender, RoutedEventArgs e)
-            => NewSheet((sender as MenuItem)?.Tag as string == "nd-100" ? MachineBus.Nd100 : MachineBus.Nord10);
+            => NewSheet(((sender as MenuItem)?.Tag as string) switch
+            {
+                "nd-100" => MachineBus.Nd100,
+                "nd-500" => MachineBus.Nd500,
+                _ => MachineBus.Nord10,
+            });
 
         private async void OnOpen(object? sender, RoutedEventArgs e)
         {

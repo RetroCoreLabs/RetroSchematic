@@ -51,7 +51,7 @@ namespace RetroSchematic.Desktop.Controls
         public BusUsePanel(IBusUseHost host)
         {
             _host = host;
-            _bus.ItemsSource = new[] { "All buses", "ND-100 (plugs A, B, C)", "NORD-10 (edge fingers)" };
+            _bus.ItemsSource = new[] { "All buses", "ND-100 (plugs A, B, C)", "NORD-10 (edge fingers)", "ND-500 (plugs A, B, C, D)" };
             _bus.SelectedIndex = 0;
             _bus.SelectionChanged += OnBusPicked;
             _host.BindButton(_save, "ui.bus-use.save-report", OnSave);
@@ -218,7 +218,7 @@ namespace RetroSchematic.Desktop.Controls
             for (int i = 0; i < _all.Count; i++)
             {
                 BusSignalUse u = _all[i];
-                if ((pick == 1 && u.Bus != MachineBus.Nd100) || (pick == 2 && u.Bus != MachineBus.Nord10))
+                if ((pick == 1 && u.Bus != MachineBus.Nd100) || (pick == 2 && u.Bus != MachineBus.Nord10) || (pick == 3 && u.Bus != MachineBus.Nd500))
                     continue;
                 _shown.Add(u);
                 lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0,-6} {1,-12} {2,-22} {3,-12} {4}{5}",

@@ -99,7 +99,22 @@ namespace RetroSchematic.Recognition
         /// A model file cannot be read.
         /// </exception>
         public static AnalysisKey KeyFor(byte[] picture, int? dpi, BoardGrid board, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
-            => KeyFor(picture, dpi, board == BoardGrid.Nd100 ? "nd-100" : "nord-10", style, chipIds, modelsDir, threshold, findTurn);
+            => WithLetterNetwork(KeyFor(picture, dpi, board == BoardGrid.Nd100 ? "nd-100" : board == BoardGrid.Nd500 ? "nd-500" : "nord-10", style, chipIds, modelsDir, threshold, findTurn),
+                PageAnalyser.RangeOf(board), modelsDir);
+
+        // A board type with a letter network of its own (CodeRange.LetterNetwork): its file is one more
+        // model of the run, after the three every run has.
+        private static AnalysisKey WithLetterNetwork(AnalysisKey key, CodeRange range, string modelsDir)
+        {
+            if (range.LetterNetwork == null)
+                return key;
+            string file = PageAnalyser.LetterNetworkFile(range.LetterNetwork);
+            string[] models = new string[key.Models.Length + 1];
+            Array.Copy(key.Models, models, key.Models.Length);
+            models[^1] = file + ":" + Hash(File.ReadAllBytes(Path.Combine(modelsDir, file)));
+            key.Models = models;
+            return key;
+        }
 
         /// <summary>
         /// The key of a run that reads codes in a range from a board type file.
@@ -134,7 +149,7 @@ namespace RetroSchematic.Recognition
         public static AnalysisKey KeyFor(byte[] picture, int? dpi, CodeRange range, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
         {
             ArgumentNullException.ThrowIfNull(range);
-            return KeyFor(picture, dpi, range.ToString(), style, chipIds, modelsDir, threshold, findTurn);
+            return WithLetterNetwork(KeyFor(picture, dpi, range.ToString(), style, chipIds, modelsDir, threshold, findTurn), range, modelsDir);
         }
 
         private static AnalysisKey KeyFor(byte[] picture, int? dpi, string board, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)

@@ -35,8 +35,8 @@ namespace RetroSchematic.Model
         public string? Title { get; set; }
 
         /// <summary>
-        /// The ND machine the card plugs into: "NORD-10" or "ND-100". (The catalogue writes
-        /// "10" and "100"; an import turns them into these names.)
+        /// The ND machine the card plugs into: "NORD-10", "ND-100" or "ND-500". (The catalogue
+        /// writes "10", "100" and "500"; an import turns them into these names.)
         /// </summary>
         public string? NdSystem { get; set; }
 
@@ -321,6 +321,15 @@ namespace RetroSchematic.Model
         /// Where the photo came from, or null when not recorded.
         /// </summary>
         public DescriptionSource? Source { get; set; }
+
+        /// <summary>
+        /// The same picture in the ND PCB catalogue: the board's folder and the file name as the
+        /// catalogue writes them, such as "324306/324306-Component Side - PCB Version E.jpg", or
+        /// null for a photo that is not from the catalogue. The catalogue's web site keeps every
+        /// photo under this name (<see cref="PcbCatalogue.WebAddress"/>), so a copy of the card
+        /// that left the picture file out (the page for the web browser) can fetch it there.
+        /// </summary>
+        public string? CatalogueFile { get; set; }
 
         /// <summary>
         /// The board's four corners in this photo, in its pixels: top left, top right, bottom

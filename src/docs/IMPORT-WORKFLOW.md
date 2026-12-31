@@ -168,6 +168,12 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
   side by side" button next to Analyse page (MCP `find_side_by_side`) does it on a card already
   marked; on card 3094 it found the 14 chips beside 17H and 24H. A chip drawn on its own that the
   finder missed (16G on 3094) still needs the finder or a person.
-- Not built: page picking/turning/rendering in the app (steps 1-2),
+- Built 2026-12-30, in the command-line tool: steps 1 to 3. `retroschematic new-card <out.rsc>
+  <id> <nord-10|nd-100|nd-500|unknown> <title>` makes the card, and `retroschematic add-pages
+  <card> <drawing.pdf> [first-last]` draws the PDF's pages at 300 dpi into the card's
+  `-files/sources/` folder and lists them as original pages with the PDF's name and page. A page
+  with no colour is stored as a grey picture. The pages are stored as they lie in the PDF: a page
+  that lies on its side is not turned yet.
+- Not built: page picking and rendering in the window, and turning a page (steps 1-2),
   the review-round records, the "made by / checked in" fields, the finished states, the
   saved corrections and the retrain step.

@@ -45,6 +45,19 @@ namespace RetroSchematic.Browser
         Task<byte[]> FetchAsync(string relative);
 
         /// <summary>
+        /// Fetches a file from another web site by its full address: a board photo that this
+        /// page does not carry, from the ND PCB catalogue's site. The other site must allow this
+        /// page to read it; when it does not, the fetch fails and the page says so.
+        /// </summary>
+        /// <param name="address">
+        /// The file's full web address.
+        /// </param>
+        /// <returns>
+        /// The file's bytes.
+        /// </returns>
+        Task<byte[]> FetchWebAsync(string address);
+
+        /// <summary>
         /// Hands a text file to the person as a download.
         /// </summary>
         /// <param name="name">

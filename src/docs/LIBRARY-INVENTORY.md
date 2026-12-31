@@ -199,6 +199,51 @@ arithmetic 1-4 (5008, 5009, 5011, 5014), control I and II (5012, 5015), bus driv
 control 5017, prefetch 5018, trap 5019, control store RAM 5020, 8K CS RAM 5401, ND-500
 interface 3022, panel control 1981. Pages 84-182 and 220 of the ND-500 binder.
 
+## ND-500/2 CPU cards with a drawing file of their own (30 cards)
+
+Each of these boards has its drawing as a PDF of its own (scans by Jonny Oddene for Sintran
+Data), named after the board's part number, its print version and a running number. The pages
+are in the card files under `sheets/nd-500/` as original pages; nothing is read off them yet.
+Board number, card number and title are from the title block of the first drawing sheet of each
+file; the sheet counts are the PDF's pages by their shape (a drawing sheet lies on its side, a
+chip layout page stands), not yet each sheet's own "Page n of m". A drawing that names two
+board numbers in its title block is stored in both cards. "In the ND PCB catalogue" says
+whether the card also has board facts and photos.
+
+| Board (ID no.) | Card (print no.) | Title | Drawing files | Pages | In the ND PCB catalogue |
+|---|---|---|---|---|---|
+| 324306 | 5106 | SEQUENCER | ND-324306-E1 | 5 sheets and the chip layout | yes |
+| 324311 | 5111 | CONTROL 1 | ND-324311-F1 | 4 sheets | yes |
+| 324307 | 5107 | CONTROL 2 | ND-324307-C1, ND-324307-J1 (chip layout) | 5 sheets and the chip layout | yes |
+| 324203 | 5431 | SLICE | ND-324203-B1 (card B), ND-324203-B2 (card D) | 6 sheets, twice | yes |
+| 324308 | 5108 | SLICE | ND-324308-D1 | 5 sheets | no |
+| 324304 | 5104 | PREFETCH | ND-324304-D1 | 5 sheets and the chip layout | yes |
+| 324309 | 5109 | TRAP | ND-324309-C1, ND-324309-E1, ND-324309-S1 (chip layout) | 6 sheets, twice, and the chip layout | yes |
+| 324152 | 5008 | ARITH. 1 | ND-324152-E1 | 4 sheets and the chip layout | yes |
+| 324161 | 5008 | ARITH. 1/F | ND-324161-E1 | 4 sheets, twice | no |
+| 324162 | 5009 | ARITH. 2/F | ND-324162-F1 | 4 sheets | no |
+| 324153 | 5009 | ARITH. 2 | ND-324153-F1 | the chip layout only | yes |
+| 322511 and 324154 | 5011 | ARITH. 3 | ND-322511-C1 | 5 sheets | yes, both |
+| 322514 and 324155 | 5014 | ARITH. 4 | ND-324155-E1 | 5 sheets and the chip layout | yes, both |
+| 324201 and 324151 | 5401 | 8K CS RAM | ND-324151-C1 | 3 sheets | yes, both |
+| 324159 and 324202 | 5402 | 8K/16K CS RAM | ND-324159-A1 | 2 sheets | 324159 only |
+| 324312 | 5112 | MEMORY MANAGEMENT | ND-324312-K1, ND-324312-Q1 (chip layout) | 6 sheets and the chip layout | yes |
+| 324320 | 5120 | INSTRUCTION MEMORY MANAGEMENT | ND-324320-A1 | 6 sheets | yes |
+| 324310 | 5110 | CACHE CONTROL | ND-324310-E1, ND-324310-L1, ND-324310-W1 (chip layout) | 5 sheets, twice, and the chip layout | yes |
+| 324321 | 5121 | INSTRUCTION CACHE CONTROL | ND-324321-A1 | 5 sheets | yes |
+| 324305 | 5105 | CACHE MODULE | ND-324305-E1 | 6 sheets | no |
+| 324319 | 5119 | INSTRUCTION CACHE MODULE | ND-324319-A1 | 6 sheets | yes |
+| 324163 | 5105 | MEMORY CHANNEL DRIVER | ND-324163-B1 | 5 sheets | no |
+| 324165 | 5116 | MEMORY CHANNEL DRIVER | ND-324165-A1 | 5 sheets | yes |
+| 324167 | 5119 | INSTRUCTION MEMORY CHANNEL DRIVER | ND-324167-A1 | 5 sheets | no |
+| 324164 | 5110 | MEMORY CHANNEL CONTROL | ND-324164-L1 | 4 sheets | yes |
+| 324171 | 5121 | INSTRUCTION MEMORY CHANNEL CONTROL | ND-324171-A1 | 4 sheets | no |
+
+Seventeen more ND-500 boards of the ND PCB catalogue have a card file with board facts only
+(322501, 322504 to 322509, 322512, 322515, 322517 to 322519, 322522, 324170, 324303, 324316,
+324318). The catalogue's three second entries under one part number (the NEC CCIS editions of
+322514 and 322522, and 324319B) have no card file.
+
 ## NORD-1, NORD-2B, NORD-20
 
 - **NORD-1** (48 cards, sheet 2Axx = card number): bus memory, registers, arithmetic,

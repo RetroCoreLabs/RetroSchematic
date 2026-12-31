@@ -28,6 +28,13 @@ namespace RetroSchematic.Model
         /// </summary>
         public const string DocumentName = "ND PCB catalogue (pcb.json, scraped from norsk-data.com)";
 
+        /// <summary>
+        /// Where the catalogue's photos are on the web: the ND Library site keeps the catalogue's
+        /// own pcb.json and, under this address, one folder per board with its photos under the
+        /// file names the catalogue gives.
+        /// </summary>
+        public const string WebBase = "https://ndlib.hackercorp.no/pcb/";
+
         // "IDENT (position E1), ..." - the catalogue writes the row letter first
         private static readonly Regex s_position = new(@"\(position\s+([A-Z]{1,2})(\d{1,2})\)", RegexOptions.CultureInvariant);
 
@@ -181,20 +188,76 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// The web address of a catalogue photo: <see cref="WebBase"/>, then the folder and the
+        /// file name, each escaped on its own so a space or a bracket in a name stays one part.
+        /// </summary>
+        /// <param name="catalogueFile">
+        /// The photo's place in the catalogue, folder and file name with a forward slash between
+        /// (<see cref="BoardPhoto.CatalogueFile"/>).
+        /// </param>
+        /// <returns>
+        /// The address.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The text is not a folder and a file name (see <see cref="CatalogueFileProblem"/>).
+        /// </exception>
+        public static string WebAddress(string catalogueFile)
+        {
+            string? problem = CatalogueFileProblem(catalogueFile);
+            if (problem != null)
+                throw new ArgumentException(problem, nameof(catalogueFile));
+            string[] parts = catalogueFile.Split('/');
+            System.Text.StringBuilder sb = new(WebBase);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (i > 0)
+                    sb.Append('/');
+                sb.Append(Uri.EscapeDataString(parts[i]));
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Says what is wrong with a photo's place in the catalogue, or null when it is a folder
+        /// and a file name: two parts with one forward slash between, neither empty, "." or "..",
+        /// and no backslash.
+        /// </summary>
+        /// <param name="catalogueFile">
+        /// The text to check.
+        /// </param>
+        /// <returns>
+        /// The problem, or null.
+        /// </returns>
+        public static string? CatalogueFileProblem(string? catalogueFile)
+        {
+            if (string.IsNullOrEmpty(catalogueFile))
+                return "the catalogue file is empty";
+            int slash = catalogueFile.IndexOf('/', StringComparison.Ordinal);
+            if (slash < 0 || catalogueFile.IndexOf('/', slash + 1) >= 0 || catalogueFile.Contains('\\', StringComparison.Ordinal))
+                return "the catalogue file '" + catalogueFile + "' is not a folder and a file name with one forward slash between";
+            string folder = catalogueFile.Substring(0, slash);
+            string file = catalogueFile.Substring(slash + 1);
+            if (folder.Length == 0 || file.Length == 0 || folder == "." || folder == ".." || file == "." || file == "..")
+                return "the catalogue file '" + catalogueFile + "' needs a folder name and a file name";
+            return null;
+        }
+
+        /// <summary>
         /// The ND machine name for the catalogue's "ndSystem" code: "10" is NORD-10, "100" is
-        /// ND-100. Other machines are not sheet machines yet and give null.
+        /// ND-100, "500" is ND-500. Other machines are not sheet machines yet and give null.
         /// </summary>
         /// <param name="code">
         /// The catalogue's code.
         /// </param>
         /// <returns>
-        /// NORD-10, ND-100 or null.
+        /// NORD-10, ND-100, ND-500 or null.
         /// </returns>
         public static string? MachineName(string? code)
             => code switch
             {
                 "10" => "NORD-10",
                 "100" => "ND-100",
+                "500" => "ND-500",
                 _ => null,
             };
 
@@ -285,6 +348,7 @@ namespace RetroSchematic.Model
                     c.Photos.Add(new CataloguePhoto
                     {
                         Path = c.Folder == null ? Path.Combine(folder, file) : Path.Combine(folder, c.Folder, file),
+                        CatalogueFile = c.Folder == null ? null : c.Folder + "/" + file,
                         Side = type == "component_side" ? BoardSide.Component : BoardSide.Solder,
                         Version = Str(im, "version"),
                         Variant = Str(im, "variant"),
@@ -383,6 +447,12 @@ namespace RetroSchematic.Model
         /// The picture file on disk.
         /// </summary>
         public string Path { get; set; } = "";
+
+        /// <summary>
+        /// The board's folder and the file name as the catalogue writes them, with a forward
+        /// slash between, or null when the catalogue names no folder for the board.
+        /// </summary>
+        public string? CatalogueFile { get; set; }
 
         /// <summary>
         /// Which side it shows.

@@ -292,7 +292,7 @@ namespace RetroSchematic.Desktop
                 ids.UnionWith(_session.Editor.Catalog.Types());
             // the code range from the sheet's board type file, else the analyser's own for the bus
             CodeRange grid = BoardTemplate.CodeRangeOf(_session.Editor.Catalog?.Folder, _session.Editor.Root)
-                ?? PageAnalyser.RangeOf(_session.Editor.Root.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10);
+                ?? PageAnalyser.RangeOf(PageAnalyser.GridOf(_session.Editor.Root.Sheet.Bus));
             AnalysisKey key = StoredAnalysis.KeyFor(bytes, dpi, grid, null, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
             SourcePage page = _session.Editor.Root.Sources![source - 1];
             return new AnalysisJob(bytes, grid, ids, source, dpi, key, page.File, page.PdfPage, _session.Editor.Catalog);

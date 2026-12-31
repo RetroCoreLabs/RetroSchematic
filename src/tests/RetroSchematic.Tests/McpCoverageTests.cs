@@ -101,7 +101,9 @@ namespace RetroSchematic.Tests
             Assert.That(t.ListFamilies(), Does.Contain("NORD-10: 166 card file(s)"));
 
             string use = t.BusUseOf(null, "2A50");
-            Assert.That(use, Does.StartWith("200 card(s), "));
+            // 2026-12-30: 247, was 200 - the 47 ND-500 card files came in (30 boards with a drawing, 17 with board facts only)
+            Assert.That(use, Does.StartWith("247 card(s), "));
+            Assert.That(t.ListFamilies(), Does.Contain("ND-500: 47 card file(s)"));
             Assert.That(use, Does.Contain("\n2A50 "));
             Assert.That(use, Does.Not.Contain("\n3207 "));
             Assert.Throws<McpException>(() => t.BusUseOf(null, null, "vme"));

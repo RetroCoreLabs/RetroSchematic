@@ -45,7 +45,7 @@ namespace RetroSchematic.Mcp
         /// The source page (number in list_sources).
         /// </param>
         /// <param name="board">
-        /// Board grid: empty for the sheet's bus, else nord-10 or nd-100.
+        /// Board grid: empty for the sheet's bus, else nord-10, nd-100 or nd-500.
         /// </param>
         /// <param name="style">
         /// Drawing style: empty to let the page decide, else hand or cad.
@@ -381,9 +381,11 @@ namespace RetroSchematic.Mcp
                 return BoardGrid.Nd100;
             if (board == "nord-10")
                 return BoardGrid.Nord10;
+            if (board == "nd-500")
+                return BoardGrid.Nd500;
             if (!string.IsNullOrEmpty(board))
-                throw new McpException("board is nord-10, nd-100 or empty.");
-            return n.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10;
+                throw new McpException("board is nord-10, nd-100, nd-500 or empty.");
+            return PageAnalyser.GridOf(n.Sheet.Bus);
         }
 
         private static string Report(Netlist n, int source, PageAnalysis a)

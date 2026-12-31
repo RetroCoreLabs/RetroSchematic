@@ -137,7 +137,7 @@ namespace RetroSchematic.Render
                 }
                 else
                 {
-                    string name = PhotoName(entry, cp);
+                    string name = PhotoNameAmong(entry, cp);
                     string link;
                     if (hold)
                     {
@@ -157,6 +157,8 @@ namespace RetroSchematic.Render
                 p.Version = cp.Version;
                 p.Variant = cp.Variant;
                 p.Caption = cp.Caption;
+                // where the same picture is in the catalogue, also for a photo the card had already
+                p.CatalogueFile = cp.CatalogueFile;
                 p.Source = new DescriptionSource { Kind = SourceKind.Catalogue, Document = PcbCatalogue.DocumentName, Place = entry.Board.SourceUrl, Confidence = Confidence.Read, Quote = cp.Original == null ? null : "picture " + cp.Original + " on the board's page" };
             }
 
@@ -249,7 +251,7 @@ namespace RetroSchematic.Render
             Done();
             said.Insert(0, "Board facts imported from the catalogue entry " + (b.PartNumber ?? "?") + " (card " + (b.Number ?? "?") + ").\n");
             if (b.NdSystem == null && entry.CatalogueSystem != null)
-                said.Append("The catalogue's machine \"").Append(entry.CatalogueSystem).Append("\" is not NORD-10 or ND-100, so ndSystem is left empty.\n");
+                said.Append("The catalogue's machine \"").Append(entry.CatalogueSystem).Append("\" is not NORD-10, ND-100 or ND-500, so ndSystem is left empty.\n");
             return said.ToString();
         }
 
@@ -300,6 +302,21 @@ namespace RetroSchematic.Render
             said.Insert(0, "Board facts imported from the catalogue entry " + (b.PartNumber ?? "?") + " (card " + (b.Number ?? "?") + "); "
                 + links.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " photo(s) linked, none copied.\n");
             return said.ToString();
+        }
+
+        // The photo's name, made different when another photo of the same board would get the same one. The
+        // catalogue can hold two boards of one print version and variant (324159 has two "version A, IMS1423"
+        // pairs); each of those then also carries the name of its picture on the catalogue's page (nd-324159-A1).
+        private static string PhotoNameAmong(CatalogueEntry entry, CataloguePhoto photo)
+        {
+            string name = PhotoName(entry, photo);
+            bool shared = false;
+            for (int i = 0; i < entry.Photos.Count && !shared; i++)
+                shared = !ReferenceEquals(entry.Photos[i], photo) && string.Equals(PhotoName(entry, entry.Photos[i]), name, StringComparison.OrdinalIgnoreCase);
+            if (!shared || string.IsNullOrWhiteSpace(photo.Original))
+                return name;
+            string ext = Path.GetExtension(name);
+            return name.Substring(0, name.Length - ext.Length) + "-" + Safe(Path.GetFileNameWithoutExtension(photo.Original)) + ext;
         }
 
         /// <summary>

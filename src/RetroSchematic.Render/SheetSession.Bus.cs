@@ -45,7 +45,7 @@ namespace RetroSchematic.Render
             : null;
 
         /// <summary>
-        /// The bus as text for the title bar and the settings window: NORD-10, ND-100 or unknown bus.
+        /// The bus as text for the title bar and the settings window: NORD-10, ND-100, ND-500 or unknown bus.
         /// </summary>
         /// <param name="bus">
         /// The bus.
@@ -57,6 +57,7 @@ namespace RetroSchematic.Render
         {
             MachineBus.Nord10 => "NORD-10",
             MachineBus.Nd100 => "ND-100",
+            MachineBus.Nd500 => "ND-500",
             _ => "unknown bus",
         };
 

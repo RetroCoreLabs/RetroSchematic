@@ -1863,6 +1863,58 @@ namespace RetroSchematic.Desktop.Tests
             }
         }
 
+        // The page for the web browser is built without the board photos of the ND-500 cards. Each of those photos
+        // says where it is in the ND PCB catalogue, and the page fetches it from the catalogue's web site.
+        private const string CardSequencer = "nd-500/324306-5106-sequencer.rsc";
+        private const string SequencerPhoto = "sheets/nd-500/324306-5106-sequencer-files/photos/324306-component-side-B.jpg";
+        private const string SequencerPhotoOnTheWeb = "https://ndlib.hackercorp.no/pcb/324306/324306-Component%20Side%20-%20PCB%20Version%20B.jpg";
+
+        [AvaloniaTest]
+        public async Task APhotoThePageDoesNotCarry_IsFetchedFromTheCatalogueSite()
+        {
+            // entry 1 of the "show" picker is the drawing, 2 to 8 the seven original pages, 9 the first photo
+            FolderPageData data = new("?card=" + CardSequencer + "&show=9") { LeftOut = "/photos/" };
+            data.WebFiles[SequencerPhotoOnTheWeb] = Path.Combine(TestContext.CurrentContext.TestDirectory, SequencerPhoto);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(data.WebAsked, Is.EqualTo(new List<string> { SequencerPhotoOnTheWeb }), view.Status);
+                Assert.That(File.Exists(data.Root + "/" + SequencerPhoto), Is.True, view.Status);
+                Assert.That(view.Status, Does.Contain("324306-component-side-B.jpg: ").And.Contain(" pixels."), "the photo is shown");
+                // an original page is on the page's own site, and is never asked for anywhere else
+                Assert.That(File.Exists(data.Root + "/sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-01.png"), Is.False, "not shown yet, so not fetched");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task APhotoTheCatalogueSiteDoesNotHandOver_IsSaidPlainly()
+        {
+            // the other site refuses (it does not let this page read it, or it is down): no picture, and the status
+            // line names the photo and the address that was tried
+            FolderPageData data = new("?card=" + CardSequencer + "&show=9") { LeftOut = "/photos/" };
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(data.WebAsked, Is.EqualTo(new List<string> { SequencerPhotoOnTheWeb }), view.Status);
+                Assert.That(File.Exists(data.Root + "/" + SequencerPhoto), Is.False);
+                Assert.That(view.Status, Does.Contain("The photo 324306-component-side-B.jpg is not on this page, and it could not be fetched from the ND PCB catalogue's site ("
+                    + SequencerPhotoOnTheWeb + ")"), view.Status);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
         [AvaloniaTest]
         public async Task TheWholeCardView_ListsTheBlocks_AndATickFoldsOne()
         {
@@ -2002,12 +2054,31 @@ namespace RetroSchematic.Desktop.Tests
 
             public string DownloadText { get; private set; } = "";
 
+            // a file whose name under data/ has this text in it is not on the page's site (the page build left it out)
+            public string? LeftOut { get; init; }
+
+            // what the other web site hands over: full address to the file with the bytes
+            public Dictionary<string, string> WebFiles { get; } = new(System.StringComparer.Ordinal);
+
+            // every address asked for at another web site, in order
+            public List<string> WebAsked { get; } = new();
+
+            public Task<byte[]> FetchWebAsync(string address)
+            {
+                WebAsked.Add(address);
+                if (!WebFiles.TryGetValue(address, out string? file))
+                    return Task.FromException<byte[]>(new System.Net.Http.HttpRequestException("the other site did not hand the file over"));
+                return Task.FromResult(File.ReadAllBytes(file));
+            }
+
             public Task<byte[]> FetchAsync(string relative)
             {
                 if (relative == "cards.txt")
                     return Task.FromResult(_cards ??= Cards());
                 if (relative == "catalog.zip")
                     return Task.FromResult(_catalog ??= Catalog());
+                if (LeftOut != null && relative.Contains(LeftOut, StringComparison.Ordinal))
+                    return Task.FromException<byte[]>(new FileNotFoundException(relative + " is not on the page's site"));
                 // a file that is not there fails as a fetch of a missing file does: the page reports it
                 return Task.FromResult(File.ReadAllBytes(Path.Combine(Source, relative)));
             }

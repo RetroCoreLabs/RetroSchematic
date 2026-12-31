@@ -45,13 +45,13 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_board_info"), Description("Set the board facts (edit mode; undoable). JSON with any of (the ND PCB catalogue's own names): number (card number, 1050), partNumber (322049), title, ndSystem (NORD-10 or ND-100), group, description, printVersion, ecoVersion, printVersions [{print, eco, note}], specifications {size {widthMm, heightMm}, layers}, releaseDate, leds/straps/switches/connectors [{id, color, text}], chipset [{name, description, url}], sourceUrl, factSources {field: {kind, document, place, confidence, quote, note}}, note. The whole section is replaced; empty text removes it.")]
+        [McpServerTool(Name = "set_board_info"), Description("Set the board facts (edit mode; undoable). JSON with any of (the ND PCB catalogue's own names): number (card number, 1050), partNumber (322049), title, ndSystem (NORD-10, ND-100 or ND-500), group, description, printVersion, ecoVersion, printVersions [{print, eco, note}], specifications {size {widthMm, heightMm}, layers}, releaseDate, leds/straps/switches/connectors [{id, color, text}], chipset [{name, description, url}], sourceUrl, factSources {field: {kind, document, place, confidence, quote, note}}, note. The whole section is replaced; empty text removes it.")]
         public string SetBoardInfo([Description("The board section as JSON, e.g. {\"ndSystem\":\"NORD-10\",\"partNumber\":\"322049\"}")] string board)
             => Run(e =>
             {
                 BoardSection? b = string.IsNullOrWhiteSpace(board) ? null : Parse<BoardSection>(board);
-                if (b?.NdSystem != null && b.NdSystem != "NORD-10" && b.NdSystem != "ND-100")
-                    throw new McpException("ndSystem is NORD-10 or ND-100.");
+                if (b?.NdSystem != null && b.NdSystem != "NORD-10" && b.NdSystem != "ND-100" && b.NdSystem != "ND-500")
+                    throw new McpException("ndSystem is NORD-10, ND-100 or ND-500.");
                 e.SetBoard(b);
                 return b == null ? "Removed the board section." : "Set the board section.";
             });
@@ -71,7 +71,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "import_board_from_catalogue"), Description("Fill the board facts from the ND PCB catalogue (pcb.json, scraped from norsk-data.com; read only) (edit mode; one undo step). The board is found by part number (322049) or card number (1050); empty key uses the sheet's own partNumber, else number. Every fact filled records the catalogue and the board's web page as its source. The component- and solder-side photos are copied into the sheet (a .rsc: beside its photos, else SHEETNAME-files/photos/; a .rsx holds them) with version, variant (old/new) and caption; a photo the sheet already has is kept. The catalogue's switch text is added as a further source on the switch block it names (its 'position E1' is our 1E). links=true: no photo is copied; each is written as a web link in card.photoLinks instead (a card without our drawing, docs/CARD-LIBRARY.md).")]
+        [McpServerTool(Name = "import_board_from_catalogue"), Description("Fill the board facts from the ND PCB catalogue (pcb.json, scraped from norsk-data.com; read only) (edit mode; one undo step). The board is found by part number (322049) or card number (1050); empty key uses the sheet's own partNumber, else number. Every fact filled records the catalogue and the board's web page as its source. The component- and solder-side photos are copied into the sheet (a .rsc: beside its photos, else SHEETNAME-files/photos/; a .rsx holds them) with version, variant (old/new), caption and its place in the catalogue (catalogueFile: folder/file name, where the catalogue's web site keeps it); a photo the sheet already has is kept. The catalogue's switch text is added as a further source on the switch block it names (its 'position E1' is our 1E). links=true: no photo is copied; each is written as a web link in card.photoLinks instead (a card without our drawing, docs/CARD-LIBRARY.md).")]
         public string ImportBoardFromCatalogue(
             [Description("Full path of pcb.json")] string catalogue,
             [Description("Part number or card number; empty = the sheet's own")] string? key = null,
@@ -339,7 +339,7 @@ namespace RetroSchematic.Mcp
         {
             SheetEditor e = Open();
             Netlist n = e.Root;
-            string? id = n.Pcb?.Template ?? (n.Board?.NdSystem == "NORD-10" ? "nord10-card" : n.Board?.NdSystem == "ND-100" ? "nd100-card" : null);
+            string? id = BoardTemplate.IdForBoard(n);
             BoardTemplate? t;
             try
             {
@@ -383,7 +383,7 @@ namespace RetroSchematic.Mcp
         {
             SheetEditor e = Open();
             Netlist n = e.Root;
-            string? id = n.Pcb?.Template ?? (n.Board?.NdSystem == "NORD-10" ? "nord10-card" : n.Board?.NdSystem == "ND-100" ? "nd100-card" : null);
+            string? id = BoardTemplate.IdForBoard(n);
             BoardTemplate? t;
             try
             {

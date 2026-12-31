@@ -150,7 +150,7 @@ namespace RetroSchematic.Render
             string said;
             try
             {
-                string head = Sim.Bus == null || Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : "nord-10") + "\n" : "";
+                string head = Sim.Bus == null || Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : bus == MachineBus.Nd500 ? "nd-500" : "nord-10") + "\n" : "";
                 SimScriptResult r = RunSteps(head + script);
                 said = r.Steps + (r.Failures.Count > 0 ? "FAILED:\n" + string.Join("\n", r.Failures) : "");
                 // every limit broken so far is shown in the panel too, not only counted

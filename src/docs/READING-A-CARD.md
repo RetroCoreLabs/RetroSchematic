@@ -43,7 +43,8 @@ The reading method itself (symbols, subscripts, how to prove a chip type) is in 
 
 - [ ] Create `sheets/<machine>/<sheet>-<card-name>-<card-number>.rsc`
       (e.g. `sheets/nord-10/1050-sync-modem-buffer.rsc`), with the window (File > New
-      sheet) or the MCP tool `new_sheet`. Set `bus` to `nord-10` or `nd-100`: it picks the bus
+      sheet), the MCP tool `new_sheet` or `retroschematic new-card`. Set `bus` to `nord-10`,
+      `nd-100` or `nd-500`: it picks the bus
       signal and connector catalogues.
 - [ ] Render each drawing page to PNG at 300 dpi and put it in
       `sheets/<machine>/<sheet>-files/sources/` (e.g. `2A50-sync-modem-buffer-1050-p64.png`).

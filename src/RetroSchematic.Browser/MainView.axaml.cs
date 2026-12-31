@@ -574,11 +574,12 @@ namespace RetroSchematic.Browser
             PageTabs.Closed += OnPageTabClosed;
             ToolTip.SetTip(_busUse, "Bus use, all cards: every backplane signal each card uses and the chip pins it reaches. Fetches every card first");
             _busUse.Click += OnBusUse;
-            ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10 or the ND-100 bus");
+            ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10, the ND-100 or the ND-500");
             MenuFlyout newMenu = new();
             newMenu.Items.Add(ExportItem("New sheet", OnNewSheet));
             newMenu.Items.Add(ExportItem("New NORD-10 card", OnNewNord10));
             newMenu.Items.Add(ExportItem("New ND-100 card", OnNewNd100));
+            newMenu.Items.Add(ExportItem("New ND-500 card", OnNewNd500));
             _new.Flyout = newMenu;
             ToolTip.SetTip(_zoomIn, "Zoom in on the middle of the drawing or picture");
             ToolTip.SetTip(_zoomOut, "Zoom out from the middle of the drawing or picture");
@@ -1453,7 +1454,7 @@ namespace RetroSchematic.Browser
                     continue;
                 Status = "Fetching the card's pictures before saving: " + (i + 1).ToString(CultureInfo.InvariantCulture) + " of "
                     + files.Count.ToString(CultureInfo.InvariantCulture) + " ...";
-                await FetchToFileAsync(path);
+                await FetchToFileAsync(path, session);
             }
         }
 
@@ -2500,6 +2501,8 @@ namespace RetroSchematic.Browser
 
         private void OnNewNd100(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nd100));
 
+        private void OnNewNd500(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nd500));
+
         /// <summary>
         /// Starts a new, empty sheet and switches edit mode on, as the desktop program's File >
         /// New does. The sheet is the same (<see cref="SheetEditor.NewSheet"/>); here it gets a
@@ -3266,7 +3269,7 @@ namespace RetroSchematic.Browser
             path = path.Replace('\\', '/');
             Status = "Fetching " + file + " ...";
             Stopwatch watch = Stopwatch.StartNew();
-            long size = await FetchToFileAsync(path);
+            long size = await FetchToFileAsync(path, session);
             long fetched = watch.ElapsedMilliseconds;
 
             watch.Restart();
@@ -4101,16 +4104,61 @@ namespace RetroSchematic.Browser
 
         // Makes sure the file at a path under _root is in the in-memory files, fetching it from the
         // same place under data/ on the web server when it is not. Returns the file's size in bytes.
-        private async Task<long> FetchToFileAsync(string path)
+        //
+        // card: the card the file belongs to, when it is one of a card's pictures. The page does not carry every
+        // board photo (the ND-500 photos are left out of it: they would take it past the size a site may have).
+        // A photo that is not on the page's own site and that the card places in the ND PCB catalogue
+        // (photos[].catalogueFile) is fetched from the catalogue's web site instead. When that fails too, the
+        // error names both places: nothing is shown in the photo's place.
+        private async Task<long> FetchToFileAsync(string path, SheetSession? card = null)
         {
             if (File.Exists(path))
                 return new FileInfo(path).Length;
             if (!path.StartsWith(_root + "/", StringComparison.Ordinal))
                 throw new InvalidOperationException("The file " + path + " is outside the data this page can fetch.");
-            byte[] bytes = await FetchAsync(path.Substring(_root.Length + 1));
+            byte[] bytes;
+            try
+            {
+                bytes = await FetchAsync(path.Substring(_root.Length + 1));
+            }
+            catch (Exception ex) when (NotOnThisSite(ex) && CatalogueAddressOf(card, path) != null)
+            {
+                string address = CatalogueAddressOf(card, path)!;
+                try
+                {
+                    bytes = await _data.FetchWebAsync(address);
+                }
+                catch (Exception web) when (web is HttpRequestException || web is IOException)
+                {
+                    throw new IOException("The photo " + Path.GetFileName(path) + " is not on this page, and it could not be fetched from the ND PCB catalogue's site ("
+                        + address + "): " + web.Message, web);
+                }
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllBytes(path, bytes);
             return bytes.Length;
+        }
+
+        // A fetch that failed because the file is not there (a web server's 404, a missing file in a test's folder),
+        // not because the network or the server failed.
+        private static bool NotOnThisSite(Exception ex)
+            => ex is FileNotFoundException || ex is DirectoryNotFoundException
+                || (ex is HttpRequestException http && http.StatusCode == System.Net.HttpStatusCode.NotFound);
+
+        // The web address of a card's photo in the ND PCB catalogue, when the file at this path is a photo of the
+        // card and the card says where it is in the catalogue; else null.
+        private static string? CatalogueAddressOf(SheetSession? card, string path)
+        {
+            Netlist? n = card?.Editor.Root;
+            for (int i = 0; n?.Photos != null && i < n.Photos.Count; i++)
+            {
+                if (n.Photos[i].CatalogueFile == null)
+                    continue;
+                string? at = card!.Editor.Files.PathOf(n.Photos[i].File);
+                if (at != null && string.Equals(at.Replace('\\', '/'), path, StringComparison.Ordinal))
+                    return PcbCatalogue.WebAddress(n.Photos[i].CatalogueFile!);
+            }
+            return null;
         }
 
         // Fetches one file of the page's data (data/ on the web server).

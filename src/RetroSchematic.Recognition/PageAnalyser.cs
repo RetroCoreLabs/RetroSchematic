@@ -50,6 +50,10 @@ public sealed class PageAnalyser : IDisposable
     private static readonly string[] Look = { "O0", "I1", "S5", "Z2", "B8", "G6", "Q0", "D0" };
 
     private readonly LetterNet letters;
+
+    // the letter networks a board type asks for by name (CodeRange.LetterNetwork), loaded when first asked for
+    private readonly Dictionary<string, LetterNet> namedLetters = new Dictionary<string, LetterNet>(StringComparer.Ordinal);
+    private readonly string modelsFolder;
     private readonly SymbolDetector handDetector;
     private readonly SymbolDetector cadDetector;
     private readonly TypeNet types;
@@ -64,6 +68,7 @@ public sealed class PageAnalyser : IDisposable
     /// </param>
     public PageAnalyser(string modelsDir)
     {
+        modelsFolder = modelsDir;
         letters = new LetterNet(Path.Combine(modelsDir, "letters-A.onnx"));
         handDetector = new SymbolDetector(Path.Combine(modelsDir, "det-L3.onnx"));
         cadDetector = new SymbolDetector(Path.Combine(modelsDir, "det-A.onnx"));
@@ -125,12 +130,33 @@ public sealed class PageAnalyser : IDisposable
     public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null, ChipCatalog? catalog = null)
         => Analyse(source, RangeOf(board), chipIds, style, catalog);
 
-    // how much larger than the main reading the page is read for the parts list (Analyse)
-    private const double PartsListScale = 1.6;
+    /// <summary>
+    /// How much larger than the main reading the page is read for the parts list and other text
+    /// written in a smaller hand than the signal names (<see cref="WordsAtLargerScale"/>).
+    /// </summary>
+    public const double PartsListScale = 1.6;
+
+    /// <summary>
+    /// The board grid for a card's machine bus: ND-100 and ND-500 have their own, every other
+    /// bus (NORD-10 and not known) reads as a NORD-10 card, as it always has.
+    /// </summary>
+    /// <param name="bus">
+    /// The card's bus, or null when the card does not say.
+    /// </param>
+    /// <returns>
+    /// The board grid.
+    /// </returns>
+    public static BoardGrid GridOf(MachineBus? bus)
+        => bus switch
+        {
+            MachineBus.Nd100 => BoardGrid.Nd100,
+            MachineBus.Nd500 => BoardGrid.Nd500,
+            _ => BoardGrid.Nord10,
+        };
 
     /// <summary>
     /// The position-code range the analyser has always used for a board grid, when no board type
-    /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J.
+    /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J, ND-500 1-34 A-H.
     /// </summary>
     /// <param name="board">
     /// The board grid.
@@ -139,7 +165,12 @@ public sealed class PageAnalyser : IDisposable
     /// The range.
     /// </returns>
     public static CodeRange RangeOf(BoardGrid board)
-        => board == BoardGrid.Nd100 ? new CodeRange(1, 29, "ABCDEFGHJ") : new CodeRange(1, 19, "ABCDE");
+        => board switch
+        {
+            BoardGrid.Nd100 => new CodeRange(1, 29, "ABCDEFGHJ"),
+            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH") { StackedChips = true, LetterNetwork = "letters-B" },
+            _ => new CodeRange(1, 19, "ABCDE"),
+        };
 
     /// <summary>
     /// Analyses one page, reading position codes only in <paramref name="range"/> (the board
@@ -196,13 +227,14 @@ public sealed class PageAnalyser : IDisposable
 
         result.Scale = f;
         long t0 = sw.ElapsedMilliseconds;
-        int turn = FindTurn ? Turn(g) : 0;
+        LetterNet net = LettersFor(range);
+        int turn = FindTurn ? Turn(g, net) : 0;
         result.TurnMs = sw.ElapsedMilliseconds - t0;
         result.TurnCw = turn;
         GreyImage page = g.Rotate(turn);
 
         t0 = sw.ElapsedMilliseconds;
-        PageWork w = new PageWork(page, letters, range);
+        PageWork w = new PageWork(page, net, range);
         result.PiecesMs = sw.ElapsedMilliseconds - t0;
         PageStyle st = style ?? StyleOf(w);
         result.Style = st;
@@ -300,7 +332,7 @@ public sealed class PageAnalyser : IDisposable
         ArgumentNullException.ThrowIfNull(range);
         double f = scale * larger;
         GreyImage g = ImageOps.Scale(ImageOps.StretchContrast(source), f);
-        PageWork w = new PageWork(g, letters, range);
+        PageWork w = new PageWork(g, LettersFor(range), range);
         List<PageFind> words = w.WordFinds();
         for (int i = 0; i < words.Count; i++)
         {
@@ -322,6 +354,17 @@ public sealed class PageAnalyser : IDisposable
     public void Dispose()
     {
         letters.Dispose();
+        lock (namedLetters)
+        {
+            // a Dictionary cannot be walked by index
+            foreach (KeyValuePair<string, LetterNet> n in namedLetters)
+            {
+                n.Value.Dispose();
+            }
+
+            namedLetters.Clear();
+        }
+
         handDetector.Dispose();
         cadDetector.Dispose();
         types.Dispose();
@@ -483,7 +526,70 @@ public sealed class PageAnalyser : IDisposable
     /// <returns>
     /// 0, 90, 180 or 270.
     /// </returns>
-    internal int Turn(GreyImage g)
+    internal int Turn(GreyImage g) => Turn(g, letters);
+
+    /// <summary>
+    /// The file name of a letter network a board type names (<see cref="CodeRange.LetterNetwork"/>).
+    /// </summary>
+    /// <param name="name">
+    /// The name, such as <c>letters-B</c>.
+    /// </param>
+    /// <returns>
+    /// The file name, such as <c>letters-B.onnx</c>.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// The name has other characters than letters, digits and the minus sign.
+    /// </exception>
+    public static string LetterNetworkFile(string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        bool ok = name.Length > 0;
+        for (int i = 0; i < name.Length && ok; i++)
+        {
+            ok = char.IsAsciiLetterOrDigit(name[i]) || name[i] == '-';
+        }
+
+        if (!ok)
+        {
+            throw new ArgumentException("A letter network's name is letters, digits and the minus sign only: '" + name + "'.", nameof(name));
+        }
+
+        return name + ".onnx";
+    }
+
+    /// <summary>
+    /// The letter network for a board type's drawings: the one the type names, loaded from the models
+    /// folder when first asked for, or the program's first one.
+    /// </summary>
+    /// <exception cref="FileNotFoundException">
+    /// The named network's file is not in the models folder.
+    /// </exception>
+    private LetterNet LettersFor(CodeRange range)
+    {
+        if (range.LetterNetwork == null)
+        {
+            return letters;
+        }
+
+        lock (namedLetters)
+        {
+            if (!namedLetters.TryGetValue(range.LetterNetwork, out LetterNet? net))
+            {
+                string path = Path.Combine(modelsFolder, LetterNetworkFile(range.LetterNetwork));
+                if (!File.Exists(path))
+                {
+                    throw new FileNotFoundException("The letter network '" + range.LetterNetwork + "' the board type names is not in the models folder.", path);
+                }
+
+                net = new LetterNet(path);
+                namedLetters[range.LetterNetwork] = net;
+            }
+
+            return net;
+        }
+    }
+
+    private int Turn(GreyImage g, LetterNet net)
     {
         List<Blob> pcs0 = PageWork.LetterPieces(g);
         (int hp, int vp) = PairDirection(Every(pcs0, 3000));
@@ -491,8 +597,8 @@ public sealed class PageAnalyser : IDisposable
         int a = across ? 0 : 90;
         int b = across ? 180 : 270;
         // turn 0 is the page as it is, so its pieces are the ones just cut
-        double ca = TurnConfidence(g.Rotate(a), a == 0 ? pcs0 : null);
-        double cb = TurnConfidence(g.Rotate(b), null);
+        double ca = TurnConfidence(g.Rotate(a), a == 0 ? pcs0 : null, net);
+        double cb = TurnConfidence(g.Rotate(b), null, net);
         return cb > ca ? b : a;
     }
 
@@ -547,7 +653,7 @@ public sealed class PageAnalyser : IDisposable
         return (hp, vp);
     }
 
-    private double TurnConfidence(GreyImage g, List<Blob>? cut)
+    private double TurnConfidence(GreyImage g, List<Blob>? cut, LetterNet net)
     {
         List<Blob> pcs = Every(cut ?? PageWork.LetterPieces(g), 800);
         if (pcs.Count == 0)
@@ -561,7 +667,7 @@ public sealed class PageAnalyser : IDisposable
             cs.Add((pcs[i].X + (pcs[i].W / 2), pcs[i].Y + (pcs[i].H / 2)));
         }
 
-        float[] p = letters.Probabilities(g, cs);
+        float[] p = net.Probabilities(g, cs);
         int nc = LetterNet.Classes.Length;
         double sum = 0;
         for (int i = 0; i < pcs.Count; i++)
@@ -748,6 +854,7 @@ public sealed class PageAnalyser : IDisposable
         private readonly LetterNet net;
         private readonly int[] gridN;
         private readonly string gridL;
+        private readonly bool stacked;
         private readonly byte[] ink;
         private readonly byte[] txt;
         private readonly byte[] hl;
@@ -769,6 +876,7 @@ public sealed class PageAnalyser : IDisposable
             // FIX9: the board grid of this board type (numbers and letters from its board type file)
             gridN = Range(range.FirstNumber, range.LastNumber);
             gridL = range.Letters;
+            stacked = range.StackedChips;
 
             int w = page.Width;
             int h = page.Height;
@@ -958,6 +1066,11 @@ public sealed class PageAnalyser : IDisposable
                 }
             }
 
+            if (stacked)
+            {
+                chips = SplitStacks(chips, chipIds, codeBoxes);
+            }
+
             chips = OnePerSymbol(chips);
             gates = OnePerSymbol(gates);
 
@@ -987,6 +1100,162 @@ public sealed class PageAnalyser : IDisposable
             all.AddRange(keptGates);
             all.AddRange(rest);
             return all;
+        }
+
+        /// <summary>
+        /// On drawings that draw chips as stacks (<see cref="CodeRange.StackedChips"/>): each chip box of the
+        /// detector that lies on a column gives way to the chips the column is cut into
+        /// (<see cref="ChipStacks.Split"/>), each read for its own code and type. Several boxes on one
+        /// column give its chips once. A box that lies on no column stays as it is.
+        /// </summary>
+        private List<PageFind> SplitStacks(List<PageFind> chips, IReadOnlyCollection<string> chipIds, List<double[]> codeBoxes)
+        {
+            List<PageFind> result = new List<PageFind>(chips.Count * 2);
+            List<StackSection> seen = new List<StackSection>();
+            double letter = LetterSize(page);
+            for (int i = 0; i < chips.Count; i++)
+            {
+                PageFind c = chips[i];
+                List<StackSection>? parts = ChipStacks.Split(ink, page.Width, page.Height, c.X, c.Y, c.Width, c.Height, letter);
+                if (parts == null)
+                {
+                    result.Add(c);
+                    continue;
+                }
+
+                for (int k = 0; k < parts.Count; k++)
+                {
+                    StackSection s = parts[k];
+                    bool had = false;
+                    for (int j = 0; j < seen.Count && !had; j++)
+                    {
+                        had = Math.Abs(seen[j].X - s.X) <= 6 && Math.Abs(seen[j].Y - s.Y) <= 6
+                            && Math.Abs(seen[j].Width - s.Width) <= 8 && Math.Abs(seen[j].Height - s.Height) <= 8;
+                    }
+
+                    if (had)
+                    {
+                        continue;
+                    }
+
+                    seen.Add(s);
+                    PageFind p = new PageFind { Kind = "chip", X = s.X, Y = s.Y, Width = s.Width, Height = s.Height, Score = c.Score };
+                    (string raw, string? typ) = TypeOf(p, chipIds);
+                    p.TypeText = raw;
+                    p.TypeId = typ;
+                    // the code written across the inside of the part wins; a chip that stands alone has
+                    // its code over its box, where the code boxes of the detector are tried
+                    if (!SetCodeWrittenInside(p, letter))
+                    {
+                        SetCode(p, codeBoxes);
+                    }
+
+                    result.Add(p);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Reads the position code written across the inside of one part of a chip column ("26A", its
+        /// digits and letter often touching). The rows of the part where the writing fills a good share of
+        /// the inner width are taken as bands, each band of about one letter's height is read with the
+        /// sliding window (<see cref="Slide"/>), and the surest reading above the code floor is set.
+        /// </summary>
+        /// <returns>
+        /// True when a code was set.
+        /// </returns>
+        private bool SetCodeWrittenInside(PageFind p, double letter)
+        {
+            int w = page.Width;
+            int x0 = p.X + 6;
+            int x1 = p.X + p.Width - 7;
+            int y0 = p.Y + 4;
+            int y1 = p.Y + p.Height - 5;
+            int inner = x1 - x0 + 1;
+            if (inner < 16 || y1 <= y0)
+            {
+                return false;
+            }
+
+            string? best = null;
+            double bestSc = double.NegativeInfinity;
+            int from = -1;
+            for (int r = y0; r <= y1 + 1; r++)
+            {
+                int n = 0;
+                if (r <= y1)
+                {
+                    int at = r * w;
+                    for (int cx = x0; cx <= x1; cx++)
+                    {
+                        if (ink[at + cx] != 0)
+                        {
+                            n++;
+                        }
+                    }
+                }
+
+                // a row of the code: ink over a quarter of the inner width or more (a pin name at one
+                // side, or the slanted line of a driver, fills less)
+                if (n >= 0.25 * inner)
+                {
+                    if (from < 0)
+                    {
+                        from = r;
+                    }
+
+                    continue;
+                }
+
+                if (from < 0)
+                {
+                    continue;
+                }
+
+                int bandH = r - from;
+                int top = from;
+                from = -1;
+                if (bandH < 0.6 * letter || bandH > 1.8 * letter)
+                {
+                    continue;
+                }
+
+                // the band's writing from its first to its last inked column
+                int bx0 = int.MaxValue;
+                int bx1 = int.MinValue;
+                for (int cx = x0; cx <= x1; cx++)
+                {
+                    bool any = false;
+                    for (int rr = top; rr < top + bandH && !any; rr++)
+                    {
+                        any = ink[(rr * w) + cx] != 0;
+                    }
+
+                    if (any)
+                    {
+                        bx0 = Math.Min(bx0, cx);
+                        bx1 = Math.Max(bx1, cx);
+                    }
+                }
+
+                (string? code, double sc) = Slide(new double[] { bx0, top, bx1 - bx0 + 1, bandH });
+                if (code != null && sc > bestSc)
+                {
+                    best = code;
+                    bestSc = sc;
+                }
+            }
+
+            if (best == null || bestSc <= CodeFloor)
+            {
+                return false;
+            }
+
+            p.Code = best;
+            p.CodeScore = Math.Round(bestSc, 3);
+            return true;
         }
 
         private static bool IsCell(PageFind b, List<PageFind> bigc)

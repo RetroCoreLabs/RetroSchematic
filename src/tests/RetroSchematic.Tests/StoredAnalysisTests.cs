@@ -67,9 +67,20 @@ namespace RetroSchematic.Tests
         // as the same box as another type (models/types-B-alike.txt: 8123 and 74157) is never
         // taken from the network. The symbol finder det-L3.onnx is round R001 from the same day;
         // its file is in the stored key by its own hash (StoredAnalysis.ModelFiles)
-        private const string AnalyserSourceHash = "aabaa8a49cc5f493a98495a9f724f8cf1f0c567baff0dbac255940e4e6a7e9b5";
+        // 2026-12-30 (version stays 10): the ND-500 board grid was added (BoardGrid.Nd500, numbers
+        // 1-34 and letters A-H, and PageAnalyser.GridOf, which picks the grid from the card's bus).
+        // A NORD-10 or ND-100 page is read exactly as before, and no ND-500 page had a stored
+        // reading, so nothing stored can differ from a new run
+        // 2026-12-30 (version stays 10): columns of chips are split into their chips, and the code
+        // written in each part is read (ChipStacks.cs, now one of the sources; PageWork.SplitStacks),
+        // only for a board type marked stackedChips, which is the ND-500 type alone. A NORD-10 or
+        // ND-100 page takes none of the new steps, and still no ND-500 page has a stored reading
+        // 2026-12-31 (version stays 10): a board type can name its letter network (letters-B for the
+        // ND-500 type; PageAnalyser.LettersFor), and a stored reading's key then holds that file too.
+        // Six NORD-10 and ND-100 pages were read before and after and gave the same finds
+        private const string AnalyserSourceHash = "bf8d138851ca356889598313c9fd8fc60de23f9462cd0236cb913062774ee593";
 
-        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs" };
+        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs", "ChipStacks.cs" };
 
         private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");

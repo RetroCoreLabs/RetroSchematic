@@ -71,6 +71,19 @@ namespace RetroSchematic.Model
         public string? CodeLetters { get; set; }
 
         /// <summary>
+        /// True when the drawings of this board type draw chips on neighbouring bits as one tall
+        /// column cut into one part per chip (<see cref="CodeRange.StackedChips"/>).
+        /// </summary>
+        public bool StackedChips { get; set; }
+
+        /// <summary>
+        /// The letter network the page reader uses on this board type's drawings, as the name of its
+        /// file in the models folder without the ending (such as <c>letters-B</c>); null for the
+        /// program's first letter network (<see cref="CodeRange.LetterNetwork"/>).
+        /// </summary>
+        public string? LetterNetwork { get; set; }
+
+        /// <summary>
         /// What is known about the rows, in words.
         /// </summary>
         public string? RowsNote { get; set; }
@@ -197,7 +210,32 @@ namespace RetroSchematic.Model
                 letters = CodeLetters ?? "";
             if (first > last || letters.Length == 0)
                 return null;
-            return new CodeRange(first, last, letters);
+            return new CodeRange(first, last, letters) { StackedChips = StackedChips, LetterNetwork = LetterNetwork };
+        }
+
+        /// <summary>
+        /// The board type id a sheet names itself: its pcb section's template, else the standard
+        /// card of its board's ND machine. The bus is not asked (<see cref="IdFor"/> does that).
+        /// </summary>
+        /// <param name="n">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// The id, such as "nd500-card", or null when the sheet names no board type and its board
+        /// facts name no machine with a standard card.
+        /// </returns>
+        public static string? IdForBoard(Netlist n)
+        {
+            ArgumentNullException.ThrowIfNull(n);
+            if (n.Pcb?.Template != null)
+                return n.Pcb.Template;
+            return n.Board?.NdSystem switch
+            {
+                "NORD-10" => "nord10-card",
+                "ND-100" => "nd100-card",
+                "ND-500" => "nd500-card",
+                _ => null,
+            };
         }
 
         /// <summary>
@@ -213,13 +251,16 @@ namespace RetroSchematic.Model
         public static string? IdFor(Netlist n)
         {
             ArgumentNullException.ThrowIfNull(n);
-            if (n.Pcb?.Template != null)
-                return n.Pcb.Template;
-            if (n.Board?.NdSystem == "NORD-10")
-                return "nord10-card";
-            if (n.Board?.NdSystem == "ND-100")
-                return "nd100-card";
-            return n.Sheet.Bus == MachineBus.Nd100 ? "nd100-card" : n.Sheet.Bus == MachineBus.Nord10 ? "nord10-card" : null;
+            string? id = IdForBoard(n);
+            if (id != null)
+                return id;
+            return n.Sheet.Bus switch
+            {
+                MachineBus.Nd100 => "nd100-card",
+                MachineBus.Nord10 => "nord10-card",
+                MachineBus.Nd500 => "nd500-card",
+                _ => null,
+            };
         }
 
         /// <summary>
@@ -362,6 +403,22 @@ namespace RetroSchematic.Model
     /// </param>
     public sealed record CodeRange(int FirstNumber, int LastNumber, string Letters)
     {
+        /// <summary>
+        /// True when the drawings of this board type draw chips on neighbouring bits as one tall
+        /// column cut into one part per chip (the ND-500 drawings: 33A, 33B, 33C and 33D as one
+        /// column with the type once at its foot). The page reader then splits such a column
+        /// into its chips.
+        /// </summary>
+        public bool StackedChips { get; init; }
+
+        /// <summary>
+        /// The letter network the page reader uses for these drawings: the name of its file in the
+        /// models folder without the ending (such as <c>letters-B</c>, taught the hand of the ND-500
+        /// drawings), or null for the program's first letter network. Letters, digits and the minus
+        /// sign only.
+        /// </summary>
+        public string? LetterNetwork { get; init; }
+
         /// <summary>
         /// The range as text, such as "1-35 ABCDEFGHJ".
         /// </summary>

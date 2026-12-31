@@ -55,7 +55,7 @@ namespace RetroSchematic.Desktop.Controls
         /// The board type's name, or null when the card names none and its machine has no standard card.
         /// </returns>
         public static string? TemplateId(Netlist n)
-            => n.Pcb?.Template ?? (n.Board?.NdSystem == "NORD-10" ? "nord10-card" : n.Board?.NdSystem == "ND-100" ? "nd100-card" : null);
+            => BoardTemplate.IdForBoard(n);
 
         /// <summary>
         /// Why a card's photos get no chip boxes: it has no board type, or the board type has no
@@ -222,7 +222,8 @@ namespace RetroSchematic.Desktop.Controls
             List<GridRow> start = new();
             if (template == null || n == null)
                 return start;
-            string letters = n.Sheet.Bus == MachineBus.Nd100 ? "ABCDEFGHJ" : "ABCDE";
+            // the letters of the card's machine, from the one place that knows them (ND-500: A-H)
+            string letters = RetroSchematic.Recognition.PageAnalyser.RangeOf(RetroSchematic.Recognition.PageAnalyser.GridOf(n.Sheet.Bus)).Letters;
             // first choice: rows suggested from the drawing's chip codes and the photo chips (Ronny, 2026-12-11)
             List<GridRow>? suggested = SuggestedRows(n, template, frontPhoto, frontCorners, frontScale, letters, out string why);
             if (suggested != null)

@@ -44,7 +44,7 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// The machine family as written in the file's <c>sheet.machine</c> field ("NORD-10",
-        /// "ND-100"; "ND-500" once such cards are added). A file without one is listed as
+        /// "ND-100", "ND-500"). A file without one is listed as
         /// "Not known".
         /// </summary>
         public string Family { get; init; } = "";

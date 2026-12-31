@@ -44,16 +44,16 @@ namespace RetroSchematic.Mcp
         /// Names the bus the card sits on.
         /// </summary>
         /// <param name="bus">
-        /// nd-100 or nord-10.
+        /// nd-100, nord-10 or nd-500.
         /// </param>
         /// <returns>
         /// What was chosen, its line groups and named actions.
         /// </returns>
-        [McpServerTool(Name = "sim_bus"), Description("Name the bus the simulated card sits on: 'nd-100' (also ND-110, ND-120) or 'nord-10'. It picks the bus catalogue (pin and signal names differ). A bus that is not the sheet's bus field is refused. After it, script steps may use line groups (set BD = 0x1234, set BA = 0o40, read BD, expect BD = 5), strobes (pulse IOXE 500 ns) and bus signal names for the card's backplane pins; iox write/read play the IOX cycle the catalogue writes down (NORD-10 from ND-06.004.01, ND-100 from ND-06.016.01). Allowed read-only.")]
-        public string SimBus([Description("nd-100 or nord-10")] string bus)
+        [McpServerTool(Name = "sim_bus"), Description("Name the bus the simulated card sits on: 'nd-100' (also ND-110, ND-120), 'nord-10' or 'nd-500' (refused until a signal catalogue for the ND-500 CPU crate is written). It picks the bus catalogue (pin and signal names differ). A bus that is not the sheet's bus field is refused. After it, script steps may use line groups (set BD = 0x1234, set BA = 0o40, read BD, expect BD = 5), strobes (pulse IOXE 500 ns) and bus signal names for the card's backplane pins; iox write/read play the IOX cycle the catalogue writes down (NORD-10 from ND-06.004.01, ND-100 from ND-06.016.01). Allowed read-only.")]
+        public string SimBus([Description("nd-100, nord-10 or nd-500")] string bus)
         {
             if (!Model.SimBus.TryParseBus(bus, out MachineBus b))
-                throw new McpException("The bus is nd-100 or nord-10, not " + bus + ".");
+                throw new McpException("The bus is nd-100, nord-10 or nd-500, not " + bus + ".");
             LogicSim s = Sim();
             try
             {
