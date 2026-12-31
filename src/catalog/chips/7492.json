@@ -1,0 +1,407 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "7492",
+  "family": "74",
+  "title": "Divide-by-twelve counter",
+  "alsoNamed": [
+    {
+      "name": "7492A",
+      "source": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, page 7-72: the sheet this file is written from is the one for the SN7492A",
+      "text": "The book lists no plain SN7492, so every figure in this file is the A part."
+    }
+  ],
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 7 (MSI/LSI data sheets)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-71 to 7-76 (PDF pages 71-75)",
+      "familyUsed": "SN7492A (the 1976 book lists only the A version of the plain 74 part)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "B",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of the divide-by-six section"
+    },
+    {
+      "pin": 2,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 3,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 4,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 5,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 6,
+      "name": "R0(1)",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "12",
+        "11",
+        "9",
+        "8"
+      ],
+      "text": "reset input 1: with R0(1) and R0(2) both high QA-QD go low; with either low the counter counts (reset/count function table, page 7-73)"
+    },
+    {
+      "pin": 7,
+      "name": "R0(2)",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "12",
+        "11",
+        "9",
+        "8"
+      ],
+      "text": "reset input 2: with R0(1) and R0(2) both high QA-QD go low; with either low the counter counts (reset/count function table, page 7-73)"
+    },
+    {
+      "pin": 8,
+      "name": "QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "last output of the divide-by-six section: high for three of its six counts (count sequence, page 7-73)"
+    },
+    {
+      "pin": 9,
+      "name": "QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "second output of the divide-by-six section (page 7-73)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "first output of the divide-by-six section (clocked by B; page 7-73)"
+    },
+    {
+      "pin": 12,
+      "name": "QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-two section (clocked by A); joined to input B for the divide-by-twelve count (note C, page 7-73)"
+    },
+    {
+      "pin": 13,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 14,
+      "name": "A",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of the divide-by-two section"
+    }
+  ],
+  "functions": [
+    {
+      "output": "12",
+      "formula": "QA = stateA",
+      "text": "Divide-by-two stage, clocked by input A."
+    },
+    {
+      "output": "11",
+      "formula": "QB = stateB",
+      "text": "First bit of the divide-by-six section, clocked by input B."
+    },
+    {
+      "output": "9",
+      "formula": "QC = stateC",
+      "text": "Second bit of the divide-by-six section."
+    },
+    {
+      "output": "8",
+      "formula": "QD = stateD",
+      "text": "Third bit of the divide-by-six section."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "falling edge of A (QA) and of B (QB, QC, QD)",
+    "rules": [
+      "R0(1) and R0(2) both high: QD QC QB QA = 0000 at once",
+      "Otherwise: count",
+      "QA toggles on each falling edge of A",
+      "QD QC QB go 000, 001, 010, 100, 101, 110 and back to 000 (divide by six) on falling edges of B",
+      "With QA connected to B and pulses on A: QD QC QB QA go 0000, 0001, 0010, 0011, 0100, 0101, 1000, 1001, 1010, 1011, 1100, 1101 (twelve counts; the code is not plain binary)"
+    ]
+  },
+  "timing": [
+    {
+      "from": "A",
+      "to": "QA",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 16,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "A",
+      "to": "QA",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "A",
+      "to": "QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 32,
+      "maxNs": 48,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, QA connected to B"
+    },
+    {
+      "from": "A",
+      "to": "QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 34,
+      "maxNs": 50,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, QA connected to B"
+    },
+    {
+      "from": "B",
+      "to": "QB",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 16,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QB",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 21,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QC",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 16,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 21,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 32,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 23,
+      "maxNs": 35,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "R0(1),R0(2)",
+      "to": "QA,QB,QC,QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 26,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulse width",
+      "pin": "A",
+      "ref": null,
+      "minNs": 15
+    },
+    {
+      "what": "pulse width",
+      "pin": "B",
+      "ref": null,
+      "minNs": 30
+    },
+    {
+      "what": "pulse width",
+      "pin": "R0(1),R0(2)",
+      "ref": null,
+      "minNs": 15
+    },
+    {
+      "what": "setup (reset inactive-state)",
+      "pin": "R0",
+      "ref": "A,B",
+      "minNs": 25
+    },
+    {
+      "what": "max clock frequency",
+      "pin": "A",
+      "ref": null,
+      "minNs": null,
+      "minMHz": 32,
+      "typMHz": 42
+    },
+    {
+      "what": "max clock frequency",
+      "pin": "B",
+      "ref": null,
+      "minNs": null,
+      "minMHz": 16,
+      "typMHz": null
+    }
+  ],
+  "electrical": {
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": -0.8,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "unknown": [],
+  "notes": "Edge: the block diagram draws master-slave flip-flops with an inverted clock on A and B; the outputs change on the high-to-low transition. The datasheet gives no minimum propagation delays; the path-delay function uses 0 ns for the minimum.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FA",
+        "kind": "counter",
+        "next": "FA = NOT FA",
+        "clock": {
+          "pin": "A",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "R0(1) AND R0(2)",
+            "value": "0"
+          }
+        ],
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers (reset/count function table)"
+      },
+      {
+        "name": "FB",
+        "kind": "counter",
+        "next": "FB = NOT FB AND NOT FC",
+        "clock": {
+          "pin": "B",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "R0(1) AND R0(2)",
+            "value": "0"
+          }
+        ],
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers ('92A block diagram: J of QB is the inverse of QC, K high; count sequence)"
+      },
+      {
+        "name": "FC",
+        "kind": "counter",
+        "next": "FC = FB AND NOT FC",
+        "clock": {
+          "pin": "B",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "R0(1) AND R0(2)",
+            "value": "0"
+          }
+        ],
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers ('92A block diagram: J of QC is QB, K high; count sequence)"
+      },
+      {
+        "name": "FD",
+        "kind": "counter",
+        "next": "FD = NOT FD",
+        "clock": {
+          "when": "FC",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "R0(1) AND R0(2)",
+            "value": "0"
+          }
+        ],
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers ('92A block diagram: QD is clocked by QC; count sequence)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "QA",
+        "formula": "QA = FA",
+        "type": "totem-pole",
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QB",
+        "formula": "QB = FB",
+        "type": "totem-pole",
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QC",
+        "formula": "QC = FC",
+        "type": "totem-pole",
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QD",
+        "formula": "QD = FD",
+        "type": "totem-pole",
+        "source": "7-71 to 7-76 (PDF pages 71-75) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}
