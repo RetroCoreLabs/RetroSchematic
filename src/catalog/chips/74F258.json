@@ -1,0 +1,379 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F258",
+  "family": "74F",
+  "title": "Quad 2-input multiplexer with 3-state outputs, inverting",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F258 Quad 2-Input Multiplexer With 3-State Outputs",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-174 (connection diagram, pin names, fan-out), 4-175 (truth table, logic equations, logic diagram), 4-176 (DC and AC characteristics) (PDF pages 219, 220, 221)",
+      "familyUsed": "74F258"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1985), section 3, Ratings, Specifications and Waveforms: unit loads and 54F/74F DC Family Characteristics",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "3-3, 3-10 (PDF pages 36, 43)",
+      "familyUsed": "74F258"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "S",
+      "role": "input",
+      "text": "common data select input: low selects the I0 inputs, high the I1 inputs (page 4-175)"
+    },
+    {
+      "pin": 15,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "7",
+        "9",
+        "12"
+      ],
+      "whenInactive": "float",
+      "text": "3-state output enable input, active low; while it is high the outputs are in the high impedance state (truth table, page 4-175)"
+    },
+    {
+      "pin": 2,
+      "name": "I0a",
+      "role": "input",
+      "text": "data input from source 0 of section a, selected while S is low"
+    },
+    {
+      "pin": 3,
+      "name": "I1a",
+      "role": "input",
+      "text": "data input from source 1 of section a, selected while S is high"
+    },
+    {
+      "pin": 4,
+      "name": "Za",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "15"
+      ],
+      "text": "3-state inverting data output of section a: the complement of the input picked by S; high impedance while OE is high (truth table, page 4-175)"
+    },
+    {
+      "pin": 5,
+      "name": "I0b",
+      "role": "input",
+      "text": "data input from source 0 of section b, selected while S is low"
+    },
+    {
+      "pin": 6,
+      "name": "I1b",
+      "role": "input",
+      "text": "data input from source 1 of section b, selected while S is high"
+    },
+    {
+      "pin": 7,
+      "name": "Zb",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "15"
+      ],
+      "text": "3-state inverting data output of section b: the complement of the input picked by S; high impedance while OE is high (truth table, page 4-175)"
+    },
+    {
+      "pin": 14,
+      "name": "I0c",
+      "role": "input",
+      "text": "data input from source 0 of section c, selected while S is low"
+    },
+    {
+      "pin": 13,
+      "name": "I1c",
+      "role": "input",
+      "text": "data input from source 1 of section c, selected while S is high"
+    },
+    {
+      "pin": 12,
+      "name": "Zc",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "15"
+      ],
+      "text": "3-state inverting data output of section c: the complement of the input picked by S; high impedance while OE is high (truth table, page 4-175)"
+    },
+    {
+      "pin": 11,
+      "name": "I0d",
+      "role": "input",
+      "text": "data input from source 0 of section d, selected while S is low"
+    },
+    {
+      "pin": 10,
+      "name": "I1d",
+      "role": "input",
+      "text": "data input from source 1 of section d, selected while S is high"
+    },
+    {
+      "pin": 9,
+      "name": "Zd",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "15"
+      ],
+      "text": "3-state inverting data output of section d: the complement of the input picked by S; high impedance while OE is high (truth table, page 4-175)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4",
+      "formula": "/Za = NOT ((I1a AND S) OR (I0a AND S'))",
+      "text": "While OE is low, Za is the complement of I0a when S is low and of I1a when S is high; OE high puts it in the high impedance state."
+    },
+    {
+      "output": "7",
+      "formula": "/Zb = NOT ((I1b AND S) OR (I0b AND S'))",
+      "text": "While OE is low, Zb is the complement of I0b when S is low and of I1b when S is high; OE high puts it in the high impedance state."
+    },
+    {
+      "output": "12",
+      "formula": "/Zc = NOT ((I1c AND S) OR (I0c AND S'))",
+      "text": "While OE is low, Zc is the complement of I0c when S is low and of I1c when S is high; OE high puts it in the high impedance state."
+    },
+    {
+      "output": "9",
+      "formula": "/Zd = NOT ((I1d AND S) OR (I0d AND S'))",
+      "text": "While OE is low, Zd is the complement of I0d when S is low and of I1d when S is high; OE high puts it in the high impedance state."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -3,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Page 4-174 gives loading in unit loads (U.L.) HIGH/LOW: every input 0.5/0.375, outputs 75/15 (12.5). Page 3-3 defines the unit load as 40 uA HIGH and 1.6 mA LOW and says FAST 3-state outputs specify IOH at 3.0 mA (75 U.L.) and IOL at 24 mA (15 U.L.) for the commercial temperature range, 20 mA (12.5 U.L.) for the military range; a single load input is 20 uA / 0.6 mA. Page 3-10: 3-state output VOL 0.5 V max at IOL 24 mA (commercial), VOH 2.7 V min at IOH -1 mA and at -3 mA (commercial). Supply current (page 4-176), typ/max mA at VCC max: ICCH 6.2/9.5, ICCL 15.1/23, ICCZ 11.3/17."
+  },
+  "timing": [
+    {
+      "from": "I0a, I1a",
+      "to": "/Za",
+      "edge": "PLH",
+      "minNs": 1.5,
+      "typNs": 4.0,
+      "maxNs": 5.3,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0a, I1a",
+      "to": "/Za",
+      "edge": "PHL",
+      "minNs": 1.5,
+      "typNs": 3.5,
+      "maxNs": 4.7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0b, I1b",
+      "to": "/Zb",
+      "edge": "PLH",
+      "minNs": 1.5,
+      "typNs": 4.0,
+      "maxNs": 5.3,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0b, I1b",
+      "to": "/Zb",
+      "edge": "PHL",
+      "minNs": 1.5,
+      "typNs": 3.5,
+      "maxNs": 4.7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0c, I1c",
+      "to": "/Zc",
+      "edge": "PLH",
+      "minNs": 1.5,
+      "typNs": 4.0,
+      "maxNs": 5.3,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0c, I1c",
+      "to": "/Zc",
+      "edge": "PHL",
+      "minNs": 1.5,
+      "typNs": 3.5,
+      "maxNs": 4.7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0d, I1d",
+      "to": "/Zd",
+      "edge": "PLH",
+      "minNs": 1.5,
+      "typNs": 4.0,
+      "maxNs": 5.3,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0d, I1d",
+      "to": "/Zd",
+      "edge": "PHL",
+      "minNs": 1.5,
+      "typNs": 3.5,
+      "maxNs": 4.7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "S",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PLH",
+      "minNs": 4.0,
+      "typNs": 6.5,
+      "maxNs": 8.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "S",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PHL",
+      "minNs": 4.0,
+      "typNs": 7.3,
+      "maxNs": 9.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PZH",
+      "minNs": 3.0,
+      "typNs": 5.9,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PZL",
+      "minNs": 3.0,
+      "typNs": 5.5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PHZ",
+      "minNs": 2.0,
+      "typNs": 4.3,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "/Za, /Zb, /Zc, /Zd",
+      "edge": "PLZ",
+      "minNs": 2.0,
+      "typNs": 4.5,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The load resistor and the waveforms of the delay, enable and disable measurements: the AC table names only CL 50 pF and points to figures in section 3 of the book, which were not read.",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "The 20-pin LCC and PCC pin assignment drawn on page 4-174 is not in this file as a case: the ordering letters of those cases are in section 5 of the book, which was not read."
+  ],
+  "notes": "Fairchild names the pins S, OE (barred), I0a-I0d, I1a-I1d and Za-Zd (barred). The formulas follow the truth table of page 4-175 (OE low, selected input low: output high; selected input high: output low), the description (the outputs present the selected data in the complement, inverted, form) and the output circles of the logic diagram. The logic equations on the same page are printed with a bar over Z on the left and the selected data, not its complement, on the right; they give the value of Z, of which the pin carries the complement. Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-176); the 74F commercial range (CL 50 pF) gives min/max: In to Zn tPLH 1.5/6.0, tPHL 1.5/5.5; S to Zn tPLH 4.0/9.5, tPHL 4.0/11.0; output enable tPZH 3.0/8.5, tPZL 3.0/8.5; output disable tPHZ 2.0/7.0, tPLZ 2.0/7.0 ns. Page 4-175: when outputs of 3-state devices are tied together, all but one device must be in the high impedance state.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-174, 4-175, 4-176 (PDF pages 219, 220, 221) - Fairchild FAST Data Book, 1985, 54F/74F258",
+    "outputs": [
+      {
+        "pin": "/Za",
+        "formula": "/Za = NOT ((I1a AND S) OR (I0a AND S'))",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-174, 4-175, 4-176 (PDF pages 219, 220, 221) - Fairchild FAST Data Book, 1985, 54F/74F258 (truth table, page 4-175)"
+      },
+      {
+        "pin": "/Zb",
+        "formula": "/Zb = NOT ((I1b AND S) OR (I0b AND S'))",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-174, 4-175, 4-176 (PDF pages 219, 220, 221) - Fairchild FAST Data Book, 1985, 54F/74F258 (truth table, page 4-175)"
+      },
+      {
+        "pin": "/Zc",
+        "formula": "/Zc = NOT ((I1c AND S) OR (I0c AND S'))",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-174, 4-175, 4-176 (PDF pages 219, 220, 221) - Fairchild FAST Data Book, 1985, 54F/74F258 (truth table, page 4-175)"
+      },
+      {
+        "pin": "/Zd",
+        "formula": "/Zd = NOT ((I1d AND S) OR (I0d AND S'))",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-174, 4-175, 4-176 (PDF pages 219, 220, 221) - Fairchild FAST Data Book, 1985, 54F/74F258 (truth table, page 4-175)"
+      }
+    ]
+  }
+}

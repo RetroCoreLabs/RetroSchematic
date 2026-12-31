@@ -123,7 +123,9 @@ namespace RetroSchematic.Tests
             SheetEditor e = Card(
                 // taken: the comment says why the type is not on the box, and the catalogue
                 // serves a Schottky part from the plain part's file
-                Noted(10, "4B", "written 74S153 (5 pk in the parts list: 4A, 2A, 2B, 4B, 4C); the chip catalogue has no 74S153 file, so the type is left empty"),
+                // 2026-12-31: the example was the 74S153 until the catalogue got a 74S153 file of its
+                // own; the 74S151 is a Schottky part it still reads from the plain 74151 file
+                Noted(10, "4B", "written 74S151 (5 pk in the parts list: 4A, 2A, 2B, 4B, 4C); the chip catalogue has no 74S151 file, so the type is left empty"),
                 Noted(100, "22H", "74LS164 shift register (no catalogue file) - checked 2026-12-23"),
                 // not taken: each of these was placed wrongly by the first run without the rule
                 Noted(200, "16D", "HM7685 PROM, not 8160; type not in the chip catalogue yet"),
@@ -137,19 +139,19 @@ namespace RetroSchematic.Tests
             Assert.That(r.Placed, Is.EqualTo(new List<string> { "4B", "22H" }));
             Assert.That(r.TypedFromComment, Is.EqualTo(new List<string> { "4B", "22H" }));
             // the part carries the type the drawing writes, not the name of the file it is read from
-            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S153"));
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S151"));
             Assert.That(e.FindPart("4B")!.Note, Does.Contain("the chip type is the one the check comment names"));
             Assert.That(e.FindPart("22H")!.Type, Is.EqualTo("74LS164"));
 
             // a part an earlier run placed under the file's name is given the drawing's type
-            e.FindPart("4B")!.Type = "74153";
+            e.FindPart("4B")!.Type = "74151";
             PlaceCheckedResult again = e.PlaceCheckedChips();
-            Assert.That(again.Retyped, Is.EqualTo(new List<string> { "4B: 74153 -> 74S153" }));
-            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S153"));
+            Assert.That(again.Retyped, Is.EqualTo(new List<string> { "4B: 74151 -> 74S151" }));
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S151"));
             Assert.That(again.Summary(), Does.Contain("1 given the type the drawing writes"));
             // one undo step takes the type back to what it was before the run
             e.Undo();
-            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74153"));
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74151"));
             Assert.That(r.Skipped.Count, Is.EqualTo(5));
             Assert.That(r.Skipped[4], Is.EqualTo("14A: no box of it has a chip type, and its comments name more than one"));
             Assert.That(r.Summary(), Does.StartWith("Placed 2 chips from the checked boxes (2 with the chip type the check comment names); 5 positions"));

@@ -1,0 +1,532 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F374",
+  "family": "74F",
+  "title": "Octal D-Type Flip-Flop With 3-State Outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F374 Octal D-Type Flip-Flop With 3-State Outputs",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-232, 4-233, 4-234 (PDF pages 277, 278, 279)",
+      "familyUsed": "74F374"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1985), section 3 Ratings, Specifications and Waveforms (unit load definitions)",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "3-3, 3-4 (PDF pages 36, 37)",
+      "familyUsed": "74F374"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "2",
+        "5",
+        "6",
+        "9",
+        "12",
+        "15",
+        "16",
+        "19"
+      ],
+      "whenInactive": "float",
+      "text": "output enable, active low; while it is high the outputs are in the high impedance state; it does not affect the state of the flip-flops (page 4-233)"
+    },
+    {
+      "pin": 2,
+      "name": "O0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 0: takes D0 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 3,
+      "name": "D0",
+      "role": "input",
+      "text": "data input of flip-flop 0, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 4,
+      "name": "D1",
+      "role": "input",
+      "text": "data input of flip-flop 1, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 5,
+      "name": "O1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 1: takes D1 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 6,
+      "name": "O2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 2: takes D2 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 7,
+      "name": "D2",
+      "role": "input",
+      "text": "data input of flip-flop 2, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 8,
+      "name": "D3",
+      "role": "input",
+      "text": "data input of flip-flop 3, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 9,
+      "name": "O3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 3: takes D3 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "CP",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock pulse input, active rising edge; common to all flip-flops (pages 4-232, 4-233)"
+    },
+    {
+      "pin": 12,
+      "name": "O4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 4: takes D4 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 13,
+      "name": "D4",
+      "role": "input",
+      "text": "data input of flip-flop 4, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 14,
+      "name": "D5",
+      "role": "input",
+      "text": "data input of flip-flop 5, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 15,
+      "name": "O5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 5: takes D5 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 16,
+      "name": "O6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 6: takes D6 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 17,
+      "name": "D6",
+      "role": "input",
+      "text": "data input of flip-flop 6, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 18,
+      "name": "D7",
+      "role": "input",
+      "text": "data input of flip-flop 7, taken on the LOW-to-HIGH clock edge"
+    },
+    {
+      "pin": 19,
+      "name": "O7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of flip-flop 7: takes D7 on the LOW-to-HIGH edge of CP; high impedance while OE is high (truth table, page 4-233)"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "O0 = /OE' ? FF0 : Z",
+      "text": "Shows flip-flop 0 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "5",
+      "formula": "O1 = /OE' ? FF1 : Z",
+      "text": "Shows flip-flop 1 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "6",
+      "formula": "O2 = /OE' ? FF2 : Z",
+      "text": "Shows flip-flop 2 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "9",
+      "formula": "O3 = /OE' ? FF3 : Z",
+      "text": "Shows flip-flop 3 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "12",
+      "formula": "O4 = /OE' ? FF4 : Z",
+      "text": "Shows flip-flop 4 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "15",
+      "formula": "O5 = /OE' ? FF5 : Z",
+      "text": "Shows flip-flop 5 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "16",
+      "formula": "O6 = /OE' ? FF6 : Z",
+      "text": "Shows flip-flop 6 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "19",
+      "formula": "O7 = /OE' ? FF7 : Z",
+      "text": "Shows flip-flop 7 while OE is low; high impedance while OE is high."
+    }
+  ],
+  "state": {
+    "bits": 8,
+    "changesOn": "rising edge of CP",
+    "rules": [
+      "rising CP edge: flip-flop = D",
+      "no rising CP edge: hold",
+      "/OE does not affect the flip-flops"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -3,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Output drive (page 3-3): devices with 3-state outputs specify IOH 3.0 mA (75 U.L.) and IOL 24 mA (15 U.L.) over the commercial range, 20 mA (12.5 U.L.) over the military range; one unit load is 40 uA HIGH and 1.6 mA LOW. Fan-out (page 4-232) in unit loads HIGH/LOW: D0-D7, CP, OE 0.5/0.375 (20 uA / 0.6 mA); O0-O7 75/15 (12.5). Supply current (page 4-233) ICCZ, all outputs off: 55 typ, 86 max mA at VCC max, Dn at ground, OE high."
+  },
+  "timing": [
+    {
+      "from": "CP",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PLH",
+      "minNs": 4.0,
+      "typNs": 6.5,
+      "maxNs": 8.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "CP",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PHL",
+      "minNs": 4.0,
+      "typNs": 6.5,
+      "maxNs": 8.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PHZ",
+      "minNs": 2.0,
+      "typNs": 5.3,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PLZ",
+      "minNs": 2.0,
+      "typNs": 4.3,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "max clock frequency",
+      "pin": "CP",
+      "minMHz": 100,
+      "typMHz": 140,
+      "text": "fmax 100 min, 140 typ MHz at TA 25 C; 74F commercial range 70 MHz min (page 4-234)"
+    },
+    {
+      "what": "setup",
+      "pin": "D",
+      "ref": "CP rising",
+      "minNs": 2.0,
+      "text": "ts(H) and ts(L) both 2.0 ns"
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "CP rising",
+      "minNs": 2.0,
+      "text": "th(H) and th(L) both 2.0 ns"
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CP",
+      "minNs": 7.0
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CP",
+      "minNs": 6.0
+    }
+  ],
+  "unknown": [
+    "Output enable times: the AC table on page 4-234 prints the symbol tPZL on both rows of Output Enable Time and no tPZH. The rows read min/typ/max 2.0/9.0/11.5 ns (upper) and 2.0/5.8/7.5 ns (lower) at TA 25 C, and 2.0/12.5 and 2.0/8.5 ns min/max over the 74F range. Which row is the enable to the high level is not printed, so the timing list has no PZH or PZL entry.",
+    "Whether the inputs have hysteresis: the pages read do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "VOH, VOL, input currents and the supply current with the outputs on: the sheet's own DC table gives only ICCZ; the family DC table of section 3 was not read."
+  ],
+  "notes": "Fairchild names the pins OE (barred), CP, D0-D7 and O0-O7; the TI 74LS374 and 74S374 files call the same pins OC, CLK, 1D-8D and 1Q-8Q. Pin numbers are the same. Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-234); the 74F commercial range gives min/max: CP to On tPLH 4.0/10.0, tPHL 4.0/10.0; tPHZ 2.0/8.0, tPLZ 2.0/6.5 ns; the operating requirements are the same over the 74F range.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374",
+    "stored": [
+      {
+        "name": "FF0",
+        "kind": "flip-flop",
+        "next": "FF0 = D0",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF1",
+        "kind": "flip-flop",
+        "next": "FF1 = D1",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF2",
+        "kind": "flip-flop",
+        "next": "FF2 = D2",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF3",
+        "kind": "flip-flop",
+        "next": "FF3 = D3",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF4",
+        "kind": "flip-flop",
+        "next": "FF4 = D4",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF5",
+        "kind": "flip-flop",
+        "next": "FF5 = D5",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF6",
+        "kind": "flip-flop",
+        "next": "FF6 = D6",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      },
+      {
+        "name": "FF7",
+        "kind": "flip-flop",
+        "next": "FF7 = D7",
+        "clock": {
+          "pin": "CP",
+          "edge": "rising"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374 (truth table)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "O0",
+        "formula": "O0 = FF0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O1",
+        "formula": "O1 = FF1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O2",
+        "formula": "O2 = FF2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O3",
+        "formula": "O3 = FF3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O4",
+        "formula": "O4 = FF4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O5",
+        "formula": "O5 = FF5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O6",
+        "formula": "O6 = FF6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      },
+      {
+        "pin": "O7",
+        "formula": "O7 = FF7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-232, 4-233, 4-234 - Fairchild FAST Data Book, 1985, 54F/74F374"
+      }
+    ]
+  }
+}

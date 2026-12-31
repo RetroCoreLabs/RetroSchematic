@@ -128,12 +128,27 @@ nav:
       - "74F10": src/docs/reference/chips/74F10.md
       - "74F112": src/docs/reference/chips/74F112.md
       - "74F138": src/docs/reference/chips/74F138.md
+      - "74F139": src/docs/reference/chips/74F139.md
+      - "74F153": src/docs/reference/chips/74F153.md
+      - "74F157": src/docs/reference/chips/74F157.md
       - "74F161": src/docs/reference/chips/74F161.md
+      - "74F169": src/docs/reference/chips/74F169.md
       - "74F174": src/docs/reference/chips/74F174.md
+      - "74F182": src/docs/reference/chips/74F182.md
       - "74F191": src/docs/reference/chips/74F191.md
+      - "74F240": src/docs/reference/chips/74F240.md
+      - "74F241": src/docs/reference/chips/74F241.md
+      - "74F244": src/docs/reference/chips/74F244.md
       - "74F245": src/docs/reference/chips/74F245.md
+      - "74F258": src/docs/reference/chips/74F258.md
       - "74F260": src/docs/reference/chips/74F260.md
+      - "74F280": src/docs/reference/chips/74F280.md
       - "74F32": src/docs/reference/chips/74F32.md
+      - "74F350": src/docs/reference/chips/74F350.md
+      - "74F373": src/docs/reference/chips/74F373.md
+      - "74F374": src/docs/reference/chips/74F374.md
+      - "74F533": src/docs/reference/chips/74F533.md
+      - "74F534": src/docs/reference/chips/74F534.md
       - "74F74": src/docs/reference/chips/74F74.md
       - "74H11": src/docs/reference/chips/74H11.md
       - "74H21": src/docs/reference/chips/74H21.md
@@ -194,6 +209,8 @@ nav:
       - "74S114": src/docs/reference/chips/74S114.md
       - "74S132": src/docs/reference/chips/74S132.md
       - "74S133": src/docs/reference/chips/74S133.md
+      - "74S138": src/docs/reference/chips/74S138.md
+      - "74S153": src/docs/reference/chips/74S153.md
       - "74S157": src/docs/reference/chips/74S157.md
       - "74S158": src/docs/reference/chips/74S158.md
       - "74S175": src/docs/reference/chips/74S175.md
@@ -211,6 +228,7 @@ nav:
       - "74S51": src/docs/reference/chips/74S51.md
       - "74S64": src/docs/reference/chips/74S64.md
       - "74S74": src/docs/reference/chips/74S74.md
+      - "74S85": src/docs/reference/chips/74S85.md
       - "75107": src/docs/reference/chips/75107.md
       - "75108": src/docs/reference/chips/75108.md
       - "75109": src/docs/reference/chips/75109.md

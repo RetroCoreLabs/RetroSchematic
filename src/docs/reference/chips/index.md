@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 272 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 290 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -130,12 +130,27 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74F10](74F10.md) | Triple 3-input NAND gate | DIP-14 |  |
 | [74F112](74F112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 | 4 |
 | [74F138](74F138.md) | 1-of-8 decoder/demultiplexer | DIP-16 | 2 |
+| [74F139](74F139.md) | Dual 1-of-4 decoder/demultiplexer | DIP-16 |  |
+| [74F153](74F153.md) | Dual 4-input multiplexer | DIP-16 |  |
+| [74F157](74F157.md) | Quad 2-input multiplexer | DIP-16 |  |
 | [74F161](74F161.md) | Synchronous 4-bit counter | DIP-16 | 1 |
+| [74F169](74F169.md) | 4-stage synchronous bidirectional (up/down) binary counter | DIP-16 |  |
 | [74F174](74F174.md) | Hex D flip-flop with master reset | DIP-16 |  |
+| [74F182](74F182.md) | Carry lookahead generator | DIP-16 |  |
 | [74F191](74F191.md) | Synchronous up/down counter | DIP-16 | 4 |
+| [74F240](74F240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 |  |
+| [74F241](74F241.md) | Octal buffer and line driver with 3-state outputs, non-inverting, one enable active low and one active high | DIP-20 |  |
+| [74F244](74F244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
 | [74F245](74F245.md) | Octal bidirectional transceiver with 3-state inputs/outputs | DIP-20 |  |
+| [74F258](74F258.md) | Quad 2-input multiplexer with 3-state outputs, inverting | DIP-16 |  |
 | [74F260](74F260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
+| [74F280](74F280.md) | 9-bit parity generator/checker | DIP-14 | 8 |
 | [74F32](74F32.md) | Quadruple 2-input OR gate | DIP-14 | 2 |
+| [74F350](74F350.md) | 4-bit shifter with 3-state outputs | DIP-16 |  |
+| [74F373](74F373.md) | Octal Transparent Latch With 3-State Outputs | DIP-20 |  |
+| [74F374](74F374.md) | Octal D-Type Flip-Flop With 3-State Outputs | DIP-20 | 8 |
+| [74F533](74F533.md) | Octal Transparent Latch With 3-State Outputs | DIP-20 |  |
+| [74F534](74F534.md) | Octal D-type flip-flop with 3-state outputs, inverted outputs | DIP-20 |  |
 | [74F74](74F74.md) | Dual D-type edge-triggered flip-flop | DIP-14 | 10 |
 | [74H11](74H11.md) | Triple 3-input AND gate | DIP-14 | 1 |
 | [74H21](74H21.md) | Dual 4-input AND gate | DIP-14 | 1 |
@@ -196,6 +211,8 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S114](74S114.md) | Dual J-K negative-edge-triggered flip-flop with preset, common clear and common clock | DIP-14 |  |
 | [74S132](74S132.md) | Quadruple 2-input positive NAND Schmitt trigger | DIP-14 | 2 |
 | [74S133](74S133.md) | 13-input positive NAND gate | DIP-16 | 5 |
+| [74S138](74S138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 | 1 |
+| [74S153](74S153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 | 16 |
 | [74S157](74S157.md) | Quadruple 2-line-to-1-line data selector/multiplexer, Schottky | DIP-16 | 46 |
 | [74S158](74S158.md) | Quadruple 2-line-to-1-line data selector/multiplexer, inverted outputs, Schottky | DIP-16 | 11 |
 | [74S175](74S175.md) | Quadruple D-type flip-flop with clear | DIP-16 | 25 |
@@ -213,6 +230,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S51](74S51.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 6 |
 | [74S64](74S64.md) | 4-2-3-2-input AND-OR-invert gates | DIP-14 | 52 |
 | [74S74](74S74.md) | Dual D-type edge-triggered flip-flop | DIP-14 | 42 |
+| [74S85](74S85.md) | 4-bit magnitude comparator | DIP-16 | 11 |
 | [75107](75107.md) | Dual line receiver | DIP-14 | 26 |
 | [75108](75108.md) | Dual line receiver (open collector) | DIP-14 | 20 |
 | [75109](75109.md) | Dual line driver (75109-75110) | DIP-14 |  |

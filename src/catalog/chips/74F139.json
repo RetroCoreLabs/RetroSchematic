@@ -1,0 +1,337 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F139",
+  "family": "74F",
+  "title": "Dual 1-of-4 decoder/demultiplexer",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "book pages 4-49 to 4-52 (PDF pages 94 to 97)",
+      "familyUsed": "74F139"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1985), section 3, Ratings, Specifications and Waveforms",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "book pages 3-3, 3-5 (PDF pages 36, 38)",
+      "familyUsed": "74F139"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "Ea",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "whenInactive": "high",
+      "text": "enable of decoder a, active low; while it is high all four outputs of decoder a are high (truth table, page 4-51); may be used as the data input of a 4-output demultiplexer"
+    },
+    {
+      "pin": 2,
+      "name": "A0a",
+      "role": "input",
+      "text": "address input A0 of decoder a, low bit of the number A1,A0 that picks the output (truth table, page 4-51)"
+    },
+    {
+      "pin": 3,
+      "name": "A1a",
+      "role": "input",
+      "text": "address input A1 of decoder a, high bit of A1,A0 (truth table, page 4-51)"
+    },
+    {
+      "pin": 4,
+      "name": "O0a",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O0 of decoder a, active low; goes low when decoder a is enabled and A1,A0 = 0, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 5,
+      "name": "O1a",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O1 of decoder a, active low; goes low when decoder a is enabled and A1,A0 = 1, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 6,
+      "name": "O2a",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O2 of decoder a, active low; goes low when decoder a is enabled and A1,A0 = 2, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 7,
+      "name": "O3a",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O3 of decoder a, active low; goes low when decoder a is enabled and A1,A0 = 3, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "O3b",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O3 of decoder b, active low; goes low when decoder b is enabled and A1,A0 = 3, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 10,
+      "name": "O2b",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O2 of decoder b, active low; goes low when decoder b is enabled and A1,A0 = 2, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 11,
+      "name": "O1b",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O1 of decoder b, active low; goes low when decoder b is enabled and A1,A0 = 1, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 12,
+      "name": "O0b",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output O0 of decoder b, active low; goes low when decoder b is enabled and A1,A0 = 0, else high (truth table, page 4-51)"
+    },
+    {
+      "pin": 13,
+      "name": "A1b",
+      "role": "input",
+      "text": "address input A1 of decoder b, high bit of A1,A0 (truth table, page 4-51)"
+    },
+    {
+      "pin": 14,
+      "name": "A0b",
+      "role": "input",
+      "text": "address input A0 of decoder b, low bit of the number A1,A0 that picks the output (truth table, page 4-51)"
+    },
+    {
+      "pin": 15,
+      "name": "Eb",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "12",
+        "11",
+        "10",
+        "9"
+      ],
+      "whenInactive": "high",
+      "text": "enable of decoder b, active low; while it is high all four outputs of decoder b are high (truth table, page 4-51); may be used as the data input of a 4-output demultiplexer"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4",
+      "formula": "/O0a = NOT(/Ea' AND A1a' AND A0a')",
+      "text": "O0a is low when Ea is low and A1a,A0a = 0; high otherwise."
+    },
+    {
+      "output": "5",
+      "formula": "/O1a = NOT(/Ea' AND A1a' AND A0a)",
+      "text": "O1a is low when Ea is low and A1a,A0a = 1; high otherwise."
+    },
+    {
+      "output": "6",
+      "formula": "/O2a = NOT(/Ea' AND A1a AND A0a')",
+      "text": "O2a is low when Ea is low and A1a,A0a = 2; high otherwise."
+    },
+    {
+      "output": "7",
+      "formula": "/O3a = NOT(/Ea' AND A1a AND A0a)",
+      "text": "O3a is low when Ea is low and A1a,A0a = 3; high otherwise."
+    },
+    {
+      "output": "12",
+      "formula": "/O0b = NOT(/Eb' AND A1b' AND A0b')",
+      "text": "O0b is low when Eb is low and A1b,A0b = 0; high otherwise."
+    },
+    {
+      "output": "11",
+      "formula": "/O1b = NOT(/Eb' AND A1b' AND A0b)",
+      "text": "O1b is low when Eb is low and A1b,A0b = 1; high otherwise."
+    },
+    {
+      "output": "10",
+      "formula": "/O2b = NOT(/Eb' AND A1b AND A0b')",
+      "text": "O2b is low when Eb is low and A1b,A0b = 2; high otherwise."
+    },
+    {
+      "output": "9",
+      "formula": "/O3b = NOT(/Eb' AND A1b AND A0b)",
+      "text": "O3b is low when Eb is low and A1b,A0b = 3; high otherwise."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Page 4-49 gives the loads in unit loads (U.L.) HIGH/LOW: inputs A0, A1 and E 0.5/0.375, outputs 25/12.5. One unit load is 40 uA high and 1.6 mA low (page 3-3), so the outputs give IOH 1.0 mA and IOL 20 mA, and each input takes 20 uA high and 0.6 mA low. Supply current (page 4-52) ICC 13 typ, 20 max mA at VCC max."
+  },
+  "timing": [
+    {
+      "from": "A0a, A1a",
+      "to": "/O0a, /O1a, /O2a, /O3a",
+      "edge": "PLH",
+      "minNs": 3.5,
+      "typNs": 5.3,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "A0a, A1a",
+      "to": "/O0a, /O1a, /O2a, /O3a",
+      "edge": "PHL",
+      "minNs": 4.0,
+      "typNs": 6.1,
+      "maxNs": 8.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "/Ea",
+      "to": "/O0a, /O1a, /O2a, /O3a",
+      "edge": "PLH",
+      "minNs": 3.5,
+      "typNs": 5.4,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "/Ea",
+      "to": "/O0a, /O1a, /O2a, /O3a",
+      "edge": "PHL",
+      "minNs": 3.0,
+      "typNs": 4.7,
+      "maxNs": 6.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "A0b, A1b",
+      "to": "/O0b, /O1b, /O2b, /O3b",
+      "edge": "PLH",
+      "minNs": 3.5,
+      "typNs": 5.3,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "A0b, A1b",
+      "to": "/O0b, /O1b, /O2b, /O3b",
+      "edge": "PHL",
+      "minNs": 4.0,
+      "typNs": 6.1,
+      "maxNs": 8.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "/Eb",
+      "to": "/O0b, /O1b, /O2b, /O3b",
+      "edge": "PLH",
+      "minNs": 3.5,
+      "typNs": 5.4,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    },
+    {
+      "from": "/Eb",
+      "to": "/O0b, /O1b, /O2b, /O3b",
+      "edge": "PHL",
+      "minNs": 3.0,
+      "typNs": 4.7,
+      "maxNs": 6.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm to ground"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The enable rows of the AC table (page 4-52) are printed 'E1 to On'; the part has no pin of that name. They are written here as the enable of each decoder (Ea to the a outputs, Eb to the b outputs).",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated."
+  ],
+  "notes": "Fairchild names the pins Ea, A0a, A1a, O0a-O3a and Eb, A0b, A1b, O0b-O3b (E and O barred); the TI 74LS139 file calls the same pins 1G, 1A, 1B, 1Y0-1Y3 and 2G, 2A, 2B, 2Y0-2Y3. Pin numbers are the same (page 4-49). Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-52), with the load of page 3-5: 500 ohm to ground. The 74F commercial range (CL 50 pF) gives min/max: A0 or A1 to On tPLH 3.0/8.5, tPHL 4.0/9.0; E to On tPLH 3.5/8.0, tPHL 3.0/7.5 ns. The book also draws a 20-pin LCC and PCC case (page 4-49); its pin numbers are not in this file.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder",
+    "outputs": [
+      {
+        "pin": "/O0a",
+        "formula": "/O0a = NOT(/Ea' AND A1a' AND A0a')",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O1a",
+        "formula": "/O1a = NOT(/Ea' AND A1a' AND A0a)",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O2a",
+        "formula": "/O2a = NOT(/Ea' AND A1a AND A0a')",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O3a",
+        "formula": "/O3a = NOT(/Ea' AND A1a AND A0a)",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O0b",
+        "formula": "/O0b = NOT(/Eb' AND A1b' AND A0b')",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O1b",
+        "formula": "/O1b = NOT(/Eb' AND A1b' AND A0b)",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O2b",
+        "formula": "/O2b = NOT(/Eb' AND A1b AND A0b')",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      },
+      {
+        "pin": "/O3b",
+        "formula": "/O3b = NOT(/Eb' AND A1b AND A0b)",
+        "type": "totem-pole",
+        "source": "book pages 4-49 to 4-51 (PDF pages 94 to 96) - Fairchild FAST Data Book (1985), 54F/74F139 Dual 1-of-4 Decoder (truth table, page 4-51)"
+      }
+    ]
+  }
+}

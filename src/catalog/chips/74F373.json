@@ -1,0 +1,555 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F373",
+  "family": "74F",
+  "title": "Octal Transparent Latch With 3-State Outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F373 Octal Transparent Latch With 3-State Outputs",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-229, 4-230, 4-231 (PDF pages 274, 275, 276)",
+      "familyUsed": "74F373"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1985), section 3 Ratings, Specifications and Waveforms (unit load definitions)",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "3-3, 3-4 (PDF pages 36, 37)",
+      "familyUsed": "74F373"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "2",
+        "5",
+        "6",
+        "9",
+        "12",
+        "15",
+        "16",
+        "19"
+      ],
+      "whenInactive": "float",
+      "text": "output enable, active low; while it is high the outputs are in the high impedance state; entering new data into the latches goes on (page 4-230)"
+    },
+    {
+      "pin": 2,
+      "name": "O0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 0: follows D0 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 3,
+      "name": "D0",
+      "role": "input",
+      "text": "data input of latch 0; enters the latch while LE is high"
+    },
+    {
+      "pin": 4,
+      "name": "D1",
+      "role": "input",
+      "text": "data input of latch 1; enters the latch while LE is high"
+    },
+    {
+      "pin": 5,
+      "name": "O1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 1: follows D1 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 6,
+      "name": "O2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 2: follows D2 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 7,
+      "name": "D2",
+      "role": "input",
+      "text": "data input of latch 2; enters the latch while LE is high"
+    },
+    {
+      "pin": 8,
+      "name": "D3",
+      "role": "input",
+      "text": "data input of latch 3; enters the latch while LE is high"
+    },
+    {
+      "pin": 9,
+      "name": "O3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 3: follows D3 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "LE",
+      "role": "input",
+      "text": "latch enable, active high: while high the latches are transparent; when it goes low the data is stored (page 4-230)"
+    },
+    {
+      "pin": 12,
+      "name": "O4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 4: follows D4 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 13,
+      "name": "D4",
+      "role": "input",
+      "text": "data input of latch 4; enters the latch while LE is high"
+    },
+    {
+      "pin": 14,
+      "name": "D5",
+      "role": "input",
+      "text": "data input of latch 5; enters the latch while LE is high"
+    },
+    {
+      "pin": 15,
+      "name": "O5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 5: follows D5 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 16,
+      "name": "O6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 6: follows D6 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 17,
+      "name": "D6",
+      "role": "input",
+      "text": "data input of latch 6; enters the latch while LE is high"
+    },
+    {
+      "pin": 18,
+      "name": "D7",
+      "role": "input",
+      "text": "data input of latch 7; enters the latch while LE is high"
+    },
+    {
+      "pin": 19,
+      "name": "O7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "1"
+      ],
+      "text": "output of latch 7: follows D7 while LE is high, holds when LE is low; high impedance while OE is high (page 4-230)"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "O0 = /OE' ? L0 : Z",
+      "text": "Shows latch 0 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "5",
+      "formula": "O1 = /OE' ? L1 : Z",
+      "text": "Shows latch 1 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "6",
+      "formula": "O2 = /OE' ? L2 : Z",
+      "text": "Shows latch 2 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "9",
+      "formula": "O3 = /OE' ? L3 : Z",
+      "text": "Shows latch 3 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "12",
+      "formula": "O4 = /OE' ? L4 : Z",
+      "text": "Shows latch 4 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "15",
+      "formula": "O5 = /OE' ? L5 : Z",
+      "text": "Shows latch 5 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "16",
+      "formula": "O6 = /OE' ? L6 : Z",
+      "text": "Shows latch 6 while OE is low; high impedance while OE is high."
+    },
+    {
+      "output": "19",
+      "formula": "O7 = /OE' ? L7 : Z",
+      "text": "Shows latch 7 while OE is low; high impedance while OE is high."
+    }
+  ],
+  "state": {
+    "bits": 8,
+    "changesOn": "while LE is high",
+    "rules": [
+      "LE high: latch = D (transparent)",
+      "LE low: hold",
+      "/OE does not affect the latches"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -3,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Output drive (page 3-3): devices with 3-state outputs specify IOH 3.0 mA (75 U.L.) and IOL 24 mA (15 U.L.) over the commercial range, 20 mA (12.5 U.L.) over the military range; one unit load is 40 uA HIGH and 1.6 mA LOW. Page 3-4 names the 54F/74F373 itself: output factors 75/15 (12.5) are IOH 3.0 mA and IOL 24 mA commercial, 20 mA military. Fan-out (page 4-229) in unit loads HIGH/LOW: D0-D7, LE, OE 0.5/0.375 (20 uA / 0.6 mA); O0-O7 75/15 (12.5). Supply current (page 4-230) ICCZ, all outputs off: 38 typ, 55 max mA at VCC max, OE high, Dn and LE at ground."
+  },
+  "timing": [
+    {
+      "from": "D*",
+      "to": "O*",
+      "edge": "PLH",
+      "minNs": 3.0,
+      "typNs": 5.3,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "D*",
+      "to": "O*",
+      "edge": "PHL",
+      "minNs": 2.0,
+      "typNs": 3.7,
+      "maxNs": 5.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "LE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PLH",
+      "minNs": 5.0,
+      "typNs": 9.0,
+      "maxNs": 11.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "LE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PHL",
+      "minNs": 3.0,
+      "typNs": 5.2,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PZH",
+      "minNs": 2.0,
+      "typNs": 5.0,
+      "maxNs": 11.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PZL",
+      "minNs": 2.0,
+      "typNs": 5.6,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PHZ",
+      "minNs": 2.0,
+      "typNs": 4.5,
+      "maxNs": 6.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PLZ",
+      "minNs": 2.0,
+      "typNs": 3.8,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "setup",
+      "pin": "D",
+      "ref": "LE falling",
+      "minNs": 2.0,
+      "text": "ts(H) and ts(L) both 2.0 ns"
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "LE falling",
+      "minNs": 3.0,
+      "text": "th(H) and th(L) both 3.0 ns"
+    },
+    {
+      "what": "pulse width high",
+      "pin": "LE",
+      "minNs": 6.0
+    }
+  ],
+  "unknown": [
+    "Whether the inputs have hysteresis: the pages read do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "VOH, VOL, input currents and the supply current with the outputs on: the sheet's own DC table gives only ICCZ; the family DC table of section 3 was not read.",
+    "The 54F/74F373 sheet prints no truth table; the logic is taken from its functional description and logic diagram (page 4-230)."
+  ],
+  "notes": "Fairchild names the pins OE (barred), LE, D0-D7 and O0-O7; the TI 74LS373 and 74S373 files call the same pins OC, C, 1D-8D and 1Q-8Q. Pin numbers are the same. Setup and hold are measured to the HIGH-to-LOW transition of LE (functional description, page 4-230). Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-231); the 74F commercial range gives min/max: Dn to On tPLH 3.0/8.0, tPHL 2.0/6.0; LE to On tPLH 5.0/13.0, tPHL 3.0/8.0; tPZH 2.0/12.0, tPZL 2.0/8.5, tPHZ 2.0/7.5, tPLZ 2.0/6.0 ns; the operating requirements are the same over the 74F range.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373",
+    "stored": [
+      {
+        "name": "L0",
+        "kind": "latch",
+        "next": "L0 = D0",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L1",
+        "kind": "latch",
+        "next": "L1 = D1",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L2",
+        "kind": "latch",
+        "next": "L2 = D2",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L3",
+        "kind": "latch",
+        "next": "L3 = D3",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L4",
+        "kind": "latch",
+        "next": "L4 = D4",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L5",
+        "kind": "latch",
+        "next": "L5 = D5",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L6",
+        "kind": "latch",
+        "next": "L6 = D6",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      },
+      {
+        "name": "L7",
+        "kind": "latch",
+        "next": "L7 = D7",
+        "clock": {
+          "pin": "LE",
+          "edge": "level-high"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373 (functional description)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "O0",
+        "formula": "O0 = L0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O1",
+        "formula": "O1 = L1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O2",
+        "formula": "O2 = L2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O3",
+        "formula": "O3 = L3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O4",
+        "formula": "O4 = L4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O5",
+        "formula": "O5 = L5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O6",
+        "formula": "O6 = L6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      },
+      {
+        "pin": "O7",
+        "formula": "O7 = L7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-229, 4-230, 4-231 - Fairchild FAST Data Book, 1985, 54F/74F373"
+      }
+    ]
+  }
+}

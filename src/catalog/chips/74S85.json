@@ -1,0 +1,330 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S85",
+  "family": "74S",
+  "title": "4-bit magnitude comparator",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 7, SN5485/SN54L85/SN54LS85/SN54S85/SN7485/SN74L85/SN74LS85/SN74S85 (bulletin DL-S 7611810, March 1974, revised October 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62)",
+      "familyUsed": "SN74S85"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "B3",
+      "role": "input",
+      "text": "B3 input, bit 3 of word B (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 2,
+      "name": "A<Bin",
+      "role": "input",
+      "text": "cascade input A<B, from the A<B output of the stage with the less significant bits (page 7-57)"
+    },
+    {
+      "pin": 3,
+      "name": "A=Bin",
+      "role": "input",
+      "text": "cascade input A=B; the stage with the least significant bits must have a high level here (page 7-57)"
+    },
+    {
+      "pin": 4,
+      "name": "A>Bin",
+      "role": "input",
+      "text": "cascade input A>B, from the A>B output of the stage with the less significant bits (page 7-57)"
+    },
+    {
+      "pin": 5,
+      "name": "A>Bout",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "high when word A is greater than word B; with equal words it follows the cascade inputs (function table, page 7-57)"
+    },
+    {
+      "pin": 6,
+      "name": "A=Bout",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "high when the words are equal and the cascade input A=B is high (function table, page 7-57)"
+    },
+    {
+      "pin": 7,
+      "name": "A<Bout",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "high when word A is less than word B; with equal words it follows the cascade inputs (function table, page 7-57)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "B0",
+      "role": "input",
+      "text": "B0 input, bit 0 of word B (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 10,
+      "name": "A0",
+      "role": "input",
+      "text": "A0 input, bit 0 of word A (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 11,
+      "name": "B1",
+      "role": "input",
+      "text": "B1 input, bit 1 of word B (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 12,
+      "name": "A1",
+      "role": "input",
+      "text": "A1 input, bit 1 of word A (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 13,
+      "name": "A2",
+      "role": "input",
+      "text": "A2 input, bit 2 of word A (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 14,
+      "name": "B2",
+      "role": "input",
+      "text": "B2 input, bit 2 of word B (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 15,
+      "name": "A3",
+      "role": "input",
+      "text": "A3 input, bit 3 of word A (bit 3 is the most significant; function table, page 7-57)"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "5",
+      "formula": "A>Bout = (A > B) OR ((A = B) AND A=Bin' AND A<Bin')",
+      "text": "High when the word A3..A0 is greater than B3..B0. When the words are equal it is high when the A=B and A<B cascade inputs are both low (function table for the '85, 'LS85 and 'S85, page 7-57: cascade inputs H,L,L give H,L,L and all three low give H,H,L)."
+    },
+    {
+      "output": "7",
+      "formula": "A<Bout = (A < B) OR ((A = B) AND A=Bin' AND A>Bin')",
+      "text": "High when A3..A0 is less than B3..B0. When the words are equal it is high when the A=B and A>B cascade inputs are both low."
+    },
+    {
+      "output": "6",
+      "formula": "A=Bout = (A = B) AND A=Bin",
+      "text": "High only when the words are equal and the A=B cascade input is high."
+    }
+  ],
+  "state": null,
+  "timing": [
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 7.5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 2 gate levels"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10.5,
+      "maxNs": 16,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 3 gate levels"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A=Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 4 gate levels"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5.5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 7,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 2 gate levels"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A<Bout, A>Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 16.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 3 gate levels"
+    },
+    {
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
+      "to": "A=Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 16.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 4 gate levels"
+    },
+    {
+      "from": "A<Bin, A=Bin",
+      "to": "A>Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    },
+    {
+      "from": "A<Bin, A=Bin",
+      "to": "A>Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5.5,
+      "maxNs": 8.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    },
+    {
+      "from": "A=Bin",
+      "to": "A=Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 7,
+      "maxNs": 10.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 2 gate levels"
+    },
+    {
+      "from": "A=Bin",
+      "to": "A=Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 2 gate levels"
+    },
+    {
+      "from": "A>Bin, A=Bin",
+      "to": "A<Bout",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    },
+    {
+      "from": "A>Bin, A=Bin",
+      "to": "A<Bout",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5.5,
+      "maxNs": 8.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm, 1 gate level"
+    }
+  ],
+  "timingLimits": [],
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74S85 recommended (page 7-63): VCC 4.75-5.25 V, IOH -1 mA, IOL 20 mA, TA 0-70 C. Low-level input current at VI 0.5 V: A<B and A>B inputs -2 mA, all other inputs -6 mA. Supply current ICC 73 typ, 115 max mA."
+  },
+  "unknown": [
+    "Maximum data-to-output delay for the 1- and 2-gate-level paths: the table on page 7-63 gives typical values only.",
+    "Which data input takes how many gate levels to the A<B and A>B outputs: the table does not say; the 3-level row is the one with a maximum.",
+    "Whether the inputs have hysteresis: the pages do not say; inputSchmitt is false only because none is stated."
+  ],
+  "notes": "The datasheet gives no minimum propagation delays; the path-delay function uses 0 ns for the minimum. Pin numbers and function table are printed once for the '85, 'LS85 and 'S85 together (page 7-57); the 'L85 has other pin numbers. Output circuit: 'typical of all outputs for S85', page 7-59.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976",
+    "internal": [
+      {
+        "formula": "EQ0 = NOT (A0 XOR B0)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976 (function table: compare from the most significant bit)"
+      },
+      {
+        "formula": "EQ1 = NOT (A1 XOR B1)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976 (function table: compare from the most significant bit)"
+      },
+      {
+        "formula": "EQ2 = NOT (A2 XOR B2)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976 (function table: compare from the most significant bit)"
+      },
+      {
+        "formula": "EQ3 = NOT (A3 XOR B3)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976 (function table: compare from the most significant bit)"
+      },
+      {
+        "formula": "EQ = EQ3 AND EQ2 AND EQ1 AND EQ0",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      },
+      {
+        "formula": "GT = (A3 AND NOT B3) OR (EQ3 AND A2 AND NOT B2) OR (EQ3 AND EQ2 AND A1 AND NOT B1) OR (EQ3 AND EQ2 AND EQ1 AND A0 AND NOT B0)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      },
+      {
+        "formula": "LT = (B3 AND NOT A3) OR (EQ3 AND B2 AND NOT A2) OR (EQ3 AND EQ2 AND B1 AND NOT A1) OR (EQ3 AND EQ2 AND EQ1 AND B0 AND NOT A0)",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "A>Bout",
+        "formula": "A>Bout = GT OR (EQ AND NOT A=Bin AND NOT A<Bin)",
+        "type": "totem-pole",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      },
+      {
+        "pin": "A<Bout",
+        "formula": "A<Bout = LT OR (EQ AND NOT A=Bin AND NOT A>Bin)",
+        "type": "totem-pole",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      },
+      {
+        "pin": "A=Bout",
+        "formula": "A=Bout = EQ AND A=Bin",
+        "type": "totem-pole",
+        "source": "7-57, 7-58, 7-59, 7-63 (PDF pages 56, 57, 58, 62) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976"
+      }
+    ]
+  }
+}

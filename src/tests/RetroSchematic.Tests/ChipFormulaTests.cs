@@ -184,7 +184,11 @@ namespace RetroSchematic.Tests
             // and TIXL113 have no formulas: 433 -> 435 read
             // 2026-12-26: 7447 added from the TI 1976 data book (8: BI/RBO and the seven
             // segment outputs): 435 -> 443 read
-            Assert.That(read, Is.EqualTo(443));
+            // 2026-12-31: eighteen files added from their datasheets for the types the ND-500
+            // drawings write under their chips (Fairchild FAST 1985: 74F139, 74F153, 74F157, 74F169,
+            // 74F182, 74F240, 74F241, 74F244, 74F258, 74F280, 74F350, 74F373, 74F374, 74F533,
+            // 74F534; TI 1976: 74S85, 74S138, 74S153): 443 -> 483 read
+            Assert.That(read, Is.EqualTo(483));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -207,7 +211,13 @@ namespace RetroSchematic.Tests
             // 2026-12-26: 7492 (4, "QA = stateA" as in the 7493), 26LS31 (8) and 26LS32 (4), written
             // "... when G OR NOT /G; Z otherwise" as the 8831 is; what they do is in "behaviour" and
             // is held to the data sheets by LineDriverAndCounterChipTests: 481 -> 497 refused
-            Assert.That(refused, Is.EqualTo(497));
+            // 2026-12-31: the same eighteen files have 100 formulas, 40 read and 60 refused. Refused:
+            // the 56 outputs of the seven 3-state parts (74F240, 74F241, 74F244, 74F373, 74F374,
+            // 74F533, 74F534), written "/OE' ? ... : Z" as the 74F245 is; the 2 of the 74F169 in
+            // words ("Q0,Q1,Q2,Q3 = counter state bits 0..3"); and 2 among those of the 74S85 and
+            // the 74S153, which are written letter for letter as the 7485 and 74153 files write
+            // theirs: 497 -> 557 refused
+            Assert.That(refused, Is.EqualTo(557));
         }
     }
 }

@@ -1,0 +1,482 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F157",
+  "family": "74F",
+  "title": "Quad 2-input multiplexer",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1981), 54F/74F157 Quad 2-Input Multiplexer",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1981_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-44 (connection diagram, pin names, fan-out), 4-45 (truth table, logic equations, logic diagram), 4-46 (DC and AC characteristics) (PDF pages 81, 82, 83)",
+      "familyUsed": "74F157"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1981), section 3, Ratings, Specifications and Waveforms: Unit Loads (U.L.) and 54F/74F Family DC Characteristics",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1981_Fairchild_FAST_Data_Book.pdf",
+      "pages": "3-3, 3-4 (PDF pages 32, 33)",
+      "familyUsed": "74F157"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "S",
+      "role": "input",
+      "text": "select input, common to all four sections: low selects the I0 inputs, high the I1 inputs (truth table, page 4-45)"
+    },
+    {
+      "pin": 15,
+      "name": "E",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "7",
+        "9",
+        "12"
+      ],
+      "whenInactive": "low",
+      "text": "enable input, active low; while it is high all Z outputs are forced low regardless of all other inputs (page 4-45)"
+    },
+    {
+      "pin": 2,
+      "name": "I0a",
+      "role": "input",
+      "text": "source 0 data input of section a, passed to Za while S is low"
+    },
+    {
+      "pin": 3,
+      "name": "I1a",
+      "role": "input",
+      "text": "source 1 data input of section a, passed to Za while S is high"
+    },
+    {
+      "pin": 4,
+      "name": "Za",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section a, true (non-inverted) data: the I0 or I1 input picked by S; low while E is high"
+    },
+    {
+      "pin": 5,
+      "name": "I0b",
+      "role": "input",
+      "text": "source 0 data input of section b, passed to Zb while S is low"
+    },
+    {
+      "pin": 6,
+      "name": "I1b",
+      "role": "input",
+      "text": "source 1 data input of section b, passed to Zb while S is high"
+    },
+    {
+      "pin": 7,
+      "name": "Zb",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section b, true (non-inverted) data: the I0 or I1 input picked by S; low while E is high"
+    },
+    {
+      "pin": 14,
+      "name": "I0c",
+      "role": "input",
+      "text": "source 0 data input of section c, passed to Zc while S is low"
+    },
+    {
+      "pin": 13,
+      "name": "I1c",
+      "role": "input",
+      "text": "source 1 data input of section c, passed to Zc while S is high"
+    },
+    {
+      "pin": 12,
+      "name": "Zc",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section c, true (non-inverted) data: the I0 or I1 input picked by S; low while E is high"
+    },
+    {
+      "pin": 11,
+      "name": "I0d",
+      "role": "input",
+      "text": "source 0 data input of section d, passed to Zd while S is low"
+    },
+    {
+      "pin": 10,
+      "name": "I1d",
+      "role": "input",
+      "text": "source 1 data input of section d, passed to Zd while S is high"
+    },
+    {
+      "pin": 9,
+      "name": "Zd",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section d, true (non-inverted) data: the I0 or I1 input picked by S; low while E is high"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4",
+      "formula": "Za = /E' AND ((I1a AND S) OR (I0a AND S'))",
+      "text": "Za follows I0a when S is low and I1a when S is high; E high forces it low."
+    },
+    {
+      "output": "7",
+      "formula": "Zb = /E' AND ((I1b AND S) OR (I0b AND S'))",
+      "text": "Zb follows I0b when S is low and I1b when S is high; E high forces it low."
+    },
+    {
+      "output": "12",
+      "formula": "Zc = /E' AND ((I1c AND S) OR (I0c AND S'))",
+      "text": "Zc follows I0c when S is low and I1c when S is high; E high forces it low."
+    },
+    {
+      "output": "9",
+      "formula": "Zd = /E' AND ((I1d AND S) OR (I0d AND S'))",
+      "text": "Zd follows I0d when S is low and I1d when S is high; E high forces it low."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Page 4-44 gives loading in unit loads (U.L.) HIGH/LOW: every input 0.5/0.375, outputs Za-Zd 25/12.5. Page 3-3 defines the unit load as 40 uA in the HIGH state and 1.6 mA in the LOW state, so an input is 20 uA / 0.6 mA and an output drives 1.0 mA HIGH and 20 mA LOW. Commercial grade: VCC 5.0 V +/-5 %, TA 0 to 70 C (page 4-44). Supply current (page 4-46) ICC 15 typ, 23 max mA at VCC max, all inputs 4.5 V."
+  },
+  "timing": [
+    {
+      "from": "S",
+      "to": "Za, Zb, Zc, Zd",
+      "edge": "PLH",
+      "minNs": 4.5,
+      "typNs": 10.1,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "S",
+      "to": "Za, Zb, Zc, Zd",
+      "edge": "PHL",
+      "minNs": 3.5,
+      "typNs": 6.3,
+      "maxNs": 8.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/E",
+      "to": "Za, Zb, Zc, Zd",
+      "edge": "PLH",
+      "minNs": 5.0,
+      "typNs": 7.6,
+      "maxNs": 10,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/E",
+      "to": "Za, Zb, Zc, Zd",
+      "edge": "PHL",
+      "minNs": 3.8,
+      "typNs": 5.3,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0a, I1a",
+      "to": "Za",
+      "edge": "PLH",
+      "minNs": 3.8,
+      "typNs": 5.5,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0a, I1a",
+      "to": "Za",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0b, I1b",
+      "to": "Zb",
+      "edge": "PLH",
+      "minNs": 3.8,
+      "typNs": 5.5,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0b, I1b",
+      "to": "Zb",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0c, I1c",
+      "to": "Zc",
+      "edge": "PLH",
+      "minNs": 3.8,
+      "typNs": 5.5,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0c, I1c",
+      "to": "Zc",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0d, I1d",
+      "to": "Zd",
+      "edge": "PLH",
+      "minNs": 3.8,
+      "typNs": 5.5,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0d, I1d",
+      "to": "Zd",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "revisions": [
+    {
+      "revision": "A",
+      "part": "74F157A",
+      "sources": [
+        {
+          "document": "Fairchild FAST Data Book (1985), 54F/74F157A Quad 2-Input Multiplexer",
+          "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+          "pages": "4-69 (connection diagram, pin names, fan-out), 4-70 (truth table, logic equations, logic diagram), 4-71 (DC and AC characteristics) (PDF pages 114, 115, 116)",
+          "familyUsed": "74F157A"
+        },
+        {
+          "document": "Fairchild FAST Data Book (1985), section 3, Ratings, Specifications and Waveforms: unit loads and 54F/74F DC Family Characteristics",
+          "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+          "pages": "3-3, 3-10 (PDF pages 36, 43)",
+          "familyUsed": "74F157A"
+        }
+      ],
+      "timing": [
+        {
+          "from": "S",
+          "to": "Za, Zb, Zc, Zd",
+          "edge": "PLH",
+          "minNs": 4.0,
+          "typNs": 7.0,
+          "maxNs": 10.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "S",
+          "to": "Za, Zb, Zc, Zd",
+          "edge": "PHL",
+          "minNs": 3.0,
+          "typNs": 5.0,
+          "maxNs": 7.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "/E",
+          "to": "Za, Zb, Zc, Zd",
+          "edge": "PLH",
+          "minNs": 5.0,
+          "typNs": 7.0,
+          "maxNs": 9.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "/E",
+          "to": "Za, Zb, Zc, Zd",
+          "edge": "PHL",
+          "minNs": 2.5,
+          "typNs": 4.5,
+          "maxNs": 6.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0a, I1a",
+          "to": "Za",
+          "edge": "PLH",
+          "minNs": 2.5,
+          "typNs": 4.5,
+          "maxNs": 6.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0a, I1a",
+          "to": "Za",
+          "edge": "PHL",
+          "minNs": 2.5,
+          "typNs": 4.0,
+          "maxNs": 5.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0b, I1b",
+          "to": "Zb",
+          "edge": "PLH",
+          "minNs": 2.5,
+          "typNs": 4.5,
+          "maxNs": 6.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0b, I1b",
+          "to": "Zb",
+          "edge": "PHL",
+          "minNs": 2.5,
+          "typNs": 4.0,
+          "maxNs": 5.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0c, I1c",
+          "to": "Zc",
+          "edge": "PLH",
+          "minNs": 2.5,
+          "typNs": 4.5,
+          "maxNs": 6.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0c, I1c",
+          "to": "Zc",
+          "edge": "PHL",
+          "minNs": 2.5,
+          "typNs": 4.0,
+          "maxNs": 5.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0d, I1d",
+          "to": "Zd",
+          "edge": "PLH",
+          "minNs": 2.5,
+          "typNs": 4.5,
+          "maxNs": 6.0,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        },
+        {
+          "from": "I0d, I1d",
+          "to": "Zd",
+          "edge": "PHL",
+          "minNs": 2.5,
+          "typNs": 4.0,
+          "maxNs": 5.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+        }
+      ],
+      "electrical": {
+        "outputLowMaxCurrentMa": 20,
+        "outputHighMaxCurrentMa": -1,
+        "outputMaxVoltageV": null,
+        "inputSchmitt": false,
+        "notes": "1985 book, page 4-69: loading in unit loads HIGH/LOW, every input 0.5/0.375, outputs Za-Zd 25/12.5; page 3-3 of that book: a standard FAST output is rated IOH 1.0 mA (25 U.L.) and IOL 20 mA (12.5 U.L.), a single load input 20 uA / 0.6 mA. Supply current (page 4-71) ICC 15 typ, 23 max mA at VCC max, all inputs HIGH. The 74F commercial range (CL 50 pF) gives min/max: S to Zn tPLH 4.0/11.0, tPHL 3.0/8.0; E to Zn tPLH 5.0/11.0, tPHL 2.5/7.0; In to Zn tPLH 2.5/6.5, tPHL 2.0/7.0 ns."
+      }
+    }
+  ],
+  "unknown": [
+    "The load resistor and the waveforms of the delay measurements: the AC tables name only CL 50 pF and point to figures in section 3 of the books, which were not read.",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "The 20-pin LCC and PCC pin assignment that the 1985 book draws for the 74F157A (page 4-69) is not in this file as a case: the ordering letters of those cases are in section 5 of the book, which was not read."
+  ],
+  "notes": "Fairchild names the pins S, E (barred), I0a-I0d, I1a-I1d and Za-Zd; the TI 74157 file calls the same pins SELECT, STROBE, 1A-4A, 1B-4B and 1Y-4Y. Pin numbers are the same. The formulas are the logic equations of page 4-45. The top-level timing is the plain 74F157 of the 1981 book, 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-46); its 74F commercial range (CL 50 pF) gives min/max: S to Zn tPLH 4.5/15, tPHL 3.5/9.0; E to Zn tPLH 5.0/11.5, tPHL 3.8/8.0; In to Zn tPLH 3.8/8.0, tPHL 2.5/7.0 ns. The 1985 book lists only the 74F157A, with the same connection diagram, pin names, truth table and logic equations and shorter delays; it is the revision A set.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-44, 4-45, 4-46 (PDF pages 81, 82, 83) - Fairchild FAST Data Book, 1981, 54F/74F157",
+    "outputs": [
+      {
+        "pin": "Za",
+        "formula": "Za = /E' AND ((I1a AND S) OR (I0a AND S'))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/E",
+              "active": "low"
+            }
+          ],
+          "disabled": "0"
+        },
+        "source": "pages 4-44, 4-45, 4-46 (PDF pages 81, 82, 83) - Fairchild FAST Data Book, 1981, 54F/74F157 (truth table and logic equations, page 4-45)"
+      },
+      {
+        "pin": "Zb",
+        "formula": "Zb = /E' AND ((I1b AND S) OR (I0b AND S'))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/E",
+              "active": "low"
+            }
+          ],
+          "disabled": "0"
+        },
+        "source": "pages 4-44, 4-45, 4-46 (PDF pages 81, 82, 83) - Fairchild FAST Data Book, 1981, 54F/74F157 (truth table and logic equations, page 4-45)"
+      },
+      {
+        "pin": "Zc",
+        "formula": "Zc = /E' AND ((I1c AND S) OR (I0c AND S'))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/E",
+              "active": "low"
+            }
+          ],
+          "disabled": "0"
+        },
+        "source": "pages 4-44, 4-45, 4-46 (PDF pages 81, 82, 83) - Fairchild FAST Data Book, 1981, 54F/74F157 (truth table and logic equations, page 4-45)"
+      },
+      {
+        "pin": "Zd",
+        "formula": "Zd = /E' AND ((I1d AND S) OR (I0d AND S'))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/E",
+              "active": "low"
+            }
+          ],
+          "disabled": "0"
+        },
+        "source": "pages 4-44, 4-45, 4-46 (PDF pages 81, 82, 83) - Fairchild FAST Data Book, 1981, 54F/74F157 (truth table and logic equations, page 4-45)"
+      }
+    ]
+  }
+}

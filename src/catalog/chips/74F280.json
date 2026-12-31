@@ -1,0 +1,191 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F280",
+  "family": "74F",
+  "title": "9-bit parity generator/checker",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F280 9-Bit Parity Generator/Checker",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-189 (connection diagram, pin names, fan-out, truth table), 4-190 (logic diagram), 4-191 (DC and AC characteristics) (PDF pages 234, 235, 236)",
+      "familyUsed": "74F280"
+    },
+    {
+      "document": "Fairchild FAST Data Book (1985), section 3, Ratings, Specifications and Waveforms: unit loads and 54F/74F DC Family Characteristics",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "3-3, 3-10 (PDF pages 36, 43)",
+      "familyUsed": "74F280"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 3,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 8,
+      "name": "I0",
+      "role": "input",
+      "text": "data input I0, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 9,
+      "name": "I1",
+      "role": "input",
+      "text": "data input I1, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 10,
+      "name": "I2",
+      "role": "input",
+      "text": "data input I2, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 11,
+      "name": "I3",
+      "role": "input",
+      "text": "data input I3, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 12,
+      "name": "I4",
+      "role": "input",
+      "text": "data input I4, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 13,
+      "name": "I5",
+      "role": "input",
+      "text": "data input I5, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 1,
+      "name": "I6",
+      "role": "input",
+      "text": "data input I6, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 2,
+      "name": "I7",
+      "role": "input",
+      "text": "data input I7, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 4,
+      "name": "I8",
+      "role": "input",
+      "text": "data input I8, one of the nine inputs whose high levels are counted (truth table, page 4-189)"
+    },
+    {
+      "pin": 5,
+      "name": "SUM EVEN",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "even parity output: high when 0, 2, 4, 6 or 8 of the inputs I0 to I8 are high (truth table, page 4-189)"
+    },
+    {
+      "pin": 6,
+      "name": "SUM ODD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "odd parity output: high when 1, 3, 5, 7 or 9 of the inputs I0 to I8 are high (truth table, page 4-189)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "5",
+      "formula": "SUM EVEN = NOT (I0 XOR I1 XOR I2 XOR I3 XOR I4 XOR I5 XOR I6 XOR I7 XOR I8)",
+      "text": "High when an even number (0, 2, 4, 6, 8) of the inputs I0-I8 are high."
+    },
+    {
+      "output": "6",
+      "formula": "SUM ODD = I0 XOR I1 XOR I2 XOR I3 XOR I4 XOR I5 XOR I6 XOR I7 XOR I8",
+      "text": "High when an odd number (1, 3, 5, 7, 9) of the inputs I0-I8 are high."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Page 4-189 gives loading in unit loads (U.L.) HIGH/LOW: inputs I0-I8 0.5/0.375, both outputs 25/12.5. Page 3-3 defines the unit load as 40 uA HIGH and 1.6 mA LOW: a standard FAST output is rated IOH 1.0 mA (25 U.L.) and IOL 20 mA (12.5 U.L.), a single load input 20 uA / 0.6 mA. Supply current (page 4-191) ICC 25 typ, 38 max mA at VCC max."
+  },
+  "timing": [
+    {
+      "from": "I0, I1, I2, I3, I4, I5, I6, I7, I8",
+      "to": "SUM EVEN",
+      "edge": "PLH",
+      "minNs": 6.5,
+      "typNs": 10.0,
+      "maxNs": 15.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0, I1, I2, I3, I4, I5, I6, I7, I8",
+      "to": "SUM EVEN",
+      "edge": "PHL",
+      "minNs": 6.5,
+      "typNs": 11.0,
+      "maxNs": 16.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0, I1, I2, I3, I4, I5, I6, I7, I8",
+      "to": "SUM ODD",
+      "edge": "PLH",
+      "minNs": 6.5,
+      "typNs": 10.0,
+      "maxNs": 15.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "I0, I1, I2, I3, I4, I5, I6, I7, I8",
+      "to": "SUM ODD",
+      "edge": "PHL",
+      "minNs": 6.5,
+      "typNs": 11.0,
+      "maxNs": 16.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The load resistor and the waveforms of the delay measurements: the AC table names only CL 50 pF and points to figures in section 3 of the book, which were not read.",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "The 20-pin LCC and PCC pin assignment drawn on page 4-189 is not in this file as a case: the ordering letters of those cases are in section 5 of the book, which was not read."
+  ],
+  "notes": "Fairchild names the inputs I0-I8 and prints the outputs as a sigma with a small E and a small O; the pin name table calls them Even Parity Output and Odd Parity Output, the description Sum Even output and Sum Odd output, and this file names them SUM EVEN and SUM ODD. The TI 74S280 file calls the inputs A to I: A-F are I0-I5 (pins 8-13), G, H, I are I6, I7, I8 (pins 1, 2, 4); the outputs are on the same pins (5 and 6) and pin 3 is NC in both. Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-191); the 74F commercial range (CL 50 pF) gives min/max for both outputs: tPLH 6.5/16.0, tPHL 6.5/17.0 ns.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-189, 4-190, 4-191 (PDF pages 234, 235, 236) - Fairchild FAST Data Book, 1985, 54F/74F280",
+    "outputs": [
+      {
+        "pin": "SUM EVEN",
+        "formula": "SUM EVEN = NOT (I0 XOR I1 XOR I2 XOR I3 XOR I4 XOR I5 XOR I6 XOR I7 XOR I8)",
+        "type": "totem-pole",
+        "source": "pages 4-189, 4-190, 4-191 (PDF pages 234, 235, 236) - Fairchild FAST Data Book, 1985, 54F/74F280 (truth table, page 4-189)"
+      },
+      {
+        "pin": "SUM ODD",
+        "formula": "SUM ODD = I0 XOR I1 XOR I2 XOR I3 XOR I4 XOR I5 XOR I6 XOR I7 XOR I8",
+        "type": "totem-pole",
+        "source": "pages 4-189, 4-190, 4-191 (PDF pages 234, 235, 236) - Fairchild FAST Data Book, 1985, 54F/74F280 (truth table, page 4-189)"
+      }
+    ]
+  }
+}
