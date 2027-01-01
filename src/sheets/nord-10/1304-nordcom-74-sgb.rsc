@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-26T17:45:58Z"
+    "revision": 7,
+    "modified": "2027-01-01T21:25:04Z"
   },
   "sheet": {
     "id": "3B04",
@@ -179,6 +179,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322229-1.jpg",
+        "catalogueFile": "322229/322229-Component Side - PCB Version III using B2107.jpg",
         "side": "component",
         "version": "III",
         "variant": "using B2107",
@@ -186,6 +187,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322229-2.jpg",
+        "catalogueFile": "322229/322229-Solder Side - PCB Version III using B2107.jpg",
         "side": "solder",
         "version": "III",
         "variant": "using B2107",
@@ -193,6 +195,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322229-3.jpg",
+        "catalogueFile": "322229/322229-Component Side - PCB Version III using TMS4060.jpg",
         "side": "component",
         "version": "III",
         "variant": "using TMS4060",
@@ -200,6 +203,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322229-4.jpg",
+        "catalogueFile": "322229/322229-Solder Side - PCB Version III using TMS4060.jpg",
         "side": "solder",
         "version": "III",
         "variant": "using TMS4060",

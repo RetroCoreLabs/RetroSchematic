@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-12-30T12:54:00Z"
+    "revision": 4,
+    "modified": "2027-01-01T21:21:38Z"
   },
   "sheet": {
     "id": "5009",
@@ -176,6 +176,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-C1.jpg",
+        "catalogueFile": "322509/322509-Component Side - PCB Version C AMD.jpg",
         "side": "component",
         "version": "C",
         "variant": "AMD",
@@ -183,6 +184,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-C2.jpg",
+        "catalogueFile": "322509/322509-Solder Side - PCB Version C AMD.jpg",
         "side": "solder",
         "version": "C",
         "variant": "AMD",
@@ -190,6 +192,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-C3.jpg",
+        "catalogueFile": "322509/322509-Component Side - PCB Version C MMI.jpg",
         "side": "component",
         "version": "C",
         "variant": "MMI",
@@ -197,6 +200,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-C4.jpg",
+        "catalogueFile": "322509/322509-Solder Side - PCB Version C MMI.jpg",
         "side": "solder",
         "version": "C",
         "variant": "MMI",
@@ -204,6 +208,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-F1.jpg",
+        "catalogueFile": "322509/322509-Component Side - PCB Version F AMD.jpg",
         "side": "component",
         "version": "F",
         "variant": "AMD",
@@ -211,6 +216,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-F2.jpg",
+        "catalogueFile": "322509/322509-Solder Side - PCB Version F AMD.jpg",
         "side": "solder",
         "version": "F",
         "variant": "AMD",
@@ -218,6 +224,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-F3.jpg",
+        "catalogueFile": "322509/322509-Component Side - PCB Version F MMI.jpg",
         "side": "component",
         "version": "F",
         "variant": "MMI",
@@ -225,6 +232,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-322509-F4.jpg",
+        "catalogueFile": "322509/322509-Solder Side - PCB Version F MMI.jpg",
         "side": "solder",
         "version": "F",
         "variant": "MMI",

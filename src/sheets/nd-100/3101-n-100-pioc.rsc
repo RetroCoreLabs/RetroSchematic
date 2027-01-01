@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-23T21:50:02Z"
+    "revision": 5,
+    "modified": "2027-01-01T21:21:15Z"
   },
   "sheet": {
     "id": "3101",
@@ -335,6 +335,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-324001-E3.jpg",
+        "catalogueFile": "324001/324001-Component Side - PCB Version E HM4864.jpg",
         "side": "component",
         "version": "E",
         "variant": "HM4864",
@@ -342,6 +343,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-324001-E4.jpg",
+        "catalogueFile": "324001/324001-Solder Side - PCB Version E HM4864.jpg",
         "side": "solder",
         "version": "E",
         "variant": "HM4864",
@@ -349,6 +351,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-324001-E1.jpg",
+        "catalogueFile": "324001/324001-Component Side - PCB Version E TMS4164.jpg",
         "side": "component",
         "version": "E",
         "variant": "TMS4164",
@@ -356,6 +359,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-324001-E2.jpg",
+        "catalogueFile": "324001/324001-Solder Side - PCB Version E TMS4164.jpg",
         "side": "solder",
         "version": "E",
         "variant": "TMS4164",

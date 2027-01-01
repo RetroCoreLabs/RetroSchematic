@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T23:43:46Z"
+    "revision": 9,
+    "modified": "2027-01-01T21:23:32Z"
   },
   "sheet": {
     "id": "2A93",
@@ -1763,42 +1763,49 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-7.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version B.jpg",
         "side": "component",
         "version": "B",
         "caption": "Component side, PCB version B"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-8.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version B.jpg",
         "side": "solder",
         "version": "B",
         "caption": "Solder side, PCB version B"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-1.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version C.jpg",
         "side": "component",
         "version": "C",
         "caption": "Component side, PCB version C"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-2.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version C.jpg",
         "side": "solder",
         "version": "C",
         "caption": "Solder side, PCB version C"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-5.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version E.jpg",
         "side": "component",
         "version": "E",
         "caption": "Component side, PCB version E"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-6.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version E.jpg",
         "side": "solder",
         "version": "E",
         "caption": "Solder side, PCB version E"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-3.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version F old.jpg",
         "side": "component",
         "version": "F",
         "variant": "old",
@@ -1806,6 +1813,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-4.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version F old.jpg",
         "side": "solder",
         "version": "F",
         "variant": "old",
@@ -1813,6 +1821,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-9.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version F new.jpg",
         "side": "component",
         "version": "F",
         "variant": "new",
@@ -1820,6 +1829,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-10.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version F new.jpg",
         "side": "solder",
         "version": "F",
         "variant": "new",
@@ -1827,12 +1837,14 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-11.jpg",
+        "catalogueFile": "322174/322174-Component Side - PCB Version G.jpg",
         "side": "component",
         "version": "G",
         "caption": "Component side, PCB version G"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322174-12.jpg",
+        "catalogueFile": "322174/322174-Solder Side - PCB Version G.jpg",
         "side": "solder",
         "version": "G",
         "caption": "Solder side, PCB version G"

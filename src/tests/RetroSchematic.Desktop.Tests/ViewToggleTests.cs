@@ -130,6 +130,45 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void TheCataloguesWebAddress_IsInTheSettingsWindow_AndSavedToSettingsJson()
+        {
+            MainWindow w = Open(Blocks);
+            SettingsPage s = w.OpenSettings();
+            try
+            {
+                Assert.That(s.TextControls.Count, Is.EqualTo(RetroSchematic.Model.ToolSettings.Texts.Count));
+                Assert.That(s.TextControls["catalogue.webAddress"].Text, Is.EqualTo("https://ndlib.hackercorp.no/pcb/"));
+
+                // a new address is used and written
+                s.TextControls["catalogue.webAddress"].Text = "https://example.org/boards/";
+                s.ApplyChoices();
+                Assert.That(s.SaveProblem, Is.Null);
+                Assert.That(RetroSchematic.Model.ToolSettings.Current.CatalogueWebAddress, Is.EqualTo("https://example.org/boards/"));
+                Assert.That(RetroSchematic.Model.ToolSettings.Load(RetroSchematic.Model.ToolSettings.DefaultFile).CatalogueWebAddress, Is.EqualTo("https://example.org/boards/"));
+                Assert.That(RetroSchematic.Model.PcbCatalogue.WebAddress("324306/a.jpg"), Is.EqualTo("https://example.org/boards/324306/a.jpg"));
+
+                // a text that is no web address is named and the old address stays
+                s.TextControls["catalogue.webAddress"].Text = "boards";
+                s.ApplyChoices();
+                Assert.That(s.SaveProblem, Does.Contain("catalogue.webAddress"));
+                Assert.That(RetroSchematic.Model.ToolSettings.Current.CatalogueWebAddress, Is.EqualTo("https://example.org/boards/"));
+
+                // an empty box means the default
+                s.TextControls["catalogue.webAddress"].Text = "";
+                s.ApplyChoices();
+                Assert.That(s.SaveProblem, Is.Null);
+                Assert.That(RetroSchematic.Model.ToolSettings.Current.CatalogueWebAddress, Is.EqualTo("https://ndlib.hackercorp.no/pcb/"));
+            }
+            finally
+            {
+                RetroSchematic.Model.ToolSettings.Current = new RetroSchematic.Model.ToolSettings();
+                System.IO.File.Delete(RetroSchematic.Model.ToolSettings.DefaultFile);
+                s.Close();
+                w.Close();
+            }
+        }
+
+        [AvaloniaTest]
         public void TracePulse_OffOnOff_InTheSettingsWindow()
         {
             MainWindow w = Open(Blocks);

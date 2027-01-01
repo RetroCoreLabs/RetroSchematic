@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:54:22Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:01Z"
   },
   "sheet": {
     "id": "4A32",
@@ -182,6 +182,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-1.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D old, C2117.jpg",
         "side": "component",
         "version": "D",
         "variant": "old, C2117",
@@ -189,6 +190,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-2.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D old, C2117.jpg",
         "side": "solder",
         "version": "D",
         "variant": "old, C2117",
@@ -196,6 +198,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-3.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D old, MK4116.jpg",
         "side": "component",
         "version": "D",
         "variant": "old, MK4116",
@@ -203,6 +206,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-4.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D old, MK4116.jpg",
         "side": "solder",
         "version": "D",
         "variant": "old, MK4116",
@@ -210,6 +214,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-5.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D old, μPD416.jpg",
         "side": "component",
         "version": "D",
         "variant": "old, μPD416",
@@ -217,6 +222,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-6.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D old, μPD416.jpg",
         "side": "solder",
         "version": "D",
         "variant": "old, μPD416",
@@ -224,6 +230,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-17.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, C2117.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, C2117",
@@ -231,6 +238,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-18.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, C2117.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, C2117",
@@ -238,6 +246,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-19.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, HM4716.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, HM4716",
@@ -245,6 +254,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-20.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, HM4716.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, HM4716",
@@ -252,6 +262,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-7.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, MCM4116.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, MCM4116",
@@ -259,6 +270,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-8.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, MCM4116.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, MCM4116",
@@ -266,6 +278,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-9.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, MK4116.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, MK4116",
@@ -273,6 +286,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-10.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, MK4116.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, MK4116",
@@ -280,6 +294,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-11.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, MK4116 (nd-322395-11).jpg",
         "side": "component",
         "version": "D",
         "variant": "new, MK4116",
@@ -287,6 +302,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-12.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, MK4116 (nd-322395-12).jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, MK4116",
@@ -294,6 +310,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-13.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, TMS4116.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, TMS4116",
@@ -301,6 +318,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-14.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, TMS4116.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, TMS4116",
@@ -308,6 +326,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-15.jpg",
+        "catalogueFile": "322395/322395-Component Side - PCB Version D new, TMS4116 (nd-322395-15).jpg",
         "side": "component",
         "version": "D",
         "variant": "new, TMS4116",
@@ -315,6 +334,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322395-16.jpg",
+        "catalogueFile": "322395/322395-Solder Side - PCB Version D new, TMS4116 (nd-322395-16).jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, TMS4116",

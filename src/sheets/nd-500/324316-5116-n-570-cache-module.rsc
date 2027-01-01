@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-12-30T12:54:11Z"
+    "revision": 4,
+    "modified": "2027-01-01T21:21:47Z"
   },
   "sheet": {
     "id": "5116",
@@ -199,6 +199,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-A3.jpg",
+        "catalogueFile": "324316/324316-Component Side - PCB Version A D2147.jpg",
         "side": "component",
         "version": "A",
         "variant": "D2147",
@@ -206,6 +207,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-A4.jpg",
+        "catalogueFile": "324316/324316-Solder Side - PCB Version A D2147.jpg",
         "side": "solder",
         "version": "A",
         "variant": "D2147",
@@ -213,6 +215,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-A1.jpg",
+        "catalogueFile": "324316/324316-Component Side - PCB Version A HM6147.jpg",
         "side": "component",
         "version": "A",
         "variant": "HM6147",
@@ -220,6 +223,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-A2.jpg",
+        "catalogueFile": "324316/324316-Solder Side - PCB Version A HM6147.jpg",
         "side": "solder",
         "version": "A",
         "variant": "HM6147",
@@ -227,6 +231,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-D1.jpg",
+        "catalogueFile": "324316/324316-Component Side - PCB Version D HM6147.jpg",
         "side": "component",
         "version": "D",
         "variant": "HM6147",
@@ -234,6 +239,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-500/nd-324316-D2.jpg",
+        "catalogueFile": "324316/324316-Solder Side - PCB Version D HM6147.jpg",
         "side": "solder",
         "version": "D",
         "variant": "HM6147",

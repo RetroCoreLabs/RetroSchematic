@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T23:02:53Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:59Z"
   },
   "sheet": {
     "id": "3A11",
@@ -167,24 +167,28 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322380-1.jpg",
+        "catalogueFile": "322380/322380-Component Side - PCB Version B.jpg",
         "side": "component",
         "version": "B",
         "caption": "Component side, PCB version B"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322380-2.jpg",
+        "catalogueFile": "322380/322380-Solder Side - PCB Version B.jpg",
         "side": "solder",
         "version": "B",
         "caption": "Solder side, PCB version B"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322380-3.jpg",
+        "catalogueFile": "322380/322380-Component Side - PCB Version C.jpg",
         "side": "component",
         "version": "C",
         "caption": "Component side, PCB version C"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322380-4.jpg",
+        "catalogueFile": "322380/322380-Solder Side - PCB Version C.jpg",
         "side": "solder",
         "version": "C",
         "caption": "Solder side, PCB version C"

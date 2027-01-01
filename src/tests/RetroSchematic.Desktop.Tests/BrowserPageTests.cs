@@ -1915,6 +1915,53 @@ namespace RetroSchematic.Desktop.Tests
             }
         }
 
+        // Card 3023 has no photo file; it links its photos in the ND PCB catalogue. The "show" picker lists the
+        // linked photos that have a place in the catalogue, and a picked one is fetched from the catalogue's site.
+        private const string CardMegalink = "nd-100/3023-n-100-megalink-interface.rsc";
+        private const string MegalinkPhotoOnTheWeb = "https://ndlib.hackercorp.no/pcb/322623/322623-Component%20Side%20-%20PCB%20Version%20D.jpg";
+
+        [AvaloniaTest]
+        public async Task APhotoTheCardOnlyLinks_IsFetchedFromTheCatalogueSite()
+        {
+            int sources = NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3023-n-100-megalink-interface.rsc")).Sources?.Count ?? 0;
+            // entry 1 is the drawing, then the original pages, then the first linked photo
+            FolderPageData data = new("?card=" + CardMegalink + "&show=" + (sources + 2).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            data.WebFiles[MegalinkPhotoOnTheWeb] = Path.Combine(TestContext.CurrentContext.TestDirectory, SequencerPhoto);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(data.WebAsked, Is.EqualTo(new List<string> { MegalinkPhotoOnTheWeb }), view.Status);
+                Assert.That(view.Status, Does.Contain(MegalinkPhotoOnTheWeb + ": ").And.Contain(" pixels."), "the photo is shown");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ALinkedPhotoTheCatalogueSiteDoesNotHandOver_IsSaidPlainly()
+        {
+            int sources = NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3023-n-100-megalink-interface.rsc")).Sources?.Count ?? 0;
+            FolderPageData data = new("?card=" + CardMegalink + "&show=" + (sources + 2).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(data.WebAsked, Is.EqualTo(new List<string> { MegalinkPhotoOnTheWeb }), view.Status);
+                Assert.That(view.Status, Does.Contain("the photo could not be fetched from the ND PCB catalogue's site (" + MegalinkPhotoOnTheWeb + ")")
+                    .And.Contain("catalogue.webAddress"), view.Status);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
         [AvaloniaTest]
         public async Task TheWholeCardView_ListsTheBlocks_AndATickFoldsOne()
         {

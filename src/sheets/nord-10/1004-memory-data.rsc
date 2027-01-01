@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-26T01:33:45Z"
+    "revision": 12,
+    "modified": "2027-01-01T21:21:55Z"
   },
   "sheet": {
     "id": "2A04",
@@ -3383,12 +3383,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322003-1.jpg",
+        "catalogueFile": "322003/322003-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322003-2.jpg",
+        "catalogueFile": "322003/322003-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"

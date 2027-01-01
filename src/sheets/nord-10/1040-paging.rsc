@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:00Z"
+    "revision": 8,
+    "modified": "2027-01-01T21:22:36Z"
   },
   "sheet": {
     "id": "2A40",
@@ -1419,30 +1419,35 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-1.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-2.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-3.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version IV.jpg",
         "side": "component",
         "version": "IV",
         "caption": "Component side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-4.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version IV.jpg",
         "side": "solder",
         "version": "IV",
         "caption": "Solder side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-9.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version IV dummy card.jpg",
         "side": "component",
         "version": "IV",
         "variant": "dummy card",
@@ -1450,6 +1455,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-10.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version IV dummy card.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "dummy card",
@@ -1457,6 +1463,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-5.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version V MMI6531.jpg",
         "side": "component",
         "version": "V",
         "variant": "MMI6531",
@@ -1464,6 +1471,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-6.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version V MMI6531.jpg",
         "side": "solder",
         "version": "V",
         "variant": "MMI6531",
@@ -1471,6 +1479,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-7.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version V DM74200.jpg",
         "side": "component",
         "version": "V",
         "variant": "DM74200",
@@ -1478,6 +1487,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-8.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version V DM74200.jpg",
         "side": "solder",
         "version": "V",
         "variant": "DM74200",
@@ -1485,6 +1495,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-11.jpg",
+        "catalogueFile": "322039/322039-Component Side - PCB Version F SN74201.jpg",
         "side": "component",
         "version": "F",
         "variant": "SN74201",
@@ -1492,6 +1503,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322039-12.jpg",
+        "catalogueFile": "322039/322039-Solder Side - PCB Version F SN74201.jpg",
         "side": "solder",
         "version": "F",
         "variant": "SN74201",

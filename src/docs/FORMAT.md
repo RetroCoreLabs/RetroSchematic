@@ -276,7 +276,10 @@ version). A new program that writes sheet files must raise the stamp too.
   `pages.chipsPerPage` 16, `layout.maxWiredPins` 6, `layout.wireReach` 420, `wholeCard.longHop`
   3000, `wholeCard.reach` 240 (drawing units), `router.bendCost` 6, `truthTable.maxInputs` 8,
   `sim.maxPassesAtOneMoment` 100000, `passives.maxCount` 32, `pack.dpi` 300, `edit.moveThreshold`
-  3 and `edit.wireReach` 3 (`RetroSchematic.Model/ToolSettings.cs`).
+  3 and `edit.wireReach` 3 (`RetroSchematic.Model/ToolSettings.cs`). The same file holds one web
+  address, `catalogue.webAddress`: where the ND PCB catalogue's board photos are on the web
+  (default `https://ndlib.hackercorp.no/pcb/`). A photo a card names in the catalogue and does not
+  carry is fetched from there; change it when the site moves.
 
   ```json
   "display": { "nameStyle": "subscript", "buses": false }
@@ -543,7 +546,8 @@ from) and `note`.
 `catalogueFile` (optional): the same picture in the ND PCB catalogue, as the board's folder and
 the catalogue's own file name with a forward slash between, such as
 `324306/324306-Component Side - PCB Version E.jpg`. The import from the catalogue writes it. The
-catalogue's web site keeps every photo under that name (`https://ndlib.hackercorp.no/pcb/`, then
+catalogue's web site keeps every photo under that name (`https://ndlib.hackercorp.no/pcb/`
+unless the setting `catalogue.webAddress` in the settings file names another place, then
 the folder and the file name), so a copy of the library that leaves the picture files out can
 fetch a photo there: the page for the web browser is built without the photos of the ND-500
 cards and does so. A text that is not one folder and one file name is refused when the card is
@@ -684,7 +688,7 @@ never change what is connected. How to fill them in: [CARD-LIBRARY.md](CARD-LIBR
 | Field | What it is |
 |---|---|
 | `originalPages[]` | every original schematic page known: `document` (a path under `src/` when in the repository, else its name and "kept outside the repository"), `pdfPage`, `sheetNumber`, `revision` and `title` as written in the title block, `source` (its place in `sources`, 1 = first, when the file holds the picture), `confidence`, `note` |
-| `photoLinks[]` | board photos kept on the web, not in the file: `url`, `side` (`component` or `solder`), `version`, `variant`, `caption`, `note` |
+| `photoLinks[]` | board photos kept on the web, not in the file: `url`, `catalogueFile` (the picture's folder and file name in the ND PCB catalogue, as in `photos[].catalogueFile`), `side` (`component` or `solder`), `version`, `variant`, `caption`, `note` |
 | `links[]` | web pages about the card: `url`, `what` |
 | `note` | free text |
 
@@ -692,6 +696,10 @@ A url starts with `http://` or `https://`. Photos are packed in the file (`photo
 card with our drawing; every other card carries `photoLinks`. `retroschematic import-board
 <sheet> <pcb.json> [number] --links` fills `board` from the ND PCB catalogue and writes the
 catalogue's photos as links (the picture name taken relative to the board's catalogue page).
+A link whose picture is in the catalogue's copy also gets `catalogueFile`. The program shows a
+linked photo by fetching it from the catalogue's web site under that name; the site's address is
+the setting `catalogue.webAddress` in the settings file. A link without `catalogueFile` is listed
+and not shown.
 
 **`io`** - the card's I/O description. All numbers are octal, written as text. Every entry has
 `confidence`: `proven` (an ND manual or the card drawing says it), `inferred` (worked out; for

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:59:44Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:39Z"
   },
   "sheet": {
     "id": "4A67",
@@ -156,6 +156,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-1.jpg",
+        "catalogueFile": "322417/322417-Component Side - PCB Version D old, 48bits.jpg",
         "side": "component",
         "version": "D",
         "variant": "old, 48bits",
@@ -163,6 +164,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-2.jpg",
+        "catalogueFile": "322417/322417-Solder Side - PCB Version D old, 48bits.jpg",
         "side": "solder",
         "version": "D",
         "variant": "old, 48bits",
@@ -170,6 +172,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-3.jpg",
+        "catalogueFile": "322417/322417-Component Side - PCB Version D new, 48bits.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, 48bits",
@@ -177,6 +180,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-4.jpg",
+        "catalogueFile": "322417/322417-Solder Side - PCB Version D new, 48bits.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, 48bits",
@@ -184,6 +188,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-5.jpg",
+        "catalogueFile": "322417/322417-Component Side - PCB Version D new, 32bits.jpg",
         "side": "component",
         "version": "D",
         "variant": "new, 32bits",
@@ -191,6 +196,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322417-6.jpg",
+        "catalogueFile": "322417/322417-Solder Side - PCB Version D new, 32bits.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new, 32bits",

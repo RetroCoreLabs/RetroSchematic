@@ -291,6 +291,16 @@ namespace RetroSchematic.Tests
             Assert.That(links[0].Url, Is.EqualTo("http://norsk-data.com/hardware/nd-10/nd-322049-3.jpg"));
             Assert.That(links[1].Side, Is.EqualTo(BoardSide.Solder));
             Assert.That(links[0].Note, Is.Null, "the picture is in the local catalogue");
+            // the place the program fetches it from: the catalogue's folder and file name
+            Assert.That(links[0].CatalogueFile, Does.StartWith("322049/").And.EndWith(".jpg"));
+            Assert.That(PcbCatalogue.CatalogueFileProblem(links[0].CatalogueFile), Is.Null);
+            Assert.That(PcbCatalogue.WebAddress(links[0].CatalogueFile!), Does.StartWith("https://ndlib.hackercorp.no/pcb/322049/"));
+
+            // written and read back with the card, and a place that is no folder and file name is refused
+            Netlist back = NetlistReader.Parse(NetlistReader.Write(e.Root));
+            Assert.That(back.Card!.PhotoLinks![0].CatalogueFile, Is.EqualTo(links[0].CatalogueFile));
+            back.Card.PhotoLinks[0].CatalogueFile = "no-folder.jpg";
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(back)));
             Assert.That(e.Root.Card.Links![0].Url, Is.EqualTo("http://norsk-data.com/hardware/nd-10/nd-322049.html"));
             Assert.That(CardFacts.Detect(e.Root).ComponentPhoto, Is.EqualTo(CardHas.Linked));
         }

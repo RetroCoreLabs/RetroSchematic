@@ -14,8 +14,8 @@ using System.Text.Json;
 namespace RetroSchematic.Model
 {
     /// <summary>
-    /// The fixed numbers of the program (page split, wire limits, step limits), each with its
-    /// default and a short reason, kept in one settings file beside the window's own settings:
+    /// The fixed numbers of the program (page split, wire limits, step limits) and its web
+    /// addresses that may change, each with its default and a short reason, kept in one settings file beside the window's own settings:
     /// settings.json in the Settings folder of RetroSchematic's data root (the window and the command-line tool set
     /// <see cref="DirectoryOverride"/> to it at start). The window, the command-line tool and the MCP
     /// server read the same file (<see cref="LoadDefaultFile"/>). With no file, or a file that
@@ -54,9 +54,18 @@ namespace RetroSchematic.Model
                 "The RetroSchematic window program serves MCP on this port on 127.0.0.1 only, at http://127.0.0.1:PORT/mcp, while it runs (McpHttpServer). A second window finds the port taken, says so in its status bar and does not serve."),
         };
 
+        // the settings that are a text; so far each is a web address
+        private static readonly ToolTextSetting[] s_texts =
+        {
+            new("catalogue.webAddress", PcbCatalogue.WebBase,
+                "Where the ND PCB catalogue's board photos are on the web: one folder per board under this address, with the photos under the file names the catalogue gives. A photo a card names in the catalogue and does not carry itself is fetched from here (PcbCatalogue.WebAddress). Change it when the site moves."),
+        };
+
         private static ToolSettings s_current = new();
 
         private readonly double[] _values;
+
+        private readonly string[] _texts;
 
         /// <summary>
         /// Settings with every value at its default.
@@ -66,6 +75,9 @@ namespace RetroSchematic.Model
             _values = new double[s_all.Length];
             for (int i = 0; i < s_all.Length; i++)
                 _values[i] = s_all[i].Default;
+            _texts = new string[s_texts.Length];
+            for (int i = 0; i < s_texts.Length; i++)
+                _texts[i] = s_texts[i].Default;
         }
 
         /// <summary>
@@ -85,9 +97,14 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// Every setting the file can hold, in the file's order.
+        /// Every number the file can hold, in the file's order.
         /// </summary>
         public static IReadOnlyList<ToolSetting> All => s_all;
+
+        /// <summary>
+        /// Every text the file can hold, in the file's order after the numbers.
+        /// </summary>
+        public static IReadOnlyList<ToolTextSetting> Texts => s_texts;
 
         /// <summary>
         /// The settings file beside the window's ui-settings.json.
@@ -161,6 +178,12 @@ namespace RetroSchematic.Model
         public int McpPort => (int)_values[12];
 
         /// <summary>
+        /// The web address the ND PCB catalogue's board photos are under, ending in a slash
+        /// (default <see cref="PcbCatalogue.WebBase"/>).
+        /// </summary>
+        public string CatalogueWebAddress => _texts[0].EndsWith('/') ? _texts[0] : _texts[0] + "/";
+
+        /// <summary>
         /// The value of a setting by its key.
         /// </summary>
         /// <param name="key">
@@ -195,6 +218,42 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// The value of a text setting by its key.
+        /// </summary>
+        /// <param name="key">
+        /// The key, such as <c>catalogue.webAddress</c>.
+        /// </param>
+        /// <returns>
+        /// The text.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// No text setting has that key.
+        /// </exception>
+        public string GetText(string key) => _texts[TextIndexOf(key)];
+
+        /// <summary>
+        /// Sets a text setting by its key.
+        /// </summary>
+        /// <param name="key">
+        /// The key.
+        /// </param>
+        /// <param name="value">
+        /// The new text: a full web address that starts with http:// or https:// (the text
+        /// settings are web addresses). Spaces round it are left out.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// No text setting has that key, or the text is not such an address.
+        /// </exception>
+        public void SetText(string key, string value)
+        {
+            int i = TextIndexOf(key);
+            string text = (value ?? "").Trim();
+            if (!Uri.TryCreate(text, UriKind.Absolute, out Uri? address) || (address.Scheme != Uri.UriSchemeHttp && address.Scheme != Uri.UriSchemeHttps))
+                throw new ArgumentException(key + ": \"" + text + "\" is not a web address that starts with http:// or https://.", nameof(value));
+            _texts[i] = text;
+        }
+
+        /// <summary>
         /// Reads a settings file. A missing file gives the defaults; a value the file leaves out
         /// keeps its default.
         /// </summary>
@@ -206,7 +265,7 @@ namespace RetroSchematic.Model
         /// </returns>
         /// <exception cref="InvalidDataException">
         /// The file is not a settings file, names a key that does not exist, or holds a value that
-        /// is not a whole number of at least 1.
+        /// is not a whole number of at least 1 (a number) or not a web address (a text).
         /// </exception>
         public static ToolSettings Load(string path)
         {
@@ -220,11 +279,15 @@ namespace RetroSchematic.Model
             {
                 JsonElement e = list[i];
                 string key = e.TryGetProperty("key", out JsonElement k) && k.ValueKind == JsonValueKind.String ? k.GetString()! : "";
-                if (!e.TryGetProperty("value", out JsonElement v) || v.ValueKind != JsonValueKind.Number)
-                    throw new InvalidDataException(path + ": setting " + key + " has no number \"value\".");
+                bool text = IsText(key);
+                if (!e.TryGetProperty("value", out JsonElement v) || v.ValueKind != (text ? JsonValueKind.String : JsonValueKind.Number))
+                    throw new InvalidDataException(path + ": setting " + key + " has no " + (text ? "text" : "number") + " \"value\".");
                 try
                 {
-                    s.Set(key, v.GetDouble());
+                    if (text)
+                        s.SetText(key, v.GetString()!);
+                    else
+                        s.Set(key, v.GetDouble());
                 }
                 catch (ArgumentException ex)
                 {
@@ -294,6 +357,16 @@ namespace RetroSchematic.Model
                     w.WriteString("reason", s_all[i].Reason);
                     w.WriteEndObject();
                 }
+                for (int i = 0; i < s_texts.Length; i++)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("key", s_texts[i].Key);
+                    w.WriteString("value", _texts[i]);
+                    w.WriteString("default", s_texts[i].Default);
+                    w.WriteString("unit", "web address");
+                    w.WriteString("reason", s_texts[i].Reason);
+                    w.WriteEndObject();
+                }
                 w.WriteEndArray();
                 w.WriteEndObject();
             }
@@ -315,6 +388,11 @@ namespace RetroSchematic.Model
                 if (_values[i] != s_all[i].Default)
                     sb.Append(CultureInfo.InvariantCulture, $"{s_all[i].Key} = {_values[i]} (default {s_all[i].Default})\n");
             }
+            for (int i = 0; i < s_texts.Length; i++)
+            {
+                if (!string.Equals(_texts[i], s_texts[i].Default, StringComparison.Ordinal))
+                    sb.Append(s_texts[i].Key).Append(" = ").Append(_texts[i]).Append(" (default ").Append(s_texts[i].Default).Append(")\n");
+            }
             return sb.ToString();
         }
 
@@ -326,6 +404,26 @@ namespace RetroSchematic.Model
                     return i;
             }
             throw new ArgumentException("No setting is called " + key + ".", nameof(key));
+        }
+
+        private static bool IsText(string key)
+        {
+            for (int i = 0; i < s_texts.Length; i++)
+            {
+                if (s_texts[i].Key == key)
+                    return true;
+            }
+            return false;
+        }
+
+        private static int TextIndexOf(string key)
+        {
+            for (int i = 0; i < s_texts.Length; i++)
+            {
+                if (s_texts[i].Key == key)
+                    return i;
+            }
+            throw new ArgumentException("No text setting is called " + key + ".", nameof(key));
         }
     }
 
@@ -346,4 +444,19 @@ namespace RetroSchematic.Model
     /// What it does and why, in a sentence or two.
     /// </param>
     public sealed record ToolSetting(string Key, double Default, string Unit, string Reason);
+
+    /// <summary>
+    /// One text of the program that may change (a web address): its key in the settings file, its
+    /// default and the reason it exists.
+    /// </summary>
+    /// <param name="Key">
+    /// The key, such as <c>catalogue.webAddress</c>.
+    /// </param>
+    /// <param name="Default">
+    /// The text the program uses when the file does not set it.
+    /// </param>
+    /// <param name="Reason">
+    /// What it is for, in a sentence or two.
+    /// </param>
+    public sealed record ToolTextSetting(string Key, string Default, string Reason);
 }

@@ -29,7 +29,8 @@ namespace RetroSchematic.Model
         public const string DocumentName = "ND PCB catalogue (pcb.json, scraped from norsk-data.com)";
 
         /// <summary>
-        /// Where the catalogue's photos are on the web: the ND Library site keeps the catalogue's
+        /// Where the catalogue's photos are on the web unless the settings say another place
+        /// (<c>catalogue.webAddress</c> in <see cref="ToolSettings"/>): the ND Library site keeps the catalogue's
         /// own pcb.json and, under this address, one folder per board with its photos under the
         /// file names the catalogue gives.
         /// </summary>
@@ -188,7 +189,8 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// The web address of a catalogue photo: <see cref="WebBase"/>, then the folder and the
+        /// The web address of a catalogue photo: the catalogue's address in the settings
+        /// (<see cref="ToolSettings.CatalogueWebAddress"/>, <see cref="WebBase"/> unless changed), then the folder and the
         /// file name, each escaped on its own so a space or a bracket in a name stays one part.
         /// </summary>
         /// <param name="catalogueFile">
@@ -207,7 +209,7 @@ namespace RetroSchematic.Model
             if (problem != null)
                 throw new ArgumentException(problem, nameof(catalogueFile));
             string[] parts = catalogueFile.Split('/');
-            System.Text.StringBuilder sb = new(WebBase);
+            System.Text.StringBuilder sb = new(ToolSettings.Current.CatalogueWebAddress);
             for (int i = 0; i < parts.Length; i++)
             {
                 if (i > 0)

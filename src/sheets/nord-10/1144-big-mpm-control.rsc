@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:56:21Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:15Z"
   },
   "sheet": {
     "id": "4A44",
@@ -167,6 +167,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-C3.jpg",
+        "catalogueFile": "322078/322078-Component Side - PCB Version C old.jpg",
         "side": "component",
         "version": "C",
         "variant": "old",
@@ -174,6 +175,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-C4.jpg",
+        "catalogueFile": "322078/322078-Solder Side - PCB Version C old.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old",
@@ -181,6 +183,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-C1.jpg",
+        "catalogueFile": "322078/322078-Component Side - PCB Version C new.jpg",
         "side": "component",
         "version": "C",
         "variant": "new",
@@ -188,6 +191,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-C2.jpg",
+        "catalogueFile": "322078/322078-Solder Side - PCB Version C new.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new",
@@ -195,12 +199,14 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-F1.jpg",
+        "catalogueFile": "322078/322078-Component Side - PCB Version F.jpg",
         "side": "component",
         "version": "F",
         "caption": "Component side, PCB version F"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322078-F2.jpg",
+        "catalogueFile": "322078/322078-Solder Side - PCB Version F.jpg",
         "side": "solder",
         "version": "F",
         "caption": "Solder side, PCB version F"

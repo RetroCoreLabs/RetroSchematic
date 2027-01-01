@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:09:14Z"
+    "revision": 11,
+    "modified": "2027-01-01T21:20:53Z"
   },
   "sheet": {
     "id": "3006",
@@ -1776,12 +1776,14 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-322606-G1.jpg",
+        "catalogueFile": "322606/322606-Component Side - PCB Version G.jpg",
         "side": "component",
         "version": "G",
         "caption": "Component side, PCB version G"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-322606-G2.jpg",
+        "catalogueFile": "322606/322606-Solder Side - PCB Version G.jpg",
         "side": "solder",
         "version": "G",
         "caption": "Solder side, PCB version G"

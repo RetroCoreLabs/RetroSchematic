@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:54:47Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:08Z"
   },
   "sheet": {
     "id": "4A35",
@@ -167,6 +167,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-3.jpg",
+        "catalogueFile": "322070/322070-Component Side - PCB Version C old.jpg",
         "side": "component",
         "version": "C",
         "variant": "old",
@@ -174,6 +175,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-4.jpg",
+        "catalogueFile": "322070/322070-Solder Side - PCB Version C old.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old",
@@ -181,6 +183,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-5.jpg",
+        "catalogueFile": "322070/322070-Component Side - PCB Version C new.jpg",
         "side": "component",
         "version": "C",
         "variant": "new",
@@ -188,6 +191,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-6.jpg",
+        "catalogueFile": "322070/322070-Solder Side - PCB Version C new.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new",
@@ -195,12 +199,14 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-1.jpg",
+        "catalogueFile": "322070/322070-Component Side - PCB Version E.jpg",
         "side": "component",
         "version": "E",
         "caption": "Component side, PCB version E"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322070-2.jpg",
+        "catalogueFile": "322070/322070-Solder Side - PCB Version E.jpg",
         "side": "solder",
         "version": "E",
         "caption": "Solder side, PCB version E"

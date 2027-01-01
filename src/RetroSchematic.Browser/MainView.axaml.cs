@@ -329,6 +329,11 @@ namespace RetroSchematic.Browser
         // the picture file behind each entry of the "show" picker; null for the drawing
         private readonly List<string?> _showFiles = new();
 
+        // the entries of _showFiles that are not a file of the card but the web address of a photo the card
+        // links in the ND PCB catalogue, and the photos fetched from those addresses so far
+        private readonly HashSet<string> _showLinked = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, byte[]> _linkedPhotos = new(StringComparer.Ordinal);
+
         // the board type of the card shown (catalog/boards), or null, and then why there is none
         private BoardTemplate? _template;
         private string _templateProblem = "";
@@ -3220,9 +3225,33 @@ namespace RetroSchematic.Browser
                 names.Add((photo.Side == BoardSide.Component ? "PCB front: " : "PCB back: ") + photo.File);
                 _showFiles.Add(photo.File);
             }
+            // a side the card has no photo file of: the photos it links in the ND PCB catalogue, which are
+            // fetched from the catalogue's web site (the desktop window does the same)
+            _showLinked.Clear();
+            AddLinkedShows(n, BoardSide.Component, names);
+            AddLinkedShows(n, BoardSide.Solder, names);
             _shows.ItemsSource = names;
             _shows.SelectedIndex = Math.Clamp(_showAtStart, 1, names.Count) - 1;
             _showAtStart = 1;
+        }
+
+        // Adds the linked photos of one side to the "show" picker, when the card has no photo file of that side.
+        private void AddLinkedShows(Netlist n, BoardSide side, List<string> names)
+        {
+            for (int i = 0; n.Photos != null && i < n.Photos.Count; i++)
+            {
+                if (n.Photos[i].Side == side)
+                    return;
+            }
+            List<CardPhotoLink> links = LinkedPhotos.Of(n, side);
+            for (int i = 0; i < links.Count; i++)
+            {
+                string address = LinkedPhotos.Address(links[i]);
+                if (!_showLinked.Add(address))
+                    continue;
+                names.Add((side == BoardSide.Component ? "PCB front (ND PCB catalogue): " : "PCB back (ND PCB catalogue): ") + LinkedPhotos.Title(links[i]));
+                _showFiles.Add(address);
+            }
         }
 
         // An entry was picked in the "show" picker.
@@ -3240,11 +3269,48 @@ namespace RetroSchematic.Browser
             Track(ShowPictureAndReportAsync(_session, file));
         }
 
+        // Fetches a photo the card links in the ND PCB catalogue from the catalogue's web site, once, and
+        // shows it in the picture view. A fetch that fails is said with the address and the setting that
+        // holds the site's address; nothing is shown in the photo's place.
+        private async Task ShowLinkedPictureAsync(SheetSession session, string address)
+        {
+            if (!_linkedPhotos.TryGetValue(address, out byte[]? bytes))
+            {
+                Status = "Fetching " + address + " ...";
+                try
+                {
+                    bytes = await _data.FetchWebAsync(address);
+                }
+                catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException)
+                {
+                    throw new IOException("the photo could not be fetched from the ND PCB catalogue's site (" + address + "): " + ex.Message
+                        + " The site's address is catalogue.webAddress in the settings.", ex);
+                }
+                _linkedPhotos[address] = bytes;
+            }
+            _image.SetPicture(bytes, "");
+            // a linked photo is none of the card's files: this takes away the boxes of the picture shown before
+            ShowPhotoBoxes(session, address);
+            _canvas.IsVisible = false;
+            _image.IsVisible = true;
+            _wholeCard.IsEnabled = false;
+            _up.IsEnabled = false;
+            ShowEditButtons();
+            Dispatcher.UIThread.Post(_image.Fit, DispatcherPriority.Loaded);
+            Status = _opened + "   |   " + address + ": " + (bytes.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB"
+                + (_image.Bitmap == null ? ". " + _image.EmptyText : ", "
+                + _image.Bitmap.PixelSize.Width.ToString(CultureInfo.InvariantCulture) + " x "
+                + _image.Bitmap.PixelSize.Height.ToString(CultureInfo.InvariantCulture) + " pixels.");
+        }
+
         private async Task ShowPictureAndReportAsync(SheetSession session, string file)
         {
             try
             {
-                await ShowPictureAsync(session, file);
+                if (_showLinked.Contains(file))
+                    await ShowLinkedPictureAsync(session, file);
+                else
+                    await ShowPictureAsync(session, file);
             }
             catch (Exception ex)
             {

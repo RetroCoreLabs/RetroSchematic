@@ -304,6 +304,11 @@ namespace RetroSchematic.Cli
                     Console.WriteLine(string.Create(System.Globalization.CultureInfo.InvariantCulture,
                         $"{s.Key} = {ToolSettings.Current.Get(s.Key)} {s.Unit} (default {s.Default}): {s.Reason}"));
                 }
+                for (int i = 0; i < ToolSettings.Texts.Count; i++)
+                {
+                    ToolTextSetting s = ToolSettings.Texts[i];
+                    Console.WriteLine(s.Key + " = " + ToolSettings.Current.GetText(s.Key) + " (default " + s.Default + "): " + s.Reason);
+                }
                 return 0;
             }
 

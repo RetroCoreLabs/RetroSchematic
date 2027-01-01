@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T20:01:37Z"
+    "revision": 9,
+    "modified": "2027-01-01T21:23:46Z"
   },
   "sheet": {
     "id": "4A08",
@@ -647,18 +647,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322365-1.jpg",
+        "catalogueFile": "322365/322365-Component Side - PCB Version D.jpg",
         "side": "component",
         "version": "D",
         "caption": "Component side, PCB version D"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322365-2.jpg",
+        "catalogueFile": "322365/322365-Solder Side - PCB Version D.jpg",
         "side": "solder",
         "version": "D",
         "caption": "Solder side, PCB version D"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322365-3.jpg",
+        "catalogueFile": "322365/322365-Component Side - PCB Version D with heatsink.jpg",
         "side": "component",
         "version": "D",
         "variant": "with heatsink",
@@ -666,6 +669,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322365-4.jpg",
+        "catalogueFile": "322365/322365-Solder Side - PCB Version D with heatsink.jpg",
         "side": "solder",
         "version": "D",
         "variant": "with heatsink",

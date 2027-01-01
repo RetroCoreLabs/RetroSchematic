@@ -81,7 +81,9 @@ retroschematic import-board <sheet> <pcb.json> <part number> --links
 ```
 
 `--links` keeps the photos on the web (`card.photoLinks`); leave it out only for a card we
-draw, so its photos are packed for the photo views. The board is found by part number. When two
+draw, so its photos are packed for the photo views. A linked photo that is in the catalogue's
+copy gets its place there (`catalogueFile`), and the program shows it in the PCB views by
+fetching it from the catalogue's web site. The board is found by part number. When two
 boards share a part number (an NEC CCIS edition such as `322610NCCI`), the board whose photo
 folder is named the part number is taken, and the card note says the other exists. A card the
 catalogue lacks gets `board.number`, `board.title` and `board.ndSystem` by hand, and a note.

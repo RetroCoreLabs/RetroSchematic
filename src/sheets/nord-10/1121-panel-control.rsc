@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:45Z"
+    "revision": 8,
+    "modified": "2027-01-01T21:23:55Z"
   },
   "sheet": {
     "id": "4A21",
@@ -550,6 +550,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322386-1.jpg",
+        "catalogueFile": "322386/322386-Component Side - PCB Version D old.jpg",
         "side": "component",
         "version": "D",
         "variant": "old",
@@ -557,6 +558,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322386-2.jpg",
+        "catalogueFile": "322386/322386-Solder Side - PCB Version D old.jpg",
         "side": "solder",
         "version": "D",
         "variant": "old",
@@ -564,6 +566,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322386-3.jpg",
+        "catalogueFile": "322386/322386-Component Side - PCB Version D new.jpg",
         "side": "component",
         "version": "D",
         "variant": "new",
@@ -571,6 +574,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322386-4.jpg",
+        "catalogueFile": "322386/322386-Solder Side - PCB Version D new.jpg",
         "side": "solder",
         "version": "D",
         "variant": "new",

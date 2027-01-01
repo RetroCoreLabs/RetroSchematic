@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:00:58Z"
+    "revision": 8,
+    "modified": "2027-01-01T21:22:32Z"
   },
   "sheet": {
     "id": "2A37",
@@ -3636,18 +3636,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-1.jpg",
+        "catalogueFile": "322036/322036-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-2.jpg",
+        "catalogueFile": "322036/322036-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-7.jpg",
+        "catalogueFile": "322036/322036-Component Side - PCB Version VI old, dummy card.jpg",
         "side": "component",
         "version": "VI",
         "variant": "old, dummy card",
@@ -3655,6 +3658,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-8.jpg",
+        "catalogueFile": "322036/322036-Solder Side - PCB Version VI old, dummy card.jpg",
         "side": "solder",
         "version": "VI",
         "variant": "old, dummy card",
@@ -3662,6 +3666,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-3.jpg",
+        "catalogueFile": "322036/322036-Component Side - PCB Version VII old.jpg",
         "side": "component",
         "version": "VII",
         "variant": "old",
@@ -3669,6 +3674,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-4.jpg",
+        "catalogueFile": "322036/322036-Solder Side - PCB Version VII old.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "old",
@@ -3676,6 +3682,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-5.jpg",
+        "catalogueFile": "322036/322036-Component Side - PCB Version VII new.jpg",
         "side": "component",
         "version": "VII",
         "variant": "new",
@@ -3683,6 +3690,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322036-6.jpg",
+        "catalogueFile": "322036/322036-Solder Side - PCB Version VII new.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "new",

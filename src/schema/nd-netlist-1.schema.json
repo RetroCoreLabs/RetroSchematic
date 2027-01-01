@@ -1257,6 +1257,9 @@
               "url": {
                 "type": "string"
               },
+              "catalogueFile": {
+                "type": "string"
+              },
               "side": {
                 "enum": [
                   "component",

@@ -96,6 +96,52 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void TheCataloguesWebAddress_IsTheNdLibrarySite_UntilTheFileSaysAnother()
+        {
+            ToolSettings d = new();
+            Assert.That(d.CatalogueWebAddress, Is.EqualTo("https://ndlib.hackercorp.no/pcb/"));
+            Assert.That(d.GetText("catalogue.webAddress"), Is.EqualTo(PcbCatalogue.WebBase));
+            Assert.That(ToolSettings.Texts.Count, Is.EqualTo(1));
+
+            // an address typed without the slash at its end still gives folder addresses
+            d.SetText("catalogue.webAddress", " https://example.org/boards ");
+            Assert.That(d.CatalogueWebAddress, Is.EqualTo("https://example.org/boards/"));
+            Assert.That(d.Changed(), Is.EqualTo("catalogue.webAddress = https://example.org/boards (default https://ndlib.hackercorp.no/pcb/)\n"));
+
+            d.Save(_file);
+            Assert.That(File.ReadAllText(_file), Does.Contain("\"key\": \"catalogue.webAddress\"").And.Contain("\"value\": \"https://example.org/boards\"")
+                .And.Contain("\"default\": \"https://ndlib.hackercorp.no/pcb/\""));
+            ToolSettings back = ToolSettings.Load(_file);
+            Assert.That(back.CatalogueWebAddress, Is.EqualTo("https://example.org/boards/"));
+            Assert.That(back.ChipsPerPage, Is.EqualTo(16), "the numbers beside it are read as before");
+
+            // a photo's address follows the setting
+            ToolSettings.Current = back;
+            Assert.That(PcbCatalogue.WebAddress("324306/324306-Component Side - PCB Version E.jpg"),
+                Is.EqualTo("https://example.org/boards/324306/324306-Component%20Side%20-%20PCB%20Version%20E.jpg"));
+        }
+
+        [Test]
+        public void ATextThatIsNotAWebAddress_IsRefused()
+        {
+            ToolSettings d = new();
+            string[] bad = { "", "ndlib.hackercorp.no/pcb", "ftp://ndlib.hackercorp.no/pcb/", "pcb/" };
+            for (int i = 0; i < bad.Length; i++)
+                Assert.Throws<ArgumentException>(() => d.SetText("catalogue.webAddress", bad[i]), bad[i]);
+            Assert.Throws<ArgumentException>(() => d.SetText("no.such", "https://example.org/"));
+            Assert.Throws<ArgumentException>(() => d.GetText("pages.chipsPerPage"), "a number is not a text");
+            Assert.That(d.CatalogueWebAddress, Is.EqualTo(PcbCatalogue.WebBase), "a refused text changes nothing");
+
+            // in the file: a text where a number belongs, a number where a text belongs, a text that is no address
+            File.WriteAllText(_file, "{\"settings\": [{\"key\": \"catalogue.webAddress\", \"value\": 5}]}");
+            Assert.Throws<InvalidDataException>(() => ToolSettings.Load(_file));
+            File.WriteAllText(_file, "{\"settings\": [{\"key\": \"pages.chipsPerPage\", \"value\": \"12\"}]}");
+            Assert.Throws<InvalidDataException>(() => ToolSettings.Load(_file));
+            File.WriteAllText(_file, "{\"settings\": [{\"key\": \"catalogue.webAddress\", \"value\": \"not an address\"}]}");
+            Assert.Throws<InvalidDataException>(() => ToolSettings.Load(_file));
+        }
+
+        [Test]
         public void ASheetsChipsPerPage_IsKeptInTheFile()
         {
             // a small sheet with no linked files, so it saves anywhere

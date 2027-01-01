@@ -7,6 +7,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Http;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -21,7 +23,9 @@ namespace RetroSchematic.Desktop
     /// overview, the original schematic page(s), and photos of the board's component side (front)
     /// and solder side (back). Each picture view zooms and pans like the drawing and keeps its own
     /// zoom. The pictures come from the sheet's
-    /// "sources" and "photos" (docs/FORMAT.md), held inside a .rsx or linked from a .rsc.
+    /// "sources" and "photos" (docs/FORMAT.md), held inside a .rsx or linked from a .rsc. A card with no
+    /// photo of a side in its files shows the photos it links in the ND PCB catalogue (card.photoLinks with
+    /// a catalogueFile), fetched from the catalogue's web site when the view is shown.
     /// </summary>
     public partial class MainWindow
     {
@@ -58,6 +62,38 @@ namespace RetroSchematic.Desktop
         // which photo of each side is shown, among that side's photos (0 = the first)
         private int _frontPick;
         private int _backPick;
+
+        // the one web client of the window, made at the first fetch
+        private static HttpClient? s_web;
+
+        // the linked photos fetched so far, by web address: a photo is fetched once while the window is open
+        private readonly Dictionary<string, byte[]> _webPhotos = new(StringComparer.Ordinal);
+
+        // the address each photo view shows or is fetching a linked photo from; "" when it shows none
+        private string _frontLinked = "";
+        private string _backLinked = "";
+
+        /// <summary>
+        /// Fetches a file from the web by its full address.
+        /// </summary>
+        /// <param name="address">
+        /// The file's web address.
+        /// </param>
+        /// <returns>
+        /// The file's bytes.
+        /// </returns>
+        public delegate Task<byte[]> WebFetcher(string address);
+
+        /// <summary>
+        /// How the window fetches a linked board photo from the ND PCB catalogue's web site. A
+        /// test puts its own in place, so no test touches the network.
+        /// </summary>
+        public WebFetcher FetchFromWeb { get; set; } = FetchOverHttpAsync;
+
+        /// <summary>
+        /// The fetch of a linked photo that is under way, or the last one; a test waits for it.
+        /// </summary>
+        public Task LinkedPhotoFetch { get; private set; } = Task.CompletedTask;
 
         /// <summary>
         /// The view shown now: drawing, card, overview, original, front or back.
@@ -116,6 +152,9 @@ namespace RetroSchematic.Desktop
             ReadBar.IsVisible = _session != null && view == ViewOriginal;
             ShowReviewPanel();
             FillPhotoPicker();
+            // a linked photo is fetched when its view is first looked at, not when the card opens
+            if (view == ViewFront || view == ViewBack)
+                FetchLinkedPhoto(view == ViewFront ? BoardSide.Component : BoardSide.Solder);
             ShowContextBar();
             TbViewDrawing.IsChecked = view == ViewDrawing;
             TbViewCard.IsChecked = view == ViewCard;
@@ -229,7 +268,11 @@ namespace RetroSchematic.Desktop
         /// </param>
         public void PickPhoto(BoardSide side, int which)
         {
-            if (_session == null || which < 0 || which >= PhotosOf(_session.Editor.Root, side).Count)
+            if (_session == null || which < 0)
+                return;
+            int own = PhotosOf(_session.Editor.Root, side).Count;
+            // a side with no photo in the card's files picks among its linked photos
+            if (which >= (own > 0 ? own : LinkedPhotos.Of(_session.Editor.Root, side).Count))
                 return;
             if (side == BoardSide.Component)
             {
@@ -275,10 +318,87 @@ namespace RetroSchematic.Desktop
         private void ShowPhoto(BoardSide side)
         {
             ImageView view = side == BoardSide.Component ? FrontView : BackView;
-            byte[]? b = PhotoBytes(_session!.Editor.Root, side, PhotoShown(side), out string? problem);
+            Netlist n = _session!.Editor.Root;
+            if (side == BoardSide.Component)
+                _frontLinked = "";
+            else
+                _backLinked = "";
+            if (PhotosOf(n, side).Count == 0 && LinkedPhotos.Of(n, side).Count > 0)
+            {
+                ShowLinkedPhoto(side);
+                return;
+            }
+            byte[]? b = PhotoBytes(n, side, PhotoShown(side), out string? problem);
             view.SetPicture(b, problem ?? (side == BoardSide.Component
                 ? "This sheet has no photo of the component side (File > Board info...)"
                 : "This sheet has no photo of the solder side (File > Board info...)"));
+        }
+
+        // The card has no photo of this side in its files and links one or more in the ND PCB catalogue:
+        // the one picked is shown from what was fetched before, else the view says where it will come
+        // from and the fetch starts when the view is the one looked at.
+        private void ShowLinkedPhoto(BoardSide side)
+        {
+            ImageView view = side == BoardSide.Component ? FrontView : BackView;
+            List<CardPhotoLink> links = LinkedPhotos.Of(_session!.Editor.Root, side);
+            string address = LinkedPhotos.Address(links[Math.Clamp(PhotoShown(side), 0, links.Count - 1)]);
+            if (side == BoardSide.Component)
+                _frontLinked = address;
+            else
+                _backLinked = address;
+            if (_webPhotos.TryGetValue(address, out byte[]? have))
+            {
+                view.SetPicture(have, "");
+                return;
+            }
+            view.SetPicture(null, "This card's photo is not in its files. It is fetched from " + address + " when this view is shown.");
+            if (_view == (side == BoardSide.Component ? ViewFront : ViewBack))
+                FetchLinkedPhoto(side);
+        }
+
+        // Starts the fetch of the linked photo a side's view is waiting for, when there is one.
+        private void FetchLinkedPhoto(BoardSide side)
+        {
+            string address = side == BoardSide.Component ? _frontLinked : _backLinked;
+            if (address.Length == 0 || _webPhotos.ContainsKey(address))
+                return;
+            (side == BoardSide.Component ? FrontView : BackView).SetPicture(null, "Fetching the photo from " + address + " ...");
+            LinkedPhotoFetch = FetchLinkedPhotoAsync(side, address);
+        }
+
+        // Fetches one linked photo and shows it, unless another card or photo was picked meanwhile.
+        // A fetch that fails is said in the view and in the status line, with the address and the
+        // setting that holds the site's address; nothing is shown in the photo's place.
+        private async Task FetchLinkedPhotoAsync(BoardSide side, string address)
+        {
+            byte[]? bytes = null;
+            string problem = "";
+            try
+            {
+                bytes = await FetchFromWeb(address);
+            }
+            catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException)
+            {
+                problem = "The photo could not be fetched from " + address + ": " + ex.Message
+                    + " (the site's address is catalogue.webAddress in the settings)";
+            }
+            if (bytes != null)
+                _webPhotos[address] = bytes;
+            if ((side == BoardSide.Component ? _frontLinked : _backLinked) != address)
+                return;
+            ImageView view = side == BoardSide.Component ? FrontView : BackView;
+            view.SetPicture(bytes, problem);
+            if (bytes == null)
+                StatusText.Text = problem;
+            else
+                Avalonia.Threading.Dispatcher.UIThread.Post(view.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
+        }
+
+        // The window's own fetch: one web client for the program's life.
+        private static Task<byte[]> FetchOverHttpAsync(string address)
+        {
+            s_web ??= new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+            return s_web.GetByteArrayAsync(address);
         }
 
         // the picker lists the photos of the side shown; hidden when it has one or none
@@ -297,6 +417,13 @@ namespace RetroSchematic.Desktop
             List<string> titles = new();
             for (int i = 0; i < mine.Count; i++)
                 titles.Add(PhotoTitle(n.Photos![mine[i]]));
+            if (mine.Count == 0)
+            {
+                // no photo of the side in the card's files: its linked photos
+                List<CardPhotoLink> links = LinkedPhotos.Of(n, side);
+                for (int i = 0; i < links.Count; i++)
+                    titles.Add(LinkedPhotos.Title(links[i]));
+            }
             _fillingPages = true;
             PhotoPicker.ItemsSource = titles;
             PhotoPicker.SelectedIndex = titles.Count == 0 ? -1 : PhotoShown(side);

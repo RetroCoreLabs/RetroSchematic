@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-23T22:24:34Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:21:25Z"
   },
   "sheet": {
     "id": "3202",
@@ -606,6 +606,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D1.jpg",
+        "catalogueFile": "350002/350002-Component Side - PCB Version D THM91020.jpg",
         "side": "component",
         "version": "D",
         "variant": "THM91020",
@@ -613,6 +614,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D2.jpg",
+        "catalogueFile": "350002/350002-Solder Side - PCB Version D THM91020.jpg",
         "side": "solder",
         "version": "D",
         "variant": "THM91020",
@@ -620,6 +622,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D3.jpg",
+        "catalogueFile": "350002/350002-Component Side - PCB Version D THM91070.jpg",
         "side": "component",
         "version": "D",
         "variant": "THM91070",
@@ -627,6 +630,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D4.jpg",
+        "catalogueFile": "350002/350002-Solder Side - PCB Version D THM91070.jpg",
         "side": "solder",
         "version": "D",
         "variant": "THM91070",

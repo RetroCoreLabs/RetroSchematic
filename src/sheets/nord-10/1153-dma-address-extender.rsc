@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:57:23Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:24:21Z"
   },
   "sheet": {
     "id": "4A53",
@@ -168,12 +168,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322087-1.jpg",
+        "catalogueFile": "322087/322087-Component Side - PCB Version D.jpg",
         "side": "component",
         "version": "D",
         "caption": "Component side, PCB version D"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322087-2.jpg",
+        "catalogueFile": "322087/322087-Solder Side - PCB Version D.jpg",
         "side": "solder",
         "version": "D",
         "caption": "Solder side, PCB version D"

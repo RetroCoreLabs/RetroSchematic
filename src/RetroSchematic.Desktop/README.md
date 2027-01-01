@@ -122,6 +122,14 @@ The view switch at the right end of the page tabs has the view buttons (also Vie
 | F6 | Original | the original schematic page the sheet was read from; a page picker appears when there are several |
 | F7 | PCB front | the photo of the component side |
 | F8 | PCB back | the photo of the solder side |
+
+A card with no photo of a side in its own files shows the photos it links in the ND PCB catalogue
+instead. They are fetched from the catalogue's web site when the view is opened, each once while
+the window is open; the picker lists them when there are several. The site's address is
+`catalogue.webAddress` in Settings (default `https://ndlib.hackercorp.no/pcb/`). When a photo
+cannot be fetched the view says why and shows nothing in its place. The photo tools (corners,
+chip boxes, rows) work on photos in the card's files only.
+
 | Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks. Input ports are listed on a frame's left edge, the others on its right; wires join the ports that carry the same signal, and a signal whose ends lie far apart (or that has no clean path) gets a name tag at each end instead. A click on a wire, tag or port name traces the signal in every block. The search box finds parts, signals and pins in every block. Opened in edit mode, the plane takes two moves and nothing else: drag a frame by its header to put the block there (saved in the sheet, `layout.blocks`; the MCP tool `set_block_offset` does the same), or drag a chip inside a frame (it moves on the block's own page too: one set of positions). Undo and redo work; every other change is refused until you leave the view |
 
 View > Show the scan behind the drawing draws the sheet's original page, faded, under the

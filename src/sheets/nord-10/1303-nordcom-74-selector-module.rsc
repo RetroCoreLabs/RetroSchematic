@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T23:03:46Z"
+    "revision": 6,
+    "modified": "2027-01-01T21:25:03Z"
   },
   "sheet": {
     "id": "3B0?",
@@ -148,18 +148,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-1.jpg",
+        "catalogueFile": "322228/322228-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-2.jpg",
+        "catalogueFile": "322228/322228-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-3.jpg",
+        "catalogueFile": "322228/322228-Component Side - PCB Version II (A).jpg",
         "side": "component",
         "version": "II",
         "variant": "(A)",
@@ -167,6 +170,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-4.jpg",
+        "catalogueFile": "322228/322228-Solder Side - PCB Version II (A).jpg",
         "side": "solder",
         "version": "II",
         "variant": "(A)",
@@ -174,6 +178,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-5.jpg",
+        "catalogueFile": "322228/322228-Component Side - PCB Version II (B).jpg",
         "side": "component",
         "version": "II",
         "variant": "(B)",
@@ -181,6 +186,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322228-6.jpg",
+        "catalogueFile": "322228/322228-Solder Side - PCB Version II (B).jpg",
         "side": "solder",
         "version": "II",
         "variant": "(B)",

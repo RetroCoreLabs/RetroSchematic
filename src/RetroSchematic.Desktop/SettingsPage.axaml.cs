@@ -67,6 +67,11 @@ namespace RetroSchematic.Desktop
         public Dictionary<string, TextBox> NumberControls { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// The boxes of the web addresses of settings.json, by key.
+        /// </summary>
+        public Dictionary<string, TextBox> TextControls { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
         /// This sheet's own chips per page (empty = use the value for all sheets).
         /// </summary>
         public TextBox? SheetChipsPerPage { get; private set; }
@@ -212,8 +217,8 @@ namespace RetroSchematic.Desktop
         }
 
         /// <summary>
-        /// The fixed numbers: one row each with its value for all sheets (settings.json); the
-        /// reason is the row's tooltip. Chips per page may also be set for this sheet.
+        /// The fixed numbers and after them the web addresses: one row each with its value for all sheets
+        /// (settings.json); the reason is the row's tooltip. Chips per page may also be set for this sheet.
         /// </summary>
         /// <param name="row">
         /// The first grid row.
@@ -245,12 +250,29 @@ namespace RetroSchematic.Desktop
                     AddCell(new TextBlock { Text = "(all sheets)", VerticalAlignment = VerticalAlignment.Center }, r, 2);
                 }
             }
+
+            // the web addresses of the same file, after the numbers
+            IReadOnlyList<ToolTextSetting> texts = ToolSettings.Texts;
+            for (int i = 0; i < texts.Count; i++)
+            {
+                int r = row + 1 + all.Count + i;
+                Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                string tip = texts[i].Reason + " Default " + texts[i].Default + ".";
+                TextBlock label = new() { Text = texts[i].Key + " (web address)", VerticalAlignment = VerticalAlignment.Center };
+                ToolTip.SetTip(label, tip);
+                AddCell(label, r, 0);
+                TextBox box = new() { Width = 180 };
+                ToolTip.SetTip(box, tip);
+                TextControls[texts[i].Key] = box;
+                AddCell(box, r, 1);
+                AddCell(new TextBlock { Text = "(all sheets)", VerticalAlignment = VerticalAlignment.Center }, r, 2);
+            }
         }
 
         /// <summary>
-        /// Takes the fixed numbers from their boxes into <see cref="ToolSettings.Current"/> and
-        /// writes settings.json. A box that does not hold a whole number of at least 1 keeps the
-        /// old value, and is named.
+        /// Takes the fixed numbers and the web addresses from their boxes into <see cref="ToolSettings.Current"/> and
+        /// writes settings.json. A box that does not hold a whole number of at least 1 (a number) or a web
+        /// address (an address) keeps the old value, and is named; an empty address box means the default.
         /// </summary>
         /// <returns>
         /// Why a value was not taken or the file not written, or null.
@@ -278,6 +300,23 @@ namespace RetroSchematic.Desktop
                     bad.Add(key);
                 }
             }
+            // the web addresses: an empty box means the default; a text that is not a web address keeps the old one
+            List<string> badText = new();
+            IReadOnlyList<ToolTextSetting> texts = ToolSettings.Texts;
+            for (int i = 0; i < texts.Count; i++)
+            {
+                string key = texts[i].Key;
+                next.SetText(key, ToolSettings.Current.GetText(key));
+                string typed = (TextControls[key].Text ?? "").Trim();
+                try
+                {
+                    next.SetText(key, typed.Length == 0 ? texts[i].Default : typed);
+                }
+                catch (ArgumentException)
+                {
+                    badText.Add(key);
+                }
+            }
             ToolSettings.Current = next;
             try
             {
@@ -287,7 +326,10 @@ namespace RetroSchematic.Desktop
             {
                 return "The settings file could not be written: " + e.Message;
             }
-            return bad.Count == 0 ? null : "Not a whole number of at least 1, kept as it was: " + string.Join(", ", bad) + ".";
+            string said = bad.Count == 0 ? "" : "Not a whole number of at least 1, kept as it was: " + string.Join(", ", bad) + ".";
+            if (badText.Count > 0)
+                said += (said.Length > 0 ? " " : "") + "Not a web address that starts with http:// or https://, kept as it was: " + string.Join(", ", badText) + ".";
+            return said.Length == 0 ? null : said;
         }
 
         private void AddCell(Control c, int row, int column)
@@ -317,6 +359,11 @@ namespace RetroSchematic.Desktop
             {
                 string key = ToolSettings.All[i].Key;
                 NumberControls[key].Text = ToolSettings.Current.Get(key).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+            for (int i = 0; i < ToolSettings.Texts.Count; i++)
+            {
+                string key = ToolSettings.Texts[i].Key;
+                TextControls[key].Text = ToolSettings.Current.GetText(key);
             }
 
             SheetDisplay s = _session?.SheetDisplay ?? new SheetDisplay();

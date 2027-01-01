@@ -104,6 +104,16 @@ namespace RetroSchematic.Model
         public string Url { get; set; } = "";
 
         /// <summary>
+        /// The same picture in the ND PCB catalogue: the board's folder and the file name as the
+        /// catalogue writes them, such as "322602/322602-Component Side - PCB Version A.jpg", or
+        /// null when the catalogue's copy does not hold it. The program shows a linked photo by
+        /// fetching it from the catalogue's web site under this name
+        /// (<see cref="PcbCatalogue.WebAddress"/>); <see cref="Url"/> stays the page the picture
+        /// was first found on.
+        /// </summary>
+        public string? CatalogueFile { get; set; }
+
+        /// <summary>
         /// Which side of the board it shows.
         /// </summary>
         public BoardSide Side { get; set; }

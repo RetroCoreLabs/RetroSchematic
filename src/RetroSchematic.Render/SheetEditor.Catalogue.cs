@@ -276,6 +276,8 @@ namespace RetroSchematic.Render
                 links.Add(new CardPhotoLink
                 {
                     Url = url!.Substring(0, slash + 1) + cp.Original,
+                    // where the program fetches the picture from; only when the catalogue's copy holds it
+                    CatalogueFile = File.Exists(cp.Path) ? cp.CatalogueFile : null,
                     Side = cp.Side,
                     Version = cp.Version,
                     Variant = cp.Variant,

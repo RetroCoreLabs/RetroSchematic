@@ -40,7 +40,14 @@ namespace RetroSchematic.Model
                     throw new NetlistException(where + ": source " + p.Source + " is not a place in the sources list (it has " + sources + ").");
             }
             for (int i = 0; c?.PhotoLinks != null && i < c.PhotoLinks.Count; i++)
+            {
                 Url(c.PhotoLinks[i].Url, "card.photoLinks[" + i + "]");
+                // its place in the ND PCB catalogue, when given, is a folder and a file name: the
+                // address the picture is fetched from is built from it
+                string? problem = c.PhotoLinks[i].CatalogueFile == null ? null : PcbCatalogue.CatalogueFileProblem(c.PhotoLinks[i].CatalogueFile);
+                if (problem != null)
+                    throw new NetlistException("card.photoLinks[" + i + "]: " + problem + ".");
+            }
             for (int i = 0; c?.Links != null && i < c.Links.Count; i++)
                 Url(c.Links[i].Url, "card.links[" + i + "]");
 

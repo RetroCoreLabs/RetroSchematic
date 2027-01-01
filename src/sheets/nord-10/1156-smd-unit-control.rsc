@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-26T17:48:25Z"
+    "revision": 7,
+    "modified": "2027-01-01T21:24:24Z"
   },
   "sheet": {
     "id": "4A56",
@@ -155,6 +155,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-1.jpg",
+        "catalogueFile": "322090/322090-Component Side - PCB Version C old.jpg",
         "side": "component",
         "version": "C",
         "variant": "old",
@@ -162,6 +163,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-2.jpg",
+        "catalogueFile": "322090/322090-Solder Side - PCB Version C old.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old",
@@ -169,6 +171,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-3.jpg",
+        "catalogueFile": "322090/322090-Component Side - PCB Version C new.jpg",
         "side": "component",
         "version": "C",
         "variant": "new",
@@ -176,6 +179,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-4.jpg",
+        "catalogueFile": "322090/322090-Solder Side - PCB Version C new.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new",
@@ -183,6 +187,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-5.jpg",
+        "catalogueFile": "322090/322090-Component Side - PCB Version C new, bad.jpg",
         "side": "component",
         "version": "C",
         "variant": "new, bad",
@@ -190,6 +195,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322090-6.jpg",
+        "catalogueFile": "322090/322090-Solder Side - PCB Version C new, bad.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new, bad",
