@@ -206,6 +206,22 @@ Measured on what it never trained on, with the page reader's rule and limits:
 Because of the last row the position codes keep `letters-B` and only the notes are read with
 `notes-A`.
 
+Six of the 151 notes kept out stand on a page scan that a second card holds as the same file, byte
+for byte, and the copy of the note on that second card was among the training notes. The label
+file now keeps such a twin out as well (`twinOfKeptOut`), and holds 81 more notes: notes the page
+reader had found and dropped for a poor score or a small lead, read by AI sessions from cut-outs,
+every sixth kept out. Measured again on the notes kept out that name a chip number of the
+catalogue, none of which `notes-A` or a twin of it trained on (162): chip number right on 156 when
+every note is given an answer; with the reader's limits 129 given, 0 wrong.
+
+A network trained the same way with the 81 notes added (2027-01-01) was measured and not taken.
+On the 162 notes kept out it gave 157 right with no limits and 135 given with none wrong. Over all
+173 ND-500 page pictures in the program the hand-drawn chips with a type went from 1,527 to 1,571
+of 2,487, but of the saved notes it read 7 as a wrong type where `notes-A` reads 5 ("S283" as
+74S28, "74S158/74F158" as 74S181). With the score limit moved from -0.6 to -0.5 the wrong
+readings of plain notes went back to 4 and the chips with a type fell to 1,516. On notes it never
+saw the two networks read alike, so more notes of this kind are not what the reader lacks.
+
 Notes of two lines ("74S182/" over "74F182") need no network of their own: both lines are read
 with `notes-A` and must name one chip number. Measured in the program on the 30 labelled pages that
 hold such notes (most single lines of those pages were among the training notes, so this shows

@@ -1,5 +1,5 @@
 {
-"note": "Chip type notes under the foot of chip boxes and chip columns on ND-500 pages (all cards but 324306): the picture (from src/), the box of one piece of the note's writing in the picture's pixels (x, y, width, height), the text inside that box, and the whole note where it is longer (a count in front, a second line, an upper line ending in a slash). The first 197 are the plain notes of type-notes.json with the box the note finder gave; the rest were read by AI sessions on 2026-12-31 from numbered cut-outs with the box drawn on them, told to give no reading when a character was unsure; one sheet of 30 was checked against a second reading. Every 6th learnable note in this order (keptOut) was kept out of training. An entry marked notLearned has characters the letter network has no class for (slash, brackets, minus) and is not used by scripts/notecrops.py.",
+"note": "Chip type notes under the foot of chip boxes and chip columns on ND-500 pages (all cards but 324306): the picture (from src/), the box of one piece of the note's writing in the picture's pixels (x, y, width, height), the text inside that box, and the whole note where it is longer (a count in front, a second line, an upper line ending in a slash). The first 197 are the plain notes of type-notes.json with the box the note finder gave; the rest were read by AI sessions on 2026-12-31 from numbered cut-outs with the box drawn on them, told to give no reading when a character was unsure; one sheet of 30 was checked against a second reading. Every 6th learnable note in this order (keptOut) was kept out of training. An entry marked notLearned has characters the letter network has no class for (slash, brackets, minus) and is not used by scripts/notecrops.py. Round 2 (entries with round 2, 2026-12-31): 81 notes the page reader found and then dropped for a poor score or a small lead, read by AI sessions from cut-outs; kept are those of digits and letters only whose box is as wide as the text and whose reading was marked sure or is the reading the program had dropped, less five whose box did not hold the whole note or whose reading was in doubt when each box was looked at on its page; every 6th of the first 86 is kept out (13 of the 81). Several cards share page scans that are the same file byte for byte (322514 and 324155 pages 3 to 7, 324159 and 324202 pages 1 and 2, 322511 and 324154 page 3, 324151 and 324201 page 2): an entry marked twinOfKeptOut is the same note as a kept-out one on such a twin page and is kept out too (6 entries, which notes-A had trained on).",
 "notes": [
 {
 "picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-03.png",
@@ -263,7 +263,8 @@
 ],
 "text": "F240",
 "note": "F240",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/324159-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
@@ -2507,7 +2508,8 @@
 ],
 "text": "74F182",
 "note": "2x74S182/74F182",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/322514-5014-arith-4-files/sources/ND-324155-E1-EN-p-06.png",
@@ -3407,7 +3409,8 @@
 ],
 "text": "74F157",
 "note": "74S157/74F157",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/324155-5014-arith-4-files/sources/ND-324155-E1-EN-p-07.png",
@@ -3503,7 +3506,8 @@
 ],
 "text": "4xIMS",
 "note": "4xIMS1421-4C",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-01.png",
@@ -4151,7 +4155,8 @@
 ],
 "text": "F241",
 "note": "F241",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/324202-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
@@ -4223,7 +4228,8 @@
 ],
 "text": "F241",
 "note": "F241",
-"keptOut": false
+"keptOut": true,
+"twinOfKeptOut": true
 },
 {
 "picture": "sheets/nd-500/324202-5402-8k-16k-cs-ram-files/sources/ND-324159-A1-EN-p-02.png",
@@ -11904,6 +11910,1059 @@
 "text": "F74",
 "note": "F74",
 "keptOut": true
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-03.png",
+"box": [
+3100,
+1834,
+42,
+18
+],
+"text": "F151",
+"note": "F151",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+480,
+629,
+37,
+18
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+836,
+1185,
+27,
+9
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+492,
+1725,
+32,
+16
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+836,
+1726,
+31,
+16
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+1185,
+1736,
+28,
+8
+],
+"text": "S85",
+"note": "S85",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+828,
+2247,
+40,
+17
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324152-5008-arith-1-files/sources/ND-324152-E1-EN-p-05.png",
+"box": [
+1176,
+2249,
+38,
+17
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-03.png",
+"box": [
+500,
+1699,
+40,
+16
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-03.png",
+"box": [
+500,
+2216,
+40,
+18
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-05.png",
+"box": [
+1208,
+465,
+71,
+17
+],
+"text": "67S380",
+"note": "67S380",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-07.png",
+"box": [
+1538,
+1185,
+40,
+11
+],
+"text": "S85",
+"note": "S85",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324161-5008-arith-1-f-files/sources/ND-324161-E1-EN-p-08.png",
+"box": [
+368,
+688,
+43,
+14
+],
+"text": "S381",
+"note": "S381",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324163-5105-memory-channel-driver-files/sources/ND-324163-B1-EN-p-05.png",
+"box": [
+1505,
+913,
+55,
+17
+],
+"text": "74F244",
+"note": "74F244",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324167-5119-instruction-memory-channel-driver-files/sources/ND-324167-A1-EN-p-04.png",
+"box": [
+2458,
+1311,
+59,
+16
+],
+"text": "74F350",
+"note": "74F350",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+2395,
+972,
+37,
+17
+],
+"text": "F241",
+"note": "F241",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+1822,
+1000,
+39,
+16
+],
+"text": "F240",
+"note": "F240",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+440,
+1526,
+31,
+14
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-01.png",
+"box": [
+665,
+1904,
+28,
+14
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324171-5121-instruction-memory-channel-control-files/sources/ND-324171-A1-EN-p-02.png",
+"box": [
+3053,
+1198,
+46,
+13
+],
+"text": "F373",
+"note": "F373",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"box": [
+3223,
+1199,
+41,
+15
+],
+"text": "F374",
+"note": "F374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-01.png",
+"box": [
+3225,
+1549,
+39,
+17
+],
+"text": "F374",
+"note": "F374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-03.png",
+"box": [
+2605,
+1862,
+49,
+15
+],
+"text": "F280",
+"note": "F280",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-04.png",
+"box": [
+2074,
+811,
+39,
+13
+],
+"text": "F161",
+"note": "F161",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"box": [
+1638,
+602,
+27,
+13
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"box": [
+2100,
+1450,
+48,
+16
+],
+"text": "F240",
+"note": "F240",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B1-EN-p-05.png",
+"box": [
+985,
+1833,
+40,
+15
+],
+"text": "F374",
+"note": "F374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-03.png",
+"box": [
+1862,
+1042,
+42,
+16
+],
+"text": "S373",
+"note": "S373",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-03.png",
+"box": [
+2961,
+1530,
+40,
+15
+],
+"text": "F244",
+"note": "F244",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-05.png",
+"box": [
+2609,
+1902,
+50,
+16
+],
+"text": "F280",
+"note": "F280",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-06.png",
+"box": [
+477,
+1891,
+42,
+15
+],
+"text": "S138",
+"note": "S138",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324203-5431-slice-files/sources/ND-324203-B2-EN-p-07.png",
+"box": [
+2415,
+2335,
+45,
+16
+],
+"text": "F138",
+"note": "F138",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-05.png",
+"box": [
+1620,
+864,
+32,
+14
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+3330,
+1220,
+47,
+16
+],
+"text": "S244",
+"note": "S244",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+3332,
+1651,
+41,
+16
+],
+"text": "F175",
+"note": "F175",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+703,
+1842,
+52,
+18
+],
+"text": "F373",
+"note": "F373",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-06.png",
+"box": [
+1128,
+2309,
+47,
+17
+],
+"text": "F374",
+"note": "F374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+2315,
+1809,
+41,
+16
+],
+"text": "F374",
+"note": "F374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324304-5104-prefetch-files/sources/ND-324304-D1-EN-p-07.png",
+"box": [
+3148,
+1837,
+42,
+17
+],
+"text": "F153",
+"note": "F153",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+1918,
+929,
+60,
+17
+],
+"text": "74F373",
+"note": "74F373",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-04.png",
+"box": [
+2503,
+1244,
+48,
+17
+],
+"text": "74F350",
+"note": "74F350",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324305-5105-cache-module-files/sources/ND-324305-E1-EN-p-06.png",
+"box": [
+1446,
+929,
+52,
+16
+],
+"text": "74F244",
+"note": "74F244",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-03.png",
+"box": [
+1811,
+1399,
+67,
+15
+],
+"text": "4xF374",
+"note": "4xF374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-03.png",
+"box": [
+2068,
+1399,
+67,
+16
+],
+"text": "4xS240",
+"note": "4xS240",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-03.png",
+"box": [
+2530,
+2280,
+72,
+17
+],
+"text": "2xF374",
+"note": "2xF374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-06.png",
+"box": [
+1945,
+533,
+47,
+19
+],
+"text": "F374",
+"note": "F374",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-06.png",
+"box": [
+1944,
+1763,
+71,
+16
+],
+"text": "2xF374",
+"note": "2xF374",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-06.png",
+"box": [
+1431,
+2078,
+46,
+18
+],
+"text": "F521",
+"note": "F521",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-06.png",
+"box": [
+916,
+2195,
+79,
+18
+],
+"text": "74LS279",
+"note": "74LS279",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-07.png",
+"box": [
+1384,
+1059,
+73,
+17
+],
+"text": "LS2569",
+"note": "LS2569",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-07.png",
+"box": [
+1377,
+1921,
+71,
+18
+],
+"text": "LS2569",
+"note": "LS2569",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324306-5106-sequencer-files/sources/ND-324306-E1-EN-p-07.png",
+"box": [
+1781,
+1920,
+71,
+18
+],
+"text": "LS2569",
+"note": "LS2569",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-01.png",
+"box": [
+2584,
+1726,
+63,
+17
+],
+"text": "2xF158",
+"note": "2xF158",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-03.png",
+"box": [
+2504,
+1589,
+41,
+15
+],
+"text": "F169",
+"note": "F169",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324308-5108-slice-files/sources/ND-324308-D1-EN-p-04.png",
+"box": [
+1654,
+666,
+31,
+9
+],
+"text": "S85",
+"note": "S85",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-03.png",
+"box": [
+2149,
+1557,
+46,
+17
+],
+"text": "F138",
+"note": "F138",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-04.png",
+"box": [
+1882,
+1648,
+42,
+17
+],
+"text": "F240",
+"note": "F240",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-05.png",
+"box": [
+2724,
+1627,
+38,
+16
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-06.png",
+"box": [
+1507,
+470,
+33,
+16
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-06.png",
+"box": [
+3245,
+592,
+32,
+16
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-06.png",
+"box": [
+1306,
+760,
+31,
+15
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-C1-EN-p-06.png",
+"box": [
+1076,
+1256,
+32,
+15
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-03.png",
+"box": [
+2134,
+1565,
+46,
+17
+],
+"text": "F138",
+"note": "F138",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324309-5109-trap-files/sources/ND-324309-E1-EN-p-05.png",
+"box": [
+1622,
+2065,
+36,
+15
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324310-5110-cache-control-files/sources/ND-324310-L1-EN-p-01.png",
+"box": [
+2430,
+1878,
+43,
+18
+],
+"text": "F161",
+"note": "F161",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-02.png",
+"box": [
+1389,
+1573,
+41,
+17
+],
+"text": "F158",
+"note": "F158",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-03.png",
+"box": [
+803,
+1397,
+72,
+19
+],
+"text": "2xF258",
+"note": "2xF258",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324311-5111-control-1-files/sources/ND-324311-F1-EN-p-04.png",
+"box": [
+696,
+2223,
+56,
+17
+],
+"text": "LS165",
+"note": "LS165",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-03.png",
+"box": [
+577,
+1283,
+29,
+14
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324312-5112-memory-management-files/sources/ND-324312-K1-EN-p-06.png",
+"box": [
+387,
+1733,
+55,
+17
+],
+"text": "S283",
+"note": "S283",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+2858,
+1230,
+56,
+15
+],
+"text": "74F280",
+"note": "74F280",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+3286,
+1231,
+58,
+15
+],
+"text": "74F280",
+"note": "74F280",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324319-5119-instruction-cache-module-files/sources/ND-324319-A1-EN-p-06.png",
+"box": [
+1168,
+1458,
+40,
+15
+],
+"text": "74123",
+"note": "74123",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-01.png",
+"box": [
+2473,
+2261,
+80,
+20
+],
+"text": "4xF280",
+"note": "4xF280",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+868,
+545,
+51,
+16
+],
+"text": "74F74",
+"note": "74F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-02.png",
+"box": [
+805,
+2062,
+53,
+15
+],
+"text": "74F74",
+"note": "74F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324320-5120-instruction-memory-management-files/sources/ND-324320-A1-EN-p-03.png",
+"box": [
+589,
+1331,
+28,
+14
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+1063,
+1485,
+46,
+16
+],
+"text": "F521",
+"note": "F521",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-01.png",
+"box": [
+717,
+1984,
+45,
+15
+],
+"text": "F280",
+"note": "F280",
+"keptOut": true,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-02.png",
+"box": [
+633,
+1891,
+28,
+13
+],
+"text": "F74",
+"note": "F74",
+"keptOut": false,
+"round": 2
+},
+{
+"picture": "sheets/nd-500/324321-5121-instruction-cache-control-files/sources/ND-324321-A1-EN-p-04.png",
+"box": [
+558,
+2133,
+37,
+18
+],
+"text": "F151",
+"note": "F151",
+"keptOut": false,
+"round": 2
 }
 ]
 }

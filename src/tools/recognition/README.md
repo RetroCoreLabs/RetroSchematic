@@ -76,8 +76,8 @@ its stretch are what made the difference (numbers in `src/models/README.md`).
 
 `data/labels-nd500/` holds what made `letters-B` (the ND-500 drawings): the pile names of both
 cuts, the codes read by eye, the run's result, and the chip type notes read by eye
-(`type-notes.json`: 258 notes with the strip they stand in; `type-note-boxes.json`: 992 notes with
-the box of the writing, of which 911 can be learned, used for `notes-A`). The new network goes into `src/models/` with its numbers in `src/models/README.md`,
+(`type-notes.json`: 258 notes with the strip they stand in; `type-note-boxes.json`: 1,073 notes with
+the box of the writing, of which 992 can be learned; `notes-A` was trained on the first 992 notes of the file). The new network goes into `src/models/` with its numbers in `src/models/README.md`,
 and a board type names it (`letterNetwork`, `src/docs/FORMAT.md`). Measure the pages of the
 other machines before and after with `retroschematic analyse-page` against their checked boxes.
 
