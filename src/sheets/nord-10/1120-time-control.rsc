@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T03:41:43Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:23Z"
   },
   "sheet": {
     "id": "4A20",
@@ -308,36 +308,36 @@
     {
       "ref": "C-4E-1",
       "type": "C",
-      "value": "150PF",
       "confidence": "read",
+      "value": "150PF",
       "page": "1"
     },
     {
       "ref": "R-14D-1",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-2B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-4E-1",
       "type": "R",
-      "value": "47OHM",
       "confidence": "read",
+      "value": "47OHM",
       "page": "1"
     },
     {
       "ref": "R-4E-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -6489,6 +6489,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-5.jpg",
+        "catalogueFile": "322385/322385-Component Side - PCB Version C old.jpg",
         "side": "component",
         "version": "C",
         "variant": "old",
@@ -6496,6 +6497,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-6.jpg",
+        "catalogueFile": "322385/322385-Solder Side - PCB Version C old.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old",
@@ -6503,6 +6505,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-1.jpg",
+        "catalogueFile": "322385/322385-Component Side - PCB Version C old, USA.jpg",
         "side": "component",
         "version": "C",
         "variant": "old, USA",
@@ -6510,6 +6513,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-2.jpg",
+        "catalogueFile": "322385/322385-Solder Side - PCB Version C old, USA.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old, USA",
@@ -6517,6 +6521,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-3.jpg",
+        "catalogueFile": "322385/322385-Component Side - PCB Version C new.jpg",
         "side": "component",
         "version": "C",
         "variant": "new",
@@ -6524,6 +6529,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322385-4.jpg",
+        "catalogueFile": "322385/322385-Solder Side - PCB Version C new.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new",

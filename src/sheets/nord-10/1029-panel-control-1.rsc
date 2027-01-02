@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T02:08:11Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:16:52Z"
   },
   "sheet": {
     "id": "2A29",
@@ -192,8 +192,8 @@
     {
       "ref": "C-16B-1",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
@@ -205,64 +205,64 @@
     {
       "ref": "C-18C-1",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-18C-2",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-2C-1",
       "type": "C",
-      "value": "33PF",
       "confidence": "read",
+      "value": "33PF",
       "page": "1"
     },
     {
       "ref": "C-2C-2",
       "type": "C",
-      "value": "10PF",
       "confidence": "read",
+      "value": "10PF",
       "page": "1"
     },
     {
       "ref": "D-16A-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-16A-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-16B-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-16B-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "R-12B-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
@@ -274,15 +274,15 @@
     {
       "ref": "R-12B-3",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-14C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
@@ -300,8 +300,8 @@
     {
       "ref": "R-16B-1",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
@@ -313,29 +313,29 @@
     {
       "ref": "R-18C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-18C-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2C-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-2C-2",
       "type": "R",
-      "value": "8.2KOHM",
       "confidence": "read",
+      "value": "8.2KOHM",
       "page": "1"
     }
   ],
@@ -3885,36 +3885,42 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-1.jpg",
+        "catalogueFile": "322028/322028-Component Side - PCB Version IV.jpg",
         "side": "component",
         "version": "IV",
         "caption": "Component side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-2.jpg",
+        "catalogueFile": "322028/322028-Solder Side - PCB Version IV.jpg",
         "side": "solder",
         "version": "IV",
         "caption": "Solder side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-3.jpg",
+        "catalogueFile": "322028/322028-Component Side - PCB Version VI.jpg",
         "side": "component",
         "version": "VI",
         "caption": "Component side, PCB version VI"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-4.jpg",
+        "catalogueFile": "322028/322028-Solder Side - PCB Version VI.jpg",
         "side": "solder",
         "version": "VI",
         "caption": "Solder side, PCB version VI"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-5.jpg",
+        "catalogueFile": "322028/322028-Component Side - PCB Version VI (nd-322028-5).jpg",
         "side": "component",
         "version": "VI",
         "caption": "Component side, PCB version VI"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322028-6.jpg",
+        "catalogueFile": "322028/322028-Solder Side - PCB Version VI (nd-322028-6).jpg",
         "side": "solder",
         "version": "VI",
         "caption": "Solder side, PCB version VI"

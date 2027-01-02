@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-26T01:33:46Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:16:33Z"
   },
   "sheet": {
     "id": "2A05",
@@ -224,8 +224,8 @@
     {
       "ref": "C-12D-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
@@ -261,8 +261,8 @@
     {
       "ref": "C1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
@@ -280,15 +280,15 @@
     {
       "ref": "R-12D-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
@@ -306,15 +306,15 @@
     {
       "ref": "R12",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R13",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
@@ -332,78 +332,78 @@
     {
       "ref": "R16",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R17",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R18",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R3",
       "type": "R",
-      "value": "5.6KOHM",
       "confidence": "read",
+      "value": "5.6KOHM",
       "page": "1"
     },
     {
       "ref": "R4",
       "type": "R",
-      "value": "3.3KOHM",
       "confidence": "read",
+      "value": "3.3KOHM",
       "page": "1"
     },
     {
       "ref": "R5",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R6",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R7",
       "type": "R",
-      "value": "5.6KOHM",
       "confidence": "read",
+      "value": "5.6KOHM",
       "page": "1"
     },
     {
       "ref": "R8",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R9",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     }
   ],
@@ -4316,24 +4316,28 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322004-1.jpg",
+        "catalogueFile": "322004/322004-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322004-2.jpg",
+        "catalogueFile": "322004/322004-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322004-3.jpg",
+        "catalogueFile": "322004/322004-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322004-4.jpg",
+        "catalogueFile": "322004/322004-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"

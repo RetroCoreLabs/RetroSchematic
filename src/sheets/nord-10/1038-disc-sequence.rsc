@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T00:12:44Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:16:56Z"
   },
   "sheet": {
     "id": "2A38",
@@ -210,85 +210,85 @@
     {
       "ref": "C-13B-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-16D-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-16D-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-7B-1",
       "type": "C",
-      "value": "2.2UF",
       "confidence": "read",
+      "value": "2.2UF",
       "page": "1"
     },
     {
       "ref": "R-16D-1",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R-16D-2",
       "type": "R",
-      "value": "47KOHM",
       "confidence": "read",
+      "value": "47KOHM",
       "page": "1"
     },
     {
       "ref": "R-18A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-19D-1",
       "type": "R",
-      "value": "18KOHM",
       "confidence": "read",
+      "value": "18KOHM",
       "page": "1"
     },
     {
       "ref": "R-19D-2",
       "type": "R",
-      "value": "15KOHM",
       "confidence": "read",
+      "value": "15KOHM",
       "page": "1"
     },
     {
       "ref": "R-4B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-4B-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7B-1",
       "type": "R",
-      "value": "390OHM",
       "confidence": "read",
+      "value": "390OHM",
       "page": "1"
     }
   ],
@@ -4559,6 +4559,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322037-1.jpg",
+        "catalogueFile": "322037/322037-Component Side - PCB Version IV old.jpg",
         "side": "component",
         "version": "IV",
         "variant": "old",
@@ -4566,6 +4567,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322037-2.jpg",
+        "catalogueFile": "322037/322037-Solder Side - PCB Version IV old.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "old",
@@ -4573,6 +4575,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322037-3.jpg",
+        "catalogueFile": "322037/322037-Component Side - PCB Version IV new.jpg",
         "side": "component",
         "version": "IV",
         "variant": "new",
@@ -4580,6 +4583,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322037-4.jpg",
+        "catalogueFile": "322037/322037-Solder Side - PCB Version IV new.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "new",

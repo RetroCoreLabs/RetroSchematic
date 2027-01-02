@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 14,
-    "modified": "2026-12-26T00:12:46Z"
+    "revision": 15,
+    "modified": "2027-01-02T01:16:50Z"
   },
   "sheet": {
     "id": "2A26",
@@ -196,85 +196,85 @@
     {
       "ref": "C-12A-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "C-18A-1",
       "type": "C",
-      "value": "2.2UF",
       "confidence": "read",
+      "value": "2.2UF",
       "page": "1"
     },
     {
       "ref": "C-18C-1",
       "type": "C",
-      "value": "0.1UF",
       "confidence": "read",
+      "value": "0.1UF",
       "page": "1"
     },
     {
       "ref": "C-18C-2",
       "type": "C",
-      "value": "1UF",
       "confidence": "read",
+      "value": "1UF",
       "page": "1"
     },
     {
       "ref": "C-2B-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "C-8B-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-8B-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "R-14B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-18A-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-18C-1",
       "type": "R",
-      "value": "39KOHM",
       "confidence": "read",
+      "value": "39KOHM",
       "page": "1"
     },
     {
       "ref": "R-18C-2",
       "type": "R",
-      "value": "39KOHM",
       "confidence": "read",
+      "value": "39KOHM",
       "page": "1"
     },
     {
       "ref": "R-6A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -2847,6 +2847,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 74-95 to the punch (CH.1-CH.8, SPROCKET CH.9, START, PR, and the even pins 74-94 on ground)"
+    }
+  ],
   "board": {
     "number": "1026",
     "partNumber": "322025",
@@ -4633,18 +4640,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-1.jpg",
+        "catalogueFile": "322025/322025-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-2.jpg",
+        "catalogueFile": "322025/322025-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-3.jpg",
+        "catalogueFile": "322025/322025-Component Side - PCB Version IV old.jpg",
         "side": "component",
         "version": "IV",
         "variant": "old",
@@ -4652,6 +4662,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-4.jpg",
+        "catalogueFile": "322025/322025-Solder Side - PCB Version IV old.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "old",
@@ -4659,6 +4670,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-5.jpg",
+        "catalogueFile": "322025/322025-Component Side - PCB Version IV new.jpg",
         "side": "component",
         "version": "IV",
         "variant": "new",
@@ -4666,6 +4678,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322025-6.jpg",
+        "catalogueFile": "322025/322025-Solder Side - PCB Version IV new.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "new",
@@ -5899,13 +5912,6 @@
       "score": 0,
       "state": "added",
       "comment": "one half of the one-shot 18C, written 123; the parts list has 1 pk 74123"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 74-95 to the punch (CH.1-CH.8, SPROCKET CH.9, START, PR, and the even pins 74-94 on ground)"
     }
   ]
 }

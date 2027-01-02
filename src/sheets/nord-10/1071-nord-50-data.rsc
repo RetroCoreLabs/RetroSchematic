@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T03:41:39Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:17:11Z"
   },
   "sheet": {
     "id": "2A71",
@@ -305,22 +305,22 @@
     {
       "ref": "C-1B-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-1B-2",
       "type": "C",
-      "value": "2200PF",
       "confidence": "read",
+      "value": "2200PF",
       "page": "1"
     },
     {
       "ref": "C-3C-1",
       "type": "C",
-      "value": "470PF",
       "confidence": "read",
+      "value": "470PF",
       "page": "1"
     },
     {
@@ -332,43 +332,43 @@
     {
       "ref": "R-11D-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-1B-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-1B-2",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-3D-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9A-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -4054,6 +4054,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 56-95 (LDEVC, LDEVS, LSTR, LSTOP pairs and the 16 data line pairs)"
+    }
+  ],
   "board": {
     "number": "1071",
     "partNumber": "322152",
@@ -5326,18 +5333,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-3.jpg",
+        "catalogueFile": "322152/322152-Component Side - PCB Version E.jpg",
         "side": "component",
         "version": "E",
         "caption": "Component side, PCB version E"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-4.jpg",
+        "catalogueFile": "322152/322152-Solder Side - PCB Version E.jpg",
         "side": "solder",
         "version": "E",
         "caption": "Solder side, PCB version E"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-5.jpg",
+        "catalogueFile": "322152/322152-Component Side - PCB Version F old.jpg",
         "side": "component",
         "version": "F",
         "variant": "old",
@@ -5345,6 +5355,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-6.jpg",
+        "catalogueFile": "322152/322152-Solder Side - PCB Version F old.jpg",
         "side": "solder",
         "version": "F",
         "variant": "old",
@@ -5352,6 +5363,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-7.jpg",
+        "catalogueFile": "322152/322152-Component Side - PCB Version F new (variant).jpg",
         "side": "component",
         "version": "F",
         "variant": "new (variant)",
@@ -5359,6 +5371,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-8.jpg",
+        "catalogueFile": "322152/322152-Solder Side - PCB Version F new (variant).jpg",
         "side": "solder",
         "version": "F",
         "variant": "new (variant)",
@@ -5366,6 +5379,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-1.jpg",
+        "catalogueFile": "322152/322152-Component Side - PCB Version F new.jpg",
         "side": "component",
         "version": "F",
         "variant": "new",
@@ -5373,6 +5387,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322152-2.jpg",
+        "catalogueFile": "322152/322152-Solder Side - PCB Version F new.jpg",
         "side": "solder",
         "version": "F",
         "variant": "new",
@@ -7373,13 +7388,6 @@
       "score": 0,
       "state": "added",
       "comment": "kind: other; half of a line receiver pack: one receiver with a plus and a minus input; 8820 is written above the first one (13D); type from the parts list (9 pk 8820)"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 56-95 (LDEVC, LDEVS, LSTR, LSTOP pairs and the 16 data line pairs)"
     }
   ]
 }

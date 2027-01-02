@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T01:51:50Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:16:43Z"
   },
   "sheet": {
     "id": "2A13",
@@ -182,36 +182,36 @@
     {
       "ref": "C-18A-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "R-14A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-18A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -3153,6 +3153,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322012-1.jpg",
+        "catalogueFile": "322012/322012-Component Side - PCB Version IV old.jpg",
         "side": "component",
         "version": "IV",
         "variant": "old",
@@ -3160,6 +3161,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322012-2.jpg",
+        "catalogueFile": "322012/322012-Solder Side - PCB Version IV old.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "old",
@@ -3167,6 +3169,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322012-3.jpg",
+        "catalogueFile": "322012/322012-Component Side - PCB Version IV new.jpg",
         "side": "component",
         "version": "IV",
         "variant": "new",
@@ -3174,6 +3177,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322012-4.jpg",
+        "catalogueFile": "322012/322012-Solder Side - PCB Version IV new.jpg",
         "side": "solder",
         "version": "IV",
         "variant": "new",

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:34:09Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:02Z"
   },
   "sheet": {
     "id": "2A52",
@@ -225,35 +225,35 @@
       "ref": "8D",
       "type": "7408",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-18D-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-18D-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "R-14C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-14C-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
@@ -265,15 +265,15 @@
     {
       "ref": "R-18D-1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-18D-2",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     }
   ],
@@ -3867,12 +3867,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322051-1.jpg",
+        "catalogueFile": "322051/322051-Component Side - PCB Version A.jpg",
         "side": "component",
         "version": "A",
         "caption": "Component side, PCB version A"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322051-2.jpg",
+        "catalogueFile": "322051/322051-Solder Side - PCB Version A.jpg",
         "side": "solder",
         "version": "A",
         "caption": "Solder side, PCB version A"

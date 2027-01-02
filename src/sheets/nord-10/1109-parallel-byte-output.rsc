@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 12,
-    "modified": "2026-12-26T00:11:58Z"
+    "revision": 13,
+    "modified": "2027-01-02T01:17:22Z"
   },
   "sheet": {
     "id": "4A09",
@@ -155,78 +155,78 @@
       "ref": "11C",
       "type": "7486",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "13C",
       "type": "7486",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "13D",
       "type": "7425",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "15B",
       "type": "7414",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "15D",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "16C",
       "type": "7451",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "16E",
       "type": "74132",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "18B",
       "type": "7408",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "18D",
       "type": "7410",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "19C",
       "type": "7432",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "19E",
       "type": "7474",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "1B",
@@ -238,36 +238,36 @@
       "ref": "1D",
       "type": "74123",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "3C",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "3D",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "3E",
       "type": "7486",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "5E",
       "type": "7486",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "7B",
@@ -285,8 +285,8 @@
       "ref": "9C",
       "type": "7438",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-11D-1",
@@ -303,50 +303,50 @@
     {
       "ref": "C-15B-1",
       "type": "C",
-      "value": "1UF",
       "confidence": "read",
+      "value": "1UF",
       "page": "1"
     },
     {
       "ref": "C-16E-1",
       "type": "C",
-      "value": "470PF",
       "confidence": "read",
+      "value": "470PF",
       "page": "1"
     },
     {
       "ref": "C-16E-2",
       "type": "C",
-      "value": "680PF",
       "confidence": "read",
+      "value": "680PF",
       "page": "1"
     },
     {
       "ref": "C-1D-1",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-1D-2",
       "type": "C",
-      "value": "1NF",
       "confidence": "read",
+      "value": "1NF",
       "page": "1"
     },
     {
       "ref": "C-9C-1",
       "type": "C",
-      "value": "1NF",
       "confidence": "read",
+      "value": "1NF",
       "page": "1"
     },
     {
       "ref": "R-11D-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
@@ -388,22 +388,22 @@
     {
       "ref": "R-13C-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-15B-2",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
@@ -421,29 +421,29 @@
     {
       "ref": "R-15B-5",
       "type": "R",
-      "value": "560OHM",
       "confidence": "read",
+      "value": "560OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-6",
       "type": "R",
-      "value": "680OHM",
       "confidence": "read",
+      "value": "680OHM",
       "page": "1"
     },
     {
       "ref": "R-16E-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-16E-2",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
@@ -497,22 +497,22 @@
     {
       "ref": "R-1D-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-1D-2",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-7B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
@@ -554,22 +554,22 @@
     {
       "ref": "R-7C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7C-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9C-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     }
   ],
@@ -5088,6 +5088,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 56-95 (DEVICE CONNECTION, XBUSY, DMA lines, GND TERMINALS)"
+    }
+  ],
   "board": {
     "number": "1109",
     "partNumber": "322366",
@@ -6431,6 +6438,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322366-1.jpg",
+        "catalogueFile": "322366/322366-Component Side - PCB Version C old.jpg",
         "side": "component",
         "version": "C",
         "variant": "old",
@@ -6438,6 +6446,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322366-2.jpg",
+        "catalogueFile": "322366/322366-Solder Side - PCB Version C old.jpg",
         "side": "solder",
         "version": "C",
         "variant": "old",
@@ -6445,6 +6454,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322366-3.jpg",
+        "catalogueFile": "322366/322366-Component Side - PCB Version C new.jpg",
         "side": "component",
         "version": "C",
         "variant": "new",
@@ -6452,6 +6462,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322366-4.jpg",
+        "catalogueFile": "322366/322366-Solder Side - PCB Version C new.jpg",
         "side": "solder",
         "version": "C",
         "variant": "new",
@@ -8590,13 +8601,6 @@
       "score": 0,
       "state": "added",
       "comment": "one-shot half with the inputs A and B; no type at the symbol and no parts list on the drawing, type left empty; 8-12 us is written in the box"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 56-95 (DEVICE CONNECTION, XBUSY, DMA lines, GND TERMINALS)"
     }
   ]
 }

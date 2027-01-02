@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T15:47:27Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:06Z"
   },
   "sheet": {
     "id": "2A60",
@@ -281,70 +281,70 @@
       "ref": "16B-C",
       "type": "75361P",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-11B-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-13B-1",
       "type": "C",
-      "value": "2.2UF",
       "confidence": "read",
+      "value": "2.2UF",
       "page": "1"
     },
     {
       "ref": "C-13B-2",
       "type": "C",
-      "value": "47UF",
       "confidence": "read",
+      "value": "47UF",
       "page": "1"
     },
     {
       "ref": "C-13B-3",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-15A-1",
       "type": "C",
-      "value": "0.1UF",
       "confidence": "read",
+      "value": "0.1UF",
       "page": "1"
     },
     {
       "ref": "C-17B-1",
       "type": "C",
-      "value": "2.2NF",
       "confidence": "read",
+      "value": "2.2NF",
       "page": "1"
     },
     {
       "ref": "C-19B-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-19B-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-19B-3",
       "type": "C",
-      "value": "10UF",
       "confidence": "read",
+      "value": "10UF",
       "page": "1"
     },
     {
@@ -363,8 +363,8 @@
       "ref": "Q-13B-2",
       "type": "2N4921",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "Q-17B-1",
@@ -375,107 +375,107 @@
     {
       "ref": "R-11A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-11A-2",
       "type": "R",
-      "value": "390OHM",
       "confidence": "read",
+      "value": "390OHM",
       "page": "1"
     },
     {
       "ref": "R-11B-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-11B-2",
       "type": "R",
-      "value": "390OHM",
       "confidence": "read",
+      "value": "390OHM",
       "page": "1"
     },
     {
       "ref": "R-15A-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-16B-C-1",
       "type": "R",
-      "value": "10OHM",
       "confidence": "read",
+      "value": "10OHM",
       "page": "1"
     },
     {
       "ref": "R-16B-C-2",
       "type": "R",
-      "value": "10OHM",
       "confidence": "read",
+      "value": "10OHM",
       "page": "1"
     },
     {
       "ref": "R-17A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-17B-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-17B-2",
       "type": "R",
-      "value": "3.3KOHM",
       "confidence": "read",
+      "value": "3.3KOHM",
       "page": "1"
     },
     {
       "ref": "R-17B-3",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     },
     {
       "ref": "R-19B-1",
       "type": "R",
-      "value": "2.7KOHM",
       "confidence": "read",
+      "value": "2.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-19B-2",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-19B-3",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "Z",
       "type": "3V_ZENER",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     }
   ],
   "gates": [
@@ -3980,18 +3980,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-1.jpg",
+        "catalogueFile": "322141/322141-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-2.jpg",
+        "catalogueFile": "322141/322141-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-3.jpg",
+        "catalogueFile": "322141/322141-Component Side - PCB Version VII old.jpg",
         "side": "component",
         "version": "VII",
         "variant": "old",
@@ -3999,6 +4002,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-4.jpg",
+        "catalogueFile": "322141/322141-Solder Side - PCB Version VII old.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "old",
@@ -4006,6 +4010,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-5.jpg",
+        "catalogueFile": "322141/322141-Component Side - PCB Version VII new.jpg",
         "side": "component",
         "version": "VII",
         "variant": "new",
@@ -4013,6 +4018,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-6.jpg",
+        "catalogueFile": "322141/322141-Solder Side - PCB Version VII new.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "new",
@@ -4020,6 +4026,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-7.jpg",
+        "catalogueFile": "322141/322141-Solder Side - PCB Version VII dummy card.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "dummy card",
@@ -4027,6 +4034,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322141-8.jpg",
+        "catalogueFile": "322141/322141-Solder Side - PCB Version VII dummy card (nd-322141-8).jpg",
         "side": "solder",
         "version": "VII",
         "variant": "dummy card",

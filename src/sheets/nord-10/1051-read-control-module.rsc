@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:34:02Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:01Z"
   },
   "sheet": {
     "id": "2A51",
@@ -217,57 +217,57 @@
     {
       "ref": "C1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C3",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "R-16C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R2",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R3",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R4",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     }
   ],
@@ -3614,12 +3614,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322050-1.jpg",
+        "catalogueFile": "322050/322050-Component Side - PCB Version A.jpg",
         "side": "component",
         "version": "A",
         "caption": "Component side, PCB version A"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322050-2.jpg",
+        "catalogueFile": "322050/322050-Solder Side - PCB Version A.jpg",
         "side": "solder",
         "version": "A",
         "caption": "Solder side, PCB version A"

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 12,
-    "modified": "2026-12-26T00:33:46Z"
+    "revision": 13,
+    "modified": "2027-01-02T01:16:59Z"
   },
   "sheet": {
     "id": "2A47",
@@ -245,64 +245,64 @@
     {
       "ref": "C-12A-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-12A-2",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-12A-3",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-12A-4",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-12C-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-12C-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-2D-1",
       "type": "C",
-      "value": "0.1UF",
       "confidence": "read",
+      "value": "0.1UF",
       "page": "1"
     },
     {
       "ref": "C-2D-2",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "C-5A-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
@@ -350,78 +350,78 @@
     {
       "ref": "R-10A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-12A-1",
       "type": "R",
-      "value": "47OHM",
       "confidence": "read",
+      "value": "47OHM",
       "page": "1"
     },
     {
       "ref": "R-12A-2",
       "type": "R",
-      "value": "47OHM",
       "confidence": "read",
+      "value": "47OHM",
       "page": "1"
     },
     {
       "ref": "R-12A-3",
       "type": "R",
-      "value": "47OHM",
       "confidence": "read",
+      "value": "47OHM",
       "page": "1"
     },
     {
       "ref": "R-12A-4",
       "type": "R",
-      "value": "47OHM",
       "confidence": "read",
+      "value": "47OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-1",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
       "ref": "R-19C-1",
       "type": "R",
-      "value": "5.6KOHM",
       "confidence": "read",
+      "value": "5.6KOHM",
       "page": "1"
     },
     {
       "ref": "R-1A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2D-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-2D-2",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-5A-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     }
   ],
@@ -3921,6 +3921,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 62-95 (line printer)"
+    }
+  ],
   "board": {
     "number": "1047",
     "partNumber": "322046",
@@ -5668,6 +5675,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322046-1.jpg",
+        "catalogueFile": "322046/322046-Component Side - PCB Version III old.jpg",
         "side": "component",
         "version": "III",
         "variant": "old",
@@ -5675,6 +5683,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322046-2.jpg",
+        "catalogueFile": "322046/322046-Solder Side - PCB Version III old.jpg",
         "side": "solder",
         "version": "III",
         "variant": "old",
@@ -5682,6 +5691,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322046-3.jpg",
+        "catalogueFile": "322046/322046-Component Side - PCB Version III new.jpg",
         "side": "component",
         "version": "III",
         "variant": "new",
@@ -5689,6 +5699,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322046-4.jpg",
+        "catalogueFile": "322046/322046-Solder Side - PCB Version III new.jpg",
         "side": "solder",
         "version": "III",
         "variant": "new",
@@ -7223,13 +7234,6 @@
       "score": 0,
       "state": "added",
       "comment": "kind: nand; four-input NAND gate; type from the parts list"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 62-95 (line printer)"
     }
   ]
 }

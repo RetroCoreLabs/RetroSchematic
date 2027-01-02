@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:34:06Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:14Z"
   },
   "sheet": {
     "id": "2A77",
@@ -183,126 +183,126 @@
       "ref": "11A",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "11B",
       "type": "7400",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "15A",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "15D",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "2B",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "4C",
       "type": "74132",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "6A",
       "type": "7400",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "6C",
       "type": "7414",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-19A-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
       "ref": "C-19C-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-19C-2",
       "type": "C",
-      "value": "22PF",
       "confidence": "read",
+      "value": "22PF",
       "page": "1"
     },
     {
       "ref": "C-2D-1",
       "type": "C",
-      "value": "1200PF",
       "confidence": "read",
+      "value": "1200PF",
       "page": "1"
     },
     {
       "ref": "C-2D-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-6C-1",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-6C-2",
       "type": "C",
-      "value": "4700PF",
       "confidence": "read",
+      "value": "4700PF",
       "page": "1"
     },
     {
       "ref": "C-8C-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "C-8C-2",
       "type": "C",
-      "value": "33UF",
       "confidence": "read",
+      "value": "33UF",
       "page": "1"
     },
     {
       "ref": "C-H-1",
       "type": "C",
-      "value": "10UF",
       "confidence": "read",
+      "value": "10UF",
       "page": "1"
     },
     {
@@ -314,92 +314,92 @@
     {
       "ref": "R-17D-1",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-19A-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-19C-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-19C-2",
       "type": "R",
-      "value": "15KOHM",
       "confidence": "read",
+      "value": "15KOHM",
       "page": "1"
     },
     {
       "ref": "R-2D-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-2D-2",
       "type": "R",
-      "value": "5.6KOHM",
       "confidence": "read",
+      "value": "5.6KOHM",
       "page": "1"
     },
     {
       "ref": "R-4A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6C-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-6C-2",
       "type": "R",
-      "value": "390OHM",
       "confidence": "read",
+      "value": "390OHM",
       "page": "1"
     },
     {
       "ref": "R-6D-1",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-8C-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-8C-2",
       "type": "R",
-      "value": "47KOHM",
       "confidence": "read",
+      "value": "47KOHM",
       "page": "1"
     },
     {
       "ref": "R-H-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -4695,6 +4695,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322158-3.jpg",
+        "catalogueFile": "322158/322158-Component Side - PCB Version V old.jpg",
         "side": "component",
         "version": "V",
         "variant": "old",
@@ -4702,6 +4703,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322158-4.jpg",
+        "catalogueFile": "322158/322158-Solder Side - PCB Version V old.jpg",
         "side": "solder",
         "version": "V",
         "variant": "old",
@@ -4709,6 +4711,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322158-1.jpg",
+        "catalogueFile": "322158/322158-Component Side - PCB Version V new.jpg",
         "side": "component",
         "version": "V",
         "variant": "new",
@@ -4716,6 +4719,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322158-2.jpg",
+        "catalogueFile": "322158/322158-Solder Side - PCB Version V new.jpg",
         "side": "solder",
         "version": "V",
         "variant": "new",

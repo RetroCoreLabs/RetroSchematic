@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-26T01:09:56Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:17:18Z"
   },
   "sheet": {
     "id": "2A92",
@@ -316,35 +316,35 @@
       "ref": "2A",
       "type": "7414",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "2D",
       "type": "74H55",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books."
+      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books.",
+      "page": "1"
     },
     {
       "ref": "4D",
       "type": "74H55",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books."
+      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books.",
+      "page": "1"
     },
     {
       "ref": "C-10C-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-10C-2",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
@@ -356,8 +356,8 @@
     {
       "ref": "C-4E-1",
       "type": "C",
-      "value": "22PF",
       "confidence": "read",
+      "value": "22PF",
       "page": "1"
     },
     {
@@ -369,78 +369,78 @@
     {
       "ref": "C-8C-2",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "R-12C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2A-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2A-3",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2A-4",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2A-5",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-4A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-4E-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-6E-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-8A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -5385,18 +5385,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-3.jpg",
+        "catalogueFile": "322173/322173-Component Side - PCB Version VI.jpg",
         "side": "component",
         "version": "VI",
         "caption": "Component side, PCB version VI"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-4.jpg",
+        "catalogueFile": "322173/322173-Solder Side - PCB Version VI.jpg",
         "side": "solder",
         "version": "VI",
         "caption": "Solder side, PCB version VI"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-1.jpg",
+        "catalogueFile": "322173/322173-Component Side - PCB Version VII old.jpg",
         "side": "component",
         "version": "VII",
         "variant": "old",
@@ -5404,6 +5407,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-2.jpg",
+        "catalogueFile": "322173/322173-Solder Side - PCB Version VII old.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "old",
@@ -5411,6 +5415,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-5.jpg",
+        "catalogueFile": "322173/322173-Component Side - PCB Version VII new.jpg",
         "side": "component",
         "version": "VII",
         "variant": "new",
@@ -5418,6 +5423,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322173-6.jpg",
+        "catalogueFile": "322173/322173-Solder Side - PCB Version VII new.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "new",

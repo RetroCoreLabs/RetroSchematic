@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-26T01:33:49Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:16:38Z"
   },
   "sheet": {
     "id": "2A08",
@@ -287,8 +287,8 @@
     {
       "ref": "R-18A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -5316,18 +5316,21 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-3.jpg",
+        "catalogueFile": "322007/322007-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-4.jpg",
+        "catalogueFile": "322007/322007-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-1.jpg",
+        "catalogueFile": "322007/322007-Component Side - PCB Version II old.jpg",
         "side": "component",
         "version": "II",
         "variant": "old",
@@ -5335,6 +5338,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-2.jpg",
+        "catalogueFile": "322007/322007-Solder Side - PCB Version II old.jpg",
         "side": "solder",
         "version": "II",
         "variant": "old",
@@ -5342,6 +5346,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-5.jpg",
+        "catalogueFile": "322007/322007-Component Side - PCB Version II new.jpg",
         "side": "component",
         "version": "II",
         "variant": "new",
@@ -5349,6 +5354,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322007-6.jpg",
+        "catalogueFile": "322007/322007-Solder Side - PCB Version II new.jpg",
         "side": "solder",
         "version": "II",
         "variant": "new",

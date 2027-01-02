@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:12:42Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:16:58Z"
   },
   "sheet": {
     "id": "2A39",
@@ -217,43 +217,43 @@
     {
       "ref": "C-12D-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C1",
       "type": "C",
-      "value": "560PF",
       "confidence": "read",
+      "value": "560PF",
       "page": "1"
     },
     {
       "ref": "R-14D-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R1",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R3",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -4524,24 +4524,28 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322038-1.jpg",
+        "catalogueFile": "322038/322038-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322038-2.jpg",
+        "catalogueFile": "322038/322038-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322038-3.jpg",
+        "catalogueFile": "322038/322038-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322038-4.jpg",
+        "catalogueFile": "322038/322038-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"

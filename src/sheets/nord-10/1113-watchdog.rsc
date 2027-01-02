@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T23:30:50Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:17:22Z"
   },
   "sheet": {
     "id": "4A13",
@@ -95,8 +95,8 @@
     {
       "ref": "C-8B-1",
       "type": "C",
-      "value": "22UF",
       "confidence": "read",
+      "value": "22UF",
       "page": "1"
     },
     {
@@ -114,71 +114,71 @@
     {
       "ref": "R-10A-1",
       "type": "R",
-      "value": "82OHM",
       "confidence": "read",
+      "value": "82OHM",
       "page": "1"
     },
     {
       "ref": "R-10A-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
       "ref": "R-12A-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-12B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-2B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6A-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6B-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-8B-1",
       "type": "R",
-      "value": "330OHM",
       "confidence": "read",
+      "value": "330OHM",
       "page": "1"
     },
     {
       "ref": "RT",
       "type": "R",
-      "value": "3.3KOHM",
       "confidence": "read",
+      "value": "3.3KOHM",
       "page": "1"
     }
   ],
@@ -1408,6 +1408,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 and the card's own plug pins 56-61 (PLUG LIST)"
+    }
+  ],
   "board": {
     "number": "1113",
     "partNumber": "322354",
@@ -1788,12 +1795,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322354-1.jpg",
+        "catalogueFile": "322354/322354-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322354-2.jpg",
+        "catalogueFile": "322354/322354-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"
@@ -2255,13 +2264,6 @@
       "score": 0,
       "state": "added",
       "comment": "kind: nand; Schmitt-trigger NAND, box with the top and bottom lines drawn past it, the symbol of the 74132 in ND-13.003.01; the parts list has 1 pk 74132"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 and the card's own plug pins 56-61 (PLUG LIST)"
     }
   ]
 }

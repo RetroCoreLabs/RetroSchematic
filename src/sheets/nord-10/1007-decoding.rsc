@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T01:33:48Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:16:36Z"
   },
   "sheet": {
     "id": "2A07",
@@ -195,15 +195,15 @@
     {
       "ref": "R-16C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-1D-1",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     }
   ],
@@ -3902,6 +3902,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-1.jpg",
+        "catalogueFile": "322006/322006-Component Side - PCB Version III old.jpg",
         "side": "component",
         "version": "III",
         "variant": "old",
@@ -3909,6 +3910,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-2.jpg",
+        "catalogueFile": "322006/322006-Solder Side - PCB Version III old.jpg",
         "side": "solder",
         "version": "III",
         "variant": "old",
@@ -3916,6 +3918,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-3.jpg",
+        "catalogueFile": "322006/322006-Component Side - PCB Version V old.jpg",
         "side": "component",
         "version": "V",
         "variant": "old",
@@ -3923,6 +3926,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-4.jpg",
+        "catalogueFile": "322006/322006-Solder Side - PCB Version V old.jpg",
         "side": "solder",
         "version": "V",
         "variant": "old",
@@ -3930,6 +3934,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-5.jpg",
+        "catalogueFile": "322006/322006-Component Side - PCB Version V new.jpg",
         "side": "component",
         "version": "V",
         "variant": "new",
@@ -3937,6 +3942,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322006-6.jpg",
+        "catalogueFile": "322006/322006-Solder Side - PCB Version V new.jpg",
         "side": "solder",
         "version": "V",
         "variant": "new",

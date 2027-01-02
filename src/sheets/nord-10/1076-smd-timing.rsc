@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-26T00:33:58Z"
+    "revision": 11,
+    "modified": "2027-01-02T01:17:13Z"
   },
   "sheet": {
     "id": "2A76",
@@ -231,15 +231,15 @@
     {
       "ref": "C-7D-1",
       "type": "C",
-      "value": "10UF",
       "confidence": "read",
+      "value": "10UF",
       "page": "1"
     },
     {
       "ref": "R-7D-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -3903,12 +3903,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322157-1.jpg",
+        "catalogueFile": "322157/322157-Component Side - PCB Version VII.jpg",
         "side": "component",
         "version": "VII",
         "caption": "Component side, PCB version VII"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322157-2.jpg",
+        "catalogueFile": "322157/322157-Solder Side - PCB Version VII.jpg",
         "side": "solder",
         "version": "VII",
         "caption": "Solder side, PCB version VII"

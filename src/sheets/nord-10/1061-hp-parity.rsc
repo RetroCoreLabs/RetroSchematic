@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T01:09:58Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:17:08Z"
   },
   "sheet": {
     "id": "2A61",
@@ -268,15 +268,15 @@
     {
       "ref": "R-13B-1",
       "type": "R",
-      "value": "620OHM",
       "confidence": "read",
+      "value": "620OHM",
       "page": "1"
     },
     {
       "ref": "R-13B-2",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
@@ -294,22 +294,22 @@
     {
       "ref": "R-19B-1",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
       "ref": "R-1D-1",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
       "ref": "R-3D-1",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
@@ -321,15 +321,15 @@
     {
       "ref": "R-3D-3",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
       "ref": "R-3D-4",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
@@ -347,22 +347,22 @@
     {
       "ref": "R-5C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-6A-1",
       "type": "R",
-      "value": "620OHM",
       "confidence": "read",
+      "value": "620OHM",
       "page": "1"
     },
     {
       "ref": "R-6A-2",
       "type": "R",
-      "value": "1.5KOHM",
       "confidence": "read",
+      "value": "1.5KOHM",
       "page": "1"
     },
     {
@@ -5131,12 +5131,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322142-1.jpg",
+        "catalogueFile": "322142/322142-Component Side - PCB Version III.jpg",
         "side": "component",
         "version": "III",
         "caption": "Component side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322142-2.jpg",
+        "catalogueFile": "322142/322142-Solder Side - PCB Version III.jpg",
         "side": "solder",
         "version": "III",
         "caption": "Solder side, PCB version III"

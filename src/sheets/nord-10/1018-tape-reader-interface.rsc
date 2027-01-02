@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 16,
-    "modified": "2026-12-26T00:33:50Z"
+    "revision": 17,
+    "modified": "2027-01-02T01:16:45Z"
   },
   "sheet": {
     "id": "2A18",
@@ -204,8 +204,8 @@
       "ref": "15E",
       "type": "SW-DIP-4",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-14C-1",
@@ -216,64 +216,64 @@
     {
       "ref": "C-18A-1",
       "type": "C",
-      "value": "22UF",
       "confidence": "read",
+      "value": "22UF",
       "page": "1"
     },
     {
       "ref": "C-18D-1",
       "type": "C",
-      "value": "0.1UF",
       "confidence": "read",
+      "value": "0.1UF",
       "page": "1"
     },
     {
       "ref": "C-2A-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-2A-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-2B-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "R-12C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-16A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-18A-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-18D-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     }
   ],
@@ -2844,6 +2844,13 @@
           "confidence": "read"
         }
       ]
+    }
+  ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 74-95 (tape reader)"
     }
   ],
   "board": {
@@ -5733,6 +5740,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-5.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version V old.jpg",
         "side": "component",
         "version": "V",
         "variant": "old",
@@ -5740,6 +5748,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-6.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version V old.jpg",
         "side": "solder",
         "version": "V",
         "variant": "old",
@@ -5747,6 +5756,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-7.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version VI old.jpg",
         "side": "component",
         "version": "VI",
         "variant": "old",
@@ -5754,6 +5764,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-8.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version VI old.jpg",
         "side": "solder",
         "version": "VI",
         "variant": "old",
@@ -5761,6 +5772,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-1.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version VII old.jpg",
         "side": "component",
         "version": "VII",
         "variant": "old",
@@ -5768,6 +5780,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-2.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version VII old.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "old",
@@ -5775,6 +5788,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-9.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version VII old, without IDENT switch.jpg",
         "side": "component",
         "version": "VII",
         "variant": "old, without IDENT switch",
@@ -5782,6 +5796,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-10.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version VII old, without IDENT switch.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "old, without IDENT switch",
@@ -5789,6 +5804,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-3.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version VII new.jpg",
         "side": "component",
         "version": "VII",
         "variant": "new",
@@ -5796,6 +5812,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-4.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version VII new.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "new",
@@ -5803,6 +5820,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-11.jpg",
+        "catalogueFile": "322017/322017-Component Side - PCB Version VII new, without IDENT switch.jpg",
         "side": "component",
         "version": "VII",
         "variant": "new, without IDENT switch",
@@ -5810,6 +5828,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322017-12.jpg",
+        "catalogueFile": "322017/322017-Solder Side - PCB Version VII new, without IDENT switch.jpg",
         "side": "solder",
         "version": "VII",
         "variant": "new, without IDENT switch",
@@ -6985,13 +7004,6 @@
       "score": 0,
       "state": "added",
       "comment": "kind: nand; 4-input Schmitt NAND: 7413 (1 pk in the parts list: 18A)"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 and the card's own cable pins 74-95 (tape reader)"
     }
   ]
 }

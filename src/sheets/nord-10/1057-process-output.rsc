@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 20,
-    "modified": "2026-12-25T23:45:11Z"
+    "revision": 21,
+    "modified": "2027-01-02T01:17:05Z"
   },
   "sheet": {
     "id": "2A57",
@@ -175,8 +175,8 @@
     {
       "ref": "C-3D-1",
       "type": "C",
-      "value": "33UF",
       "confidence": "read",
+      "value": "33UF",
       "page": "1"
     },
     {
@@ -302,15 +302,15 @@
     {
       "ref": "R-12A-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-12A-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -322,15 +322,15 @@
     {
       "ref": "R-12B-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-12B-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -342,15 +342,15 @@
     {
       "ref": "R-12C-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-12C-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -362,15 +362,15 @@
     {
       "ref": "R-12D-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-12D-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -382,15 +382,15 @@
     {
       "ref": "R-12E-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-12E-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -402,15 +402,15 @@
     {
       "ref": "R-15A-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15A-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -422,15 +422,15 @@
     {
       "ref": "R-15B-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -442,15 +442,15 @@
     {
       "ref": "R-15C-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15C-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -462,15 +462,15 @@
     {
       "ref": "R-15D-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -482,15 +482,15 @@
     {
       "ref": "R-15E-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-15E-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -502,15 +502,15 @@
     {
       "ref": "R-18C-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-18C-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -522,15 +522,15 @@
     {
       "ref": "R-18D-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-18D-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -542,15 +542,15 @@
     {
       "ref": "R-18E-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-18E-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -562,43 +562,43 @@
     {
       "ref": "R-3D-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-5D-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9B-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-9D-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-9D-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -610,15 +610,15 @@
     {
       "ref": "R-9E-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-9E-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -630,15 +630,15 @@
     {
       "ref": "R-MCA0-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-MCA0-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -650,15 +650,15 @@
     {
       "ref": "R-MCA1-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-MCA1-2",
       "type": "R",
-      "value": "680KOHM",
       "confidence": "read",
+      "value": "680KOHM",
       "page": "1"
     },
     {
@@ -3608,6 +3608,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 6-55 and the card's own plug pins 60-93 (the 17 isolated outputs)"
+    }
+  ],
   "board": {
     "number": "1057",
     "partNumber": "322056",
@@ -4818,30 +4825,35 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-1.jpg",
+        "catalogueFile": "322056/322056-Component Side - PCB Version I.jpg",
         "side": "component",
         "version": "I",
         "caption": "Component side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-2.jpg",
+        "catalogueFile": "322056/322056-Solder Side - PCB Version I.jpg",
         "side": "solder",
         "version": "I",
         "caption": "Solder side, PCB version I"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-3.jpg",
+        "catalogueFile": "322056/322056-Component Side - PCB Version III.jpg",
         "side": "component",
         "version": "III",
         "caption": "Component side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-4.jpg",
+        "catalogueFile": "322056/322056-Solder Side - PCB Version III.jpg",
         "side": "solder",
         "version": "III",
         "caption": "Solder side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-5.jpg",
+        "catalogueFile": "322056/322056-Component Side - PCB Version III defect.jpg",
         "side": "component",
         "version": "III",
         "variant": "defect",
@@ -4849,6 +4861,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322056-6.jpg",
+        "catalogueFile": "322056/322056-Solder Side - PCB Version III defect.jpg",
         "side": "solder",
         "version": "III",
         "variant": "defect",
@@ -5347,13 +5360,6 @@
         "height": 48
       },
       "ask": "read by the page reader: check code and type"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 6-55 and the card's own plug pins 60-93 (the 17 isolated outputs)"
     }
   ]
 }

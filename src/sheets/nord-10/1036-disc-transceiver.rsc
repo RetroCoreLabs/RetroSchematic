@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T00:33:53Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:16:56Z"
   },
   "sheet": {
     "id": "2A36",
@@ -188,29 +188,29 @@
     {
       "ref": "C-13D-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-13D-2",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-2A-1",
       "type": "C",
-      "value": "2.2UF",
       "confidence": "read",
+      "value": "2.2UF",
       "page": "1"
     },
     {
       "ref": "C-4C-1",
       "type": "C",
-      "value": "47PF",
       "confidence": "read",
+      "value": "47PF",
       "page": "1"
     },
     {
@@ -258,92 +258,92 @@
     {
       "ref": "R-13A-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-2",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-3",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-4",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-5",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-6",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-7",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-13A-8",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-13D-1",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     },
     {
       "ref": "R-13D-2",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     },
     {
       "ref": "R-13D-3",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     },
     {
       "ref": "R-13D-4",
       "type": "R",
-      "value": "180OHM",
       "confidence": "read",
+      "value": "180OHM",
       "page": "1"
     },
     {
       "ref": "R-13D-5",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
@@ -355,92 +355,92 @@
     {
       "ref": "R-2A-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-2C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-4A-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-4C-1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-4C-2",
       "type": "R",
-      "value": "50KOHM",
       "confidence": "read",
+      "value": "50KOHM",
       "page": "1"
     },
     {
       "ref": "R-4C-3",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-6B-1",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-6B-2",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-6B-3",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-6B-4",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-6B-5",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
       "ref": "R-6B-6",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-9A-5",
       "type": "R",
-      "value": "100OHM",
       "confidence": "read",
+      "value": "100OHM",
       "page": "1"
     },
     {
@@ -3620,24 +3620,28 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322035-1.jpg",
+        "catalogueFile": "322035/322035-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322035-2.jpg",
+        "catalogueFile": "322035/322035-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322035-3.jpg",
+        "catalogueFile": "322035/322035-Component Side - PCB Version IV.jpg",
         "side": "component",
         "version": "IV",
         "caption": "Component side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322035-4.jpg",
+        "catalogueFile": "322035/322035-Solder Side - PCB Version IV.jpg",
         "side": "solder",
         "version": "IV",
         "caption": "Solder side, PCB version IV"

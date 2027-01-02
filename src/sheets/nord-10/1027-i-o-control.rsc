@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-26T02:08:08Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:16:51Z"
   },
   "sheet": {
     "id": "2A27",
@@ -244,8 +244,8 @@
     {
       "ref": "C-16E-1",
       "type": "C",
-      "value": "330PF",
       "confidence": "read",
+      "value": "330PF",
       "page": "1"
     },
     {
@@ -275,155 +275,155 @@
     {
       "ref": "R-10C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-10D-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-10E-1",
       "type": "R",
-      "value": "470OHM",
       "confidence": "read",
+      "value": "470OHM",
       "page": "1"
     },
     {
       "ref": "R-13E-1",
       "type": "R",
-      "value": "680OHM",
       "confidence": "read",
+      "value": "680OHM",
       "page": "1"
     },
     {
       "ref": "R-13E-2",
       "type": "R",
-      "value": "680OHM",
       "confidence": "read",
+      "value": "680OHM",
       "page": "1"
     },
     {
       "ref": "R-16B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-16E-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-19E-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-19E-2",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R-19E-3",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-1E-1",
       "type": "R",
-      "value": "15KOHM",
       "confidence": "read",
+      "value": "15KOHM",
       "page": "1"
     },
     {
       "ref": "R-1E-2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-4E-1",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R-4E-2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-7A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7C-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7C-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7D-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7D-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7E-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-7E-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
@@ -5139,48 +5139,56 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-1.jpg",
+        "catalogueFile": "322026/322026-Component Side - PCB Version III.jpg",
         "side": "component",
         "version": "III",
         "caption": "Component side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-2.jpg",
+        "catalogueFile": "322026/322026-Solder Side - PCB Version III.jpg",
         "side": "solder",
         "version": "III",
         "caption": "Solder side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-3.jpg",
+        "catalogueFile": "322026/322026-Component Side - PCB Version IV.jpg",
         "side": "component",
         "version": "IV",
         "caption": "Component side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-4.jpg",
+        "catalogueFile": "322026/322026-Solder Side - PCB Version IV.jpg",
         "side": "solder",
         "version": "IV",
         "caption": "Solder side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-5.jpg",
+        "catalogueFile": "322026/322026-Component Side - PCB Version VII.jpg",
         "side": "component",
         "version": "VII",
         "caption": "Component side, PCB version VII"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-6.jpg",
+        "catalogueFile": "322026/322026-Solder Side - PCB Version VII.jpg",
         "side": "solder",
         "version": "VII",
         "caption": "Solder side, PCB version VII"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-7.jpg",
+        "catalogueFile": "322026/322026-Component Side - PCB Version VIII.jpg",
         "side": "component",
         "version": "VIII",
         "caption": "Component side, PCB version VIII"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322026-8.jpg",
+        "catalogueFile": "322026/322026-Solder Side - PCB Version VIII.jpg",
         "side": "solder",
         "version": "VIII",
         "caption": "Solder side, PCB version VIII"

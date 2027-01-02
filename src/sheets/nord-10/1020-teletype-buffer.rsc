@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 16,
-    "modified": "2026-12-26T00:33:55Z"
+    "revision": 17,
+    "modified": "2027-01-02T01:16:46Z"
   },
   "sheet": {
     "id": "2A20",
@@ -303,22 +303,22 @@
     {
       "ref": "C-18B-1",
       "type": "C",
-      "value": "10NF",
       "confidence": "read",
+      "value": "10NF",
       "page": "1"
     },
     {
       "ref": "C-1A-1",
       "type": "C",
-      "value": "1200PF",
       "confidence": "read",
+      "value": "1200PF",
       "page": "1"
     },
     {
       "ref": "C-5-6CD-1",
       "type": "C",
-      "value": "4.7NF",
       "confidence": "read",
+      "value": "4.7NF",
       "page": "1"
     },
     {
@@ -331,8 +331,8 @@
       "ref": "D-18C-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-19A-1",
@@ -349,155 +349,155 @@
     {
       "ref": "R-11A-1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-16B-1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-17A-1",
       "type": "R",
-      "value": "120OHM",
       "confidence": "read",
+      "value": "120OHM",
       "page": "1"
     },
     {
       "ref": "R-17A-2",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-17A-3",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-18B-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-18C-1",
       "type": "R",
-      "value": "120OHM",
       "confidence": "read",
+      "value": "120OHM",
       "page": "1"
     },
     {
       "ref": "R-18C-2",
       "type": "R",
-      "value": "560OHM",
       "confidence": "read",
+      "value": "560OHM",
       "page": "1"
     },
     {
       "ref": "R-18C-3",
       "type": "R",
-      "value": "560OHM",
       "confidence": "read",
+      "value": "560OHM",
       "page": "1"
     },
     {
       "ref": "R-18C-4",
       "type": "R",
-      "value": "270KOHM",
       "confidence": "read",
+      "value": "270KOHM",
       "page": "1"
     },
     {
       "ref": "R-19A-1",
       "type": "R",
-      "value": "560OHM",
       "confidence": "read",
+      "value": "560OHM",
       "page": "1"
     },
     {
       "ref": "R-19A-2",
       "type": "R",
-      "value": "560OHM",
       "confidence": "read",
+      "value": "560OHM",
       "page": "1"
     },
     {
       "ref": "R-19A-3",
       "type": "R",
-      "value": "130KOHM",
       "confidence": "read",
+      "value": "130KOHM",
       "page": "1"
     },
     {
       "ref": "R-19A-4",
       "type": "R",
-      "value": "3.3KOHM",
       "confidence": "read",
+      "value": "3.3KOHM",
       "page": "1"
     },
     {
       "ref": "R-1E-1",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-5-6CD-1",
       "type": "R",
-      "value": "330OHM",
       "confidence": "read",
+      "value": "330OHM",
       "page": "1"
     },
     {
       "ref": "R-7A-1",
       "type": "R",
-      "value": "820OHM",
       "confidence": "read",
+      "value": "820OHM",
       "page": "1"
     },
     {
       "ref": "R-7A-2",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-7A-3",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-7A-4",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-7A-5",
       "type": "R",
-      "value": "4.7KOHM",
       "confidence": "read",
+      "value": "4.7KOHM",
       "page": "1"
     },
     {
       "ref": "R-9A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -4726,6 +4726,13 @@
       ]
     }
   ],
+  "connectors": [
+    {
+      "ref": "P",
+      "catalog": "nord10-io-card-backplane",
+      "use": "the circled numbers: bus pins 4-55 (the names printed at them are the bus names of the catalogue file) and the card's own pins 56-71 (supply pairs) and 90-95 (teletype and motor lines)"
+    }
+  ],
   "board": {
     "number": "1020",
     "partNumber": "322019",
@@ -7402,36 +7409,42 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-1.jpg",
+        "catalogueFile": "322019/322019-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-2.jpg",
+        "catalogueFile": "322019/322019-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-3.jpg",
+        "catalogueFile": "322019/322019-Component Side - PCB Version III.jpg",
         "side": "component",
         "version": "III",
         "caption": "Component side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-4.jpg",
+        "catalogueFile": "322019/322019-Solder Side - PCB Version III.jpg",
         "side": "solder",
         "version": "III",
         "caption": "Solder side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-5.jpg",
+        "catalogueFile": "322019/322019-Component Side - PCB Version IV.jpg",
         "side": "component",
         "version": "IV",
         "caption": "Component side, PCB version IV"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322019-6.jpg",
+        "catalogueFile": "322019/322019-Solder Side - PCB Version IV.jpg",
         "side": "solder",
         "version": "IV",
         "caption": "Solder side, PCB version IV"
@@ -9515,13 +9528,6 @@
       "score": 0,
       "state": "added",
       "comment": "kind: and-or-invert; AND-OR gate, two 2-input AND parts: 7450 (1 pk in the parts list: 8D)"
-    }
-  ],
-  "connectors": [
-    {
-      "ref": "P",
-      "catalog": "nord10-io-card-backplane",
-      "use": "the circled numbers: bus pins 4-55 (the names printed at them are the bus names of the catalogue file) and the card's own pins 56-71 (supply pairs) and 90-95 (teletype and motor lines)"
     }
   ]
 }

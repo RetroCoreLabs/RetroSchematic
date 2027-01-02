@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-26T01:33:44Z"
+    "revision": 12,
+    "modified": "2027-01-02T01:16:33Z"
   },
   "sheet": {
     "id": "2A03",
@@ -217,42 +217,42 @@
     {
       "ref": "R1",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     },
     {
       "ref": "R2",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     },
     {
       "ref": "R3",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     },
     {
       "ref": "R4",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     },
     {
       "ref": "R5",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     }
   ],
   "gates": [
@@ -3995,24 +3995,28 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322002-1.jpg",
+        "catalogueFile": "322002/322002-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322002-2.jpg",
+        "catalogueFile": "322002/322002-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322002-3.jpg",
+        "catalogueFile": "322002/322002-Component Side - PCB Version III.jpg",
         "side": "component",
         "version": "III",
         "caption": "Component side, PCB version III"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322002-4.jpg",
+        "catalogueFile": "322002/322002-Solder Side - PCB Version III.jpg",
         "side": "solder",
         "version": "III",
         "caption": "Solder side, PCB version III"

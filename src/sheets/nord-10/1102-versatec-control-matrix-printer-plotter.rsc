@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T23:45:18Z"
+    "revision": 9,
+    "modified": "2027-01-02T01:17:18Z"
   },
   "sheet": {
     "id": "4A02",
@@ -148,126 +148,126 @@
       "ref": "11C",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "6A",
       "type": "7404",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "8A",
       "type": "7414",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "C-1B-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "C-2C-1",
       "type": "C",
-      "value": "10PF",
       "confidence": "read",
+      "value": "10PF",
       "page": "1"
     },
     {
       "ref": "C-2C-2",
       "type": "C",
-      "value": "33PF",
       "confidence": "read",
+      "value": "33PF",
       "page": "1"
     },
     {
       "ref": "C-4B-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-8A-1",
       "type": "C",
-      "value": "1000PF",
       "confidence": "read",
+      "value": "1000PF",
       "page": "1"
     },
     {
       "ref": "R-1B-1",
       "type": "R",
-      "value": "56KOHM",
       "confidence": "read",
+      "value": "56KOHM",
       "page": "1"
     },
     {
       "ref": "R-1B-2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-2C-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-2C-2",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R-4B-1",
       "type": "R",
-      "value": "22KOHM",
       "confidence": "read",
+      "value": "22KOHM",
       "page": "1"
     },
     {
       "ref": "R-4B-2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-5C-1",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-5C-2",
       "type": "R",
-      "value": "10KOHM",
       "confidence": "read",
+      "value": "10KOHM",
       "page": "1"
     },
     {
       "ref": "R-8A-1",
       "type": "R",
-      "value": "220OHM",
       "confidence": "read",
+      "value": "220OHM",
       "page": "1"
     },
     {
       "ref": "R-8A-2",
       "type": "R",
-      "value": "330OHM",
       "confidence": "read",
+      "value": "330OHM",
       "page": "1"
     }
   ],
@@ -3698,6 +3698,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322328-1.jpg",
+        "catalogueFile": "322328/322328-Component Side - PCB Version A old.jpg",
         "side": "component",
         "version": "A",
         "variant": "old",
@@ -3705,6 +3706,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322328-2.jpg",
+        "catalogueFile": "322328/322328-Solder Side - PCB Version A old.jpg",
         "side": "solder",
         "version": "A",
         "variant": "old",
@@ -3712,6 +3714,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322328-3.jpg",
+        "catalogueFile": "322328/322328-Component Side - PCB Version A new.jpg",
         "side": "component",
         "version": "A",
         "variant": "new",
@@ -3719,6 +3722,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322328-4.jpg",
+        "catalogueFile": "322328/322328-Solder Side - PCB Version A new.jpg",
         "side": "solder",
         "version": "A",
         "variant": "new",

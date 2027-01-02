@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-25T23:45:13Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:17:14Z"
   },
   "sheet": {
     "id": "2A79",
@@ -200,43 +200,43 @@
     {
       "ref": "C-2D-1",
       "type": "C",
-      "value": "220PF",
       "confidence": "read",
+      "value": "220PF",
       "page": "1"
     },
     {
       "ref": "C-4D-1",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-4D-2",
       "type": "C",
-      "value": "100PF",
       "confidence": "read",
+      "value": "100PF",
       "page": "1"
     },
     {
       "ref": "C-5E-1",
       "type": "C",
-      "value": "2200PF",
       "confidence": "read",
+      "value": "2200PF",
       "page": "1"
     },
     {
       "ref": "C-6B-1",
       "type": "C",
-      "value": "4700PF",
       "confidence": "read",
+      "value": "4700PF",
       "page": "1"
     },
     {
       "ref": "C-H-1",
       "type": "C",
-      "value": "10UF",
       "confidence": "read",
+      "value": "10UF",
       "page": "1"
     },
     {
@@ -266,239 +266,239 @@
     {
       "ref": "R-13B-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-13B-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-13B-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-13B-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-13B-5",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15B-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15C-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15C-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15C-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15C-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-15D-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17B-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17B-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17B-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17B-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17C-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17C-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17C-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17C-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17D-1",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17D-2",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17D-3",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-17D-4",
       "type": "R",
-      "value": "56OHM",
       "confidence": "read",
+      "value": "56OHM",
       "page": "1"
     },
     {
       "ref": "R-4D-1",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-4D-2",
       "type": "R",
-      "value": "33KOHM",
       "confidence": "read",
+      "value": "33KOHM",
       "page": "1"
     },
     {
       "ref": "R-5E-1",
       "type": "R",
-      "value": "330OHM",
       "confidence": "read",
+      "value": "330OHM",
       "page": "1"
     },
     {
       "ref": "R-6A-1",
       "type": "R",
-      "value": "390OHM",
       "confidence": "read",
+      "value": "390OHM",
       "page": "1"
     },
     {
       "ref": "R-H-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     }
   ],
@@ -4219,12 +4219,14 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322160-1.jpg",
+        "catalogueFile": "322160/322160-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322160-2.jpg",
+        "catalogueFile": "322160/322160-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"

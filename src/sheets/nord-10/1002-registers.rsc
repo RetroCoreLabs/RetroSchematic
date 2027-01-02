@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 26,
-    "modified": "2026-12-26T03:41:36Z"
+    "revision": 27,
+    "modified": "2027-01-02T01:16:31Z"
   },
   "sheet": {
     "id": "2A02",
@@ -218,17 +218,17 @@
     {
       "ref": "R-10C-1",
       "type": "R",
-      "value": "680OHM",
       "confidence": "read",
+      "value": "680OHM",
       "page": "1"
     },
     {
       "ref": "R-4-5CD-1",
       "type": "R",
-      "value": "680OHM",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "value": "680OHM",
+      "page": "1"
     }
   ],
   "gates": [
@@ -4584,6 +4584,7 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322001-1.jpg",
+        "catalogueFile": "322001/322001-Component Side - PCB Version I old.jpg",
         "side": "component",
         "version": "I",
         "variant": "old",
@@ -4591,6 +4592,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322001-2.jpg",
+        "catalogueFile": "322001/322001-Solder Side - PCB Version I old.jpg",
         "side": "solder",
         "version": "I",
         "variant": "old",
@@ -4598,6 +4600,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322001-3.jpg",
+        "catalogueFile": "322001/322001-Component Side - PCB Version I new.jpg",
         "side": "component",
         "version": "I",
         "variant": "new",
@@ -4605,6 +4608,7 @@
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322001-4.jpg",
+        "catalogueFile": "322001/322001-Solder Side - PCB Version I new.jpg",
         "side": "solder",
         "version": "I",
         "variant": "new",

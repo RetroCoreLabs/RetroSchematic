@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-26T02:08:16Z"
+    "revision": 10,
+    "modified": "2027-01-02T01:16:55Z"
   },
   "sheet": {
     "id": "2A32",
@@ -196,8 +196,8 @@
     {
       "ref": "C-14A-1",
       "type": "C",
-      "value": "4700PF",
       "confidence": "read",
+      "value": "4700PF",
       "page": "1"
     },
     {
@@ -215,162 +215,162 @@
     {
       "ref": "C-16C-1",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-16C-2",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-18C-1",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-18C-2",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-6C-1",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-6C-2",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-8C-1",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "C-8C-2",
       "type": "C",
-      "value": "15UF",
       "confidence": "read",
+      "value": "15UF",
       "page": "1"
     },
     {
       "ref": "D-16C-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-16C-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-18C-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-18C-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-6C-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-6C-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-8C-1",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "D-8C-2",
       "type": "1N4151",
       "confidence": "inferred",
-      "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out, not printed at the part; the card note says how.",
+      "page": "1"
     },
     {
       "ref": "R-10A-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-12A-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-12B-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-14A-1",
       "type": "R",
-      "value": "2.2KOHM",
       "confidence": "read",
+      "value": "2.2KOHM",
       "page": "1"
     },
     {
       "ref": "R-16A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-16C-1",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-16C-2",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
@@ -382,57 +382,57 @@
     {
       "ref": "R-18C-1",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-18C-2",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-6C-1",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-6C-2",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-8A-1",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-8A-2",
       "type": "R",
-      "value": "1KOHM",
       "confidence": "read",
+      "value": "1KOHM",
       "page": "1"
     },
     {
       "ref": "R-8C-1",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     },
     {
       "ref": "R-8C-2",
       "type": "R",
-      "value": "27KOHM",
       "confidence": "read",
+      "value": "27KOHM",
       "page": "1"
     }
   ],
@@ -3800,36 +3800,42 @@
     "photoLinks": [
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-1.jpg",
+        "catalogueFile": "322031/322031-Component Side - PCB Version II.jpg",
         "side": "component",
         "version": "II",
         "caption": "Component side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-2.jpg",
+        "catalogueFile": "322031/322031-Solder Side - PCB Version II.jpg",
         "side": "solder",
         "version": "II",
         "caption": "Solder side, PCB version II"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-3.jpg",
+        "catalogueFile": "322031/322031-Component Side - PCB Version V.jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-4.jpg",
+        "catalogueFile": "322031/322031-Solder Side - PCB Version V.jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-5.jpg",
+        "catalogueFile": "322031/322031-Component Side - PCB Version V (nd-322031-5).jpg",
         "side": "component",
         "version": "V",
         "caption": "Component side, PCB version V"
       },
       {
         "url": "http://norsk-data.com/hardware/nd-10/nd-322031-6.jpg",
+        "catalogueFile": "322031/322031-Solder Side - PCB Version V (nd-322031-6).jpg",
         "side": "solder",
         "version": "V",
         "caption": "Solder side, PCB version V"
